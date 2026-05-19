@@ -1,978 +1,893 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
 <title>Impact Beacon — Impact Readiness Review</title>
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="description" content="A 4-week systems diagnostic for nonprofits ready to scale — starting with 8 questions you can answer in five minutes." />
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<meta name="description" content="A free 8-question diagnostic for nonprofits ready to scale — get a scored systems report in 5 minutes."/>
 <style>
-  *, *::before, *::after { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body {
-    margin: 0; padding: 0;
-    font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-    color: #0B0F1A;
-    background: #fff;
-    -webkit-font-smoothing: antialiased;
-  }
-  a { color: inherit; }
-  button { font-family: inherit; }
+/* ── Reset ── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
+body{font-family:'DM Sans','Helvetica Neue',Arial,sans-serif;color:#0B0F1A;background:#fff;line-height:1.5}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+img{display:block;max-width:100%}
 
-  /* Mobile responsive adjustments */
-  @media (max-width: 768px) {
-    .hero-headline { font-size: 52px !important; }
-    .hero-grid { grid-template-columns: repeat(2, 1fr) !important; }
-    .how-grid { grid-template-columns: 1fr !important; }
-    .proof-grid { grid-template-columns: 1fr !important; gap: 32px !important; }
-    .results-grid { grid-template-columns: 1fr !important; }
-    .cta-results-grid { grid-template-columns: 1fr !important; }
-    .footer-grid { grid-template-columns: 1fr 1fr !important; gap: 24px !important; }
-    .section-pad { padding: 48px 24px !important; }
-    .nav-links { display: none !important; }
-    .nav-inner { padding: 16px 24px !important; }
-    .hero-actions { flex-direction: column !important; }
-    .hero-actions a, .hero-actions button { width: 100% !important; text-align: center !important; justify-content: center !important; }
-    .diagnostic-pad { padding: 24px 24px !important; }
-    .q-nav-hint { display: none !important; }
-  }
-  @media (max-width: 480px) {
-    .hero-headline { font-size: 40px !important; }
-    .hero-grid { grid-template-columns: 1fr 1fr !important; }
-  }
+/* ── Tokens ── */
+:root{
+  --blue:#084BE4;
+  --blue-ink:#0934A0;
+  --blue-soft:#E8EEFD;
+  --ink:#0B0F1A;
+  --body:#2A3142;
+  --mute:#6B7280;
+  --line:#E5E7EB;
+  --paper:#FAF8F4;
+  --serif:'Georgia','Times New Roman',serif;
+  --mono:'Courier New',Courier,monospace;
+  --radius:8px;
+}
+
+/* ── Typography helpers ── */
+.serif{font-family:var(--serif)}
+.mono{font-family:var(--mono);font-size:.85em;letter-spacing:.08em}
+
+/* ── Layout ── */
+.container{max-width:1100px;margin:0 auto;padding:0 56px}
+.section{padding:80px 0;border-bottom:1px solid var(--line)}
+
+/* ── Button base ── */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border:none;border-radius:var(--radius);font-size:14px;font-weight:600;transition:background .15s,color .15s,border-color .15s}
+.btn-primary{background:var(--blue);color:#fff}
+.btn-primary:hover{background:var(--blue-ink)}
+.btn-outline{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.btn-outline:hover{background:var(--ink);color:#fff}
+.btn-ghost{background:transparent;color:var(--body);border:1px solid var(--line)}
+.btn-ghost:hover{background:var(--paper)}
+
+/* ── NAV ── */
+#nav{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--line);transition:box-shadow .2s}
+#nav.scrolled{box-shadow:0 2px 12px rgba(0,0,0,.07)}
+.nav-inner{max-width:1200px;margin:0 auto;padding:0 56px;height:68px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.nav-brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px;letter-spacing:-.01em}
+.nav-links{display:flex;gap:26px;font-size:13px;color:var(--body)}
+.nav-links a{opacity:.8;transition:opacity .15s}
+.nav-links a:hover{opacity:1}
+.nav-links a.active{color:var(--blue);font-weight:600;opacity:1}
+.nav-cta{padding:10px 18px;background:var(--ink);color:#fff;border-radius:6px;font-size:13px;font-weight:600;white-space:nowrap;transition:background .15s}
+.nav-cta:hover{background:var(--blue-ink);color:#fff}
+
+/* ── HERO ── */
+#hero{background:var(--paper);padding:72px 0 60px;border-bottom:1px solid var(--line);position:relative;overflow:hidden}
+.hero-beacon{position:absolute;right:-80px;top:-60px;opacity:.055;transform:rotate(8deg);pointer-events:none}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border:1px solid var(--blue);border-radius:100px;color:var(--blue);background:rgba(8,75,228,.04);font-size:11px;font-family:var(--mono);letter-spacing:.12em}
+.hero-badge span{width:6px;height:6px;border-radius:50%;background:var(--blue);flex-shrink:0}
+.hero-headline{font-family:var(--serif);font-weight:400;font-size:clamp(44px,7vw,88px);line-height:.97;letter-spacing:-.025em;color:var(--ink);margin:24px 0 0;max-width:900px}
+.hero-headline em{color:var(--blue);font-style:italic}
+.hero-sub{font-size:20px;line-height:1.45;color:var(--body);margin:22px 0 0;max-width:660px}
+.hero-actions{display:flex;gap:12px;margin-top:36px;flex-wrap:wrap}
+.hero-stats{margin-top:60px;display:grid;grid-template-columns:repeat(4,1fr);gap:32px;padding-top:32px;border-top:1px solid var(--line)}
+.stat-value{font-family:var(--serif);font-size:48px;color:var(--ink);line-height:1}
+.stat-label{font-family:var(--mono);font-size:11px;color:var(--mute);margin-top:8px;letter-spacing:.06em;display:block}
+
+/* ── HOW IT WORKS ── */
+#how{background:#fff}
+.how-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:52px}
+.how-step{padding-top:28px;border-top:2.5px solid var(--ink)}
+.how-step-head{display:flex;justify-content:space-between;align-items:center}
+.how-step-num{font-family:var(--serif);font-size:30px;color:var(--blue)}
+.how-step-tag{font-family:var(--mono);font-size:10px;color:var(--mute);letter-spacing:.12em}
+.how-step h3{font-size:22px;color:var(--ink);margin:18px 0 10px;font-weight:600}
+.how-step p{font-size:14px;color:var(--body);line-height:1.55}
+
+/* ── DIAGNOSTIC ── */
+#diag{background:var(--paper)}
+.diag-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:32px;gap:20px}
+.diag-title{font-family:var(--serif);font-size:clamp(32px,4vw,48px);font-weight:400;color:var(--ink);margin:10px 0 0;letter-spacing:-.015em}
+.progress-wrap{min-width:200px;flex-shrink:0}
+.progress-label{font-family:var(--mono);font-size:10px;color:var(--mute);letter-spacing:.1em;text-align:right;margin-bottom:8px}
+.progress-track{height:4px;background:var(--line);border-radius:2px;overflow:hidden}
+.progress-fill{height:100%;background:var(--blue);border-radius:2px;transition:width .3s}
+.diag-card{padding:40px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 4px 24px rgba(11,15,26,.05);min-height:480px;display:flex;flex-direction:column;justify-content:center}
+
+/* intro */
+.intro-center{text-align:center;padding:48px 20px}
+.intro-icon{display:inline-grid;place-items:center;width:68px;height:68px;background:var(--blue-soft);border-radius:50%;margin-bottom:24px}
+.intro-h{font-family:var(--serif);font-size:36px;color:var(--ink);font-weight:400;letter-spacing:-.015em}
+.intro-p{font-size:15px;color:var(--body);max-width:500px;margin:16px auto 32px;line-height:1.55}
+.intro-meta{font-family:var(--mono);font-size:10px;color:var(--mute);letter-spacing:.1em;margin-top:20px}
+
+/* question */
+.q-meta{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--blue);display:block;margin-bottom:14px}
+.q-text{font-family:var(--serif);font-size:clamp(24px,3.5vw,36px);line-height:1.1;color:var(--ink);font-weight:400;letter-spacing:-.012em;max-width:660px}
+.q-code{padding:4px 10px;border:1px solid var(--line);border-radius:100px;font-family:var(--mono);font-size:10px;color:var(--mute);letter-spacing:.08em;white-space:nowrap;flex-shrink:0}
+.q-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:28px}
+.options{display:flex;flex-direction:column;gap:10px;margin-bottom:36px}
+.opt{display:flex;align-items:center;gap:14px;padding:17px 22px;background:#fff;color:var(--ink);border:1.5px solid var(--line);border-radius:var(--radius);font-size:15px;line-height:1.4;text-align:left;transition:all .12s;cursor:pointer}
+.opt:hover{border-color:var(--blue);background:var(--blue-soft)}
+.opt.selected{background:var(--blue);color:#fff;border-color:var(--blue)}
+.opt-circle{width:24px;height:24px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;flex-shrink:0;font-family:var(--mono);font-size:10px;font-weight:700;color:var(--mute);transition:inherit}
+.opt.selected .opt-circle{border-color:#fff;background:#fff;color:var(--blue)}
+.opt-score{font-family:var(--mono);font-size:11px;color:var(--mute);letter-spacing:.06em;flex-shrink:0}
+.opt.selected .opt-score{color:rgba(255,255,255,.65)}
+.q-nav{display:flex;justify-content:space-between;align-items:center}
+.q-hint{font-family:var(--mono);font-size:11px;color:var(--mute);letter-spacing:.08em}
+
+/* results */
+.results-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:32px}
+.results-h{font-family:var(--serif);font-size:clamp(28px,3vw,42px);font-weight:400;color:var(--ink);margin:10px 0 0;letter-spacing:-.015em}
+.results-grid{display:grid;grid-template-columns:300px 1fr;gap:20px;align-items:stretch}
+.score-dial{padding:28px;background:var(--ink);color:#fff;border-radius:12px;overflow:hidden}
+.score-label{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:rgba(255,255,255,.45);display:block}
+.score-num{font-family:var(--serif);font-size:110px;line-height:.9;color:#fff}
+.score-denom{font-size:20px;color:rgba(255,255,255,.4);vertical-align:super;font-size:18px}
+.score-tier{display:inline-block;padding:5px 12px;margin-top:14px;border-radius:100px;font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:#fff}
+.score-desc{font-size:13px;color:rgba(255,255,255,.78);line-height:1.5;margin-top:14px}
+.score-raw{margin-top:18px;padding-top:14px;border-top:1px solid rgba(255,255,255,.1);font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:rgba(255,255,255,.4)}
+.pillars{padding:28px;background:#fff;border:1px solid var(--line);border-radius:12px}
+.pillars-label{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--mute);display:block;margin-bottom:20px}
+.pillar-row{margin-bottom:16px}
+.pillar-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+.pillar-name{font-size:13px;color:var(--ink);font-weight:600}
+.pillar-code{font-family:var(--mono);font-size:10px;color:var(--mute);margin-left:4px}
+.pillar-score{font-family:var(--mono);font-size:12px}
+.bar-track{height:6px;background:#F3F4F6;border-radius:3px;overflow:hidden}
+.bar-fill{height:100%;border-radius:3px;transition:width .7s ease}
+.result-cta{margin-top:20px;padding:28px;background:var(--blue);color:#fff;border-radius:12px;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center}
+.result-cta-tag{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:rgba(255,255,255,.6);display:block}
+.result-cta-h{font-family:var(--serif);font-size:28px;font-weight:400;margin:8px 0 6px;letter-spacing:-.01em}
+.result-cta-p{font-size:14px;color:rgba(255,255,255,.82);line-height:1.5}
+.result-cta-btns{display:flex;flex-direction:column;gap:10px;flex-shrink:0}
+.result-cta-btns a{padding:13px 20px;border-radius:6px;font-size:13px;font-weight:600;text-align:center;white-space:nowrap;transition:background .15s}
+.cta-white{background:#fff;color:var(--ink)}
+.cta-white:hover{background:var(--paper)}
+.cta-border{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.35)}
+.cta-border:hover{background:rgba(255,255,255,.1)}
+
+/* ── PROOF ── */
+#proof{background:#fff}
+.proof-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+blockquote{font-family:var(--serif);font-size:clamp(24px,2.8vw,36px);line-height:1.15;color:var(--ink);font-weight:400;letter-spacing:-.012em;margin:0 0 24px;padding-left:20px;border-left:2.5px solid var(--blue)}
+blockquote em{color:var(--blue);font-style:italic}
+.quote-attr{display:flex;align-items:center;gap:12px}
+.quote-avatar{width:46px;height:46px;border-radius:50%;background:var(--blue-soft);display:grid;place-items:center;font-weight:700;color:var(--blue);font-size:15px;flex-shrink:0}
+.quote-name{font-size:14px;font-weight:600;color:var(--ink)}
+.quote-role{font-size:12px;color:var(--mute)}
+.proof-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.proof-stat{padding:24px;background:var(--paper);border:1px solid var(--line);border-radius:10px}
+.proof-stat-val{font-family:var(--serif);font-size:34px;color:var(--blue);line-height:1}
+.proof-stat-l{font-size:12px;color:var(--body);margin-top:8px}
+
+/* ── FAQ ── */
+#faq{background:var(--paper)}
+.faq-list{border-top:1px solid var(--line);margin-top:32px}
+.faq-item{border-bottom:1px solid var(--line)}
+.faq-btn{width:100%;text-align:left;background:none;border:none;padding:22px 0;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.faq-q-wrap{display:flex;align-items:baseline;gap:16px}
+.faq-n{font-family:var(--mono);font-size:12px;color:var(--blue)}
+.faq-q{font-size:18px;font-weight:600;color:var(--ink)}
+.faq-plus{font-size:22px;color:var(--blue);flex-shrink:0;transition:transform .2s;display:inline-block}
+.faq-plus.open{transform:rotate(45deg)}
+.faq-answer{font-size:15px;color:var(--body);line-height:1.6;padding:0 0 24px 40px;max-width:700px;display:none}
+.faq-answer.open{display:block}
+
+/* ── CTA BANNER ── */
+#cta-banner{background:#fff;padding:72px 0}
+.cta-inner{background:var(--ink);border-radius:16px;padding:56px 64px;display:grid;grid-template-columns:1fr auto;gap:32px;align-items:center}
+.cta-tag{font-family:var(--mono);font-size:11px;color:rgba(255,255,255,.5);letter-spacing:.14em;display:block}
+.cta-h{font-family:var(--serif);font-size:clamp(32px,4vw,46px);font-weight:400;color:#fff;margin:12px 0 10px;letter-spacing:-.015em;line-height:1.05}
+.cta-h em{color:var(--blue);font-style:italic}
+.cta-p{font-size:15px;color:rgba(255,255,255,.7);line-height:1.5}
+.cta-btn{padding:16px 28px;background:var(--blue);color:#fff;border-radius:8px;font-size:15px;font-weight:600;white-space:nowrap;transition:background .15s;display:inline-block}
+.cta-btn:hover{background:#0642cc}
+
+/* ── FOOTER ── */
+footer{padding:52px 0 36px;background:var(--ink);color:rgba(255,255,255,.65)}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:36px}
+.footer-brand{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.footer-brand span{color:#fff;font-weight:700;font-size:15px}
+.footer-desc{font-size:13px;line-height:1.55;max-width:340px}
+.footer-pills{display:flex;gap:10px;margin-top:20px}
+.footer-pill{font-size:12px;padding:5px 10px;border:1px solid rgba(255,255,255,.15);border-radius:4px;transition:color .15s}
+.footer-pill:hover{color:#fff}
+.footer-col-label{font-family:var(--mono);font-size:10px;color:rgba(255,255,255,.35);letter-spacing:.14em;display:block;margin-bottom:14px}
+.footer-col a{display:block;font-size:13px;margin-bottom:8px;opacity:.82;transition:opacity .15s}
+.footer-col a:hover{opacity:1}
+.footer-bottom{padding-top:20px;border-top:1px solid rgba(255,255,255,.1);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-size:11px}
+.footer-bottom .mono{font-family:var(--mono);color:rgba(255,255,255,.35);letter-spacing:.08em}
+
+/* ── LOGO SVG helper ── */
+.logo-svg{display:block;flex-shrink:0}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  .container{padding:0 28px}
+  .nav-inner{padding:0 28px}
+  .nav-links{display:none}
+  .hero-stats{grid-template-columns:repeat(2,1fr)}
+  .how-grid{grid-template-columns:1fr}
+  .proof-grid{grid-template-columns:1fr;gap:36px}
+  .results-grid{grid-template-columns:1fr}
+  .result-cta{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:28px}
+  .cta-inner{grid-template-columns:1fr;text-align:center}
+  .cta-inner .cta-btn{width:100%;text-align:center}
+}
+@media(max-width:540px){
+  .hero-stats{grid-template-columns:1fr 1fr}
+  .diag-header{flex-direction:column;align-items:flex-start}
+  .progress-wrap{width:100%}
+  .diag-card{padding:24px}
+  .q-hint{display:none}
+  .footer-grid{grid-template-columns:1fr}
+  .result-cta-btns{flex-direction:row;flex-wrap:wrap}
+  .result-cta-btns a{flex:1 1 140px}
+  #cta-banner{padding:48px 0}
+  .cta-inner{padding:36px 28px}
+}
 </style>
 </head>
 <body>
 
-<div id="root"></div>
+<!-- ─── NAV ─── -->
+<nav id="nav">
+  <div class="nav-inner">
+    <a href="#" class="nav-brand">
+      <svg class="logo-svg" width="28" height="28" viewBox="0 0 33 50" fill="none">
+        <path d="M33 49.3L31.74 49.22C23.59 48.64 17.1 42.16 16.5 34.01C15.4 42.33 8.58 48.73 .19 49.29L0 49.31V0H33V49.3Z" fill="#084BE4"/>
+        <path d="M16.59 17.48s.22 13.53 14.78 15.3H1.29s12.61.33 15.3-15.3Z" fill="#fff"/>
+        <path d="M16.59 1.08s.22 13.53 14.78 15.3H1.29s12.61.33 15.3-15.3Z" fill="#fff"/>
+      </svg>
+      Impact Beacon
+    </a>
+    <div class="nav-links">
+      <a href="#">Our Story</a>
+      <a href="#">Solutions</a>
+      <a href="#">Knowledge Blueprint</a>
+      <a href="#diag" class="active">Impact Readiness Review</a>
+      <a href="#">Contact</a>
+    </div>
+    <a href="#diag" class="nav-cta">Book discovery call →</a>
+  </div>
+</nav>
 
-<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" crossorigin="anonymous"></script>
-<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" crossorigin="anonymous"></script>
-<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" crossorigin="anonymous"></script>
+<!-- ─── HERO ─── -->
+<section id="hero">
+  <!-- Decorative beacon mark -->
+  <div class="hero-beacon" aria-hidden="true">
+    <svg width="440" height="440" viewBox="0 0 33 50" fill="none">
+      <path d="M33 49.3L31.74 49.22C23.59 48.64 17.1 42.16 16.5 34.01C15.4 42.33 8.58 48.73 .19 49.29L0 49.31V0H33V49.3Z" fill="#084BE4"/>
+      <path d="M16.59 17.48s.22 13.53 14.78 15.3H1.29s12.61.33 15.3-15.3Z" fill="#fff"/>
+      <path d="M16.59 1.08s.22 13.53 14.78 15.3H1.29s12.61.33 15.3-15.3Z" fill="#fff"/>
+    </svg>
+  </div>
+  <div class="container">
+    <div class="hero-badge">
+      <span></span>
+      FREE · 8 QUESTIONS · 5 MINUTES · NO LOGIN
+    </div>
+    <h1 class="hero-headline">The <em>Impact&nbsp;Readiness</em> Review.</h1>
+    <p class="hero-sub">A 4-week systems diagnostic for nonprofits ready to scale — starting with 8 questions you can answer in five minutes.</p>
+    <div class="hero-actions">
+      <button class="btn btn-primary" onclick="scrollToDiag()">Start the diagnostic →</button>
+      <a href="#how" class="btn btn-outline">How the IRR works</a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-value">90+</div><span class="stat-label">Nonprofits scoped</span></div>
+      <div><div class="stat-value">$320M</div><span class="stat-label">Donor revenue under systems</span></div>
+      <div><div class="stat-value">4 wks</div><span class="stat-label">From diagnostic to roadmap</span></div>
+      <div><div class="stat-value">100%</div><span class="stat-label">Money-back if no insight</span></div>
+    </div>
+  </div>
+</section>
 
-<script type="text/babel" data-presets="env,react">
-const { useState, useEffect, useRef, useMemo } = React;
+<!-- ─── HOW IT WORKS ─── -->
+<section id="how" class="section">
+  <div class="container">
+    <span class="mono" style="color:var(--blue);letter-spacing:.16em;font-size:11px">/ HOW IT WORKS</span>
+    <h2 class="serif" style="font-size:clamp(32px,4vw,50px);font-weight:400;color:var(--ink);margin:14px 0 0;letter-spacing:-.015em;line-height:1.05;max-width:660px">
+      Three steps. <em style="color:var(--blue)">One scored report.</em><br>A roadmap your board can sign off on.
+    </h2>
+    <div class="how-grid">
+      <div class="how-step">
+        <div class="how-step-head">
+          <span class="how-step-num">01</span>
+          <span class="how-step-tag">TODAY</span>
+        </div>
+        <h3>Take the diagnostic</h3>
+        <p>8 questions across 4 pillars: donor lifecycle, people, ops, governance. Five minutes.</p>
+      </div>
+      <div class="how-step">
+        <div class="how-step-head">
+          <span class="how-step-num">02</span>
+          <span class="how-step-tag">INSTANT</span>
+        </div>
+        <h3>Get your scored report</h3>
+        <p>A 1-page systems readiness scorecard, mapped against orgs of your size and stage.</p>
+      </div>
+      <div class="how-step">
+        <div class="how-step-head">
+          <span class="how-step-num">03</span>
+          <span class="how-step-tag">OPTIONAL · $50K</span>
+        </div>
+        <h3>Scope the full IRR</h3>
+        <p>A 30-min call with our MD to scope a 4-week diagnostic if (and only if) it makes sense.</p>
+      </div>
+    </div>
+  </div>
+</section>
 
-/* ─── Brand tokens ─── */
-const B = {
-  blue:     '#084BE4',
-  blueInk:  '#0934A0',
-  blueSoft: '#E8EEFD',
-  ink:      '#0B0F1A',
-  body:     '#2A3142',
-  mute:     '#6B7280',
-  line:     '#E5E7EB',
-  paper:    '#FAF8F4',
-};
+<!-- ─── DIAGNOSTIC ─── -->
+<section id="diag" class="section" style="background:var(--paper)">
+  <div class="container">
+    <div class="diag-header">
+      <div>
+        <span class="mono" style="color:var(--blue);letter-spacing:.14em;font-size:11px">/ THE DIAGNOSTIC</span>
+        <h2 class="diag-title" id="diag-title">Ready when you are.</h2>
+      </div>
+      <div class="progress-wrap" id="progress-wrap" style="display:none">
+        <div class="progress-label" id="progress-label">0% COMPLETE</div>
+        <div class="progress-track"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+      </div>
+    </div>
 
-/* ─── Logo mark SVG ─── */
-const LogoMark = ({ size = 28, color = B.blue, mono = false }) => (
-  <svg width={size} height={size} viewBox="0 0 33 50" fill="none"
-    xmlns="http://www.w3.org/2000/svg" style={{ display: 'block', flexShrink: 0 }}>
-    <path d="M33.0021 49.3022L31.7355 49.215C23.5854 48.6384 17.095 42.1568 16.501 34.0068C15.4004 42.3315 8.5781 48.7258 0.192177 49.2936L0 49.3111V0H33.0021V49.3022Z"
-      fill={color}/>
-    <path d="M16.5884 17.4795C16.5884 17.4795 16.8068 31.0106 31.3686 32.7751H1.29284C1.29284 32.7751 13.9067 33.107 16.5884 17.4795Z"
-      fill={mono ? color : '#fff'}/>
-    <path d="M16.5884 1.08325C16.5884 1.08325 16.8068 14.6143 31.3686 16.3789H1.29284C1.29284 16.3789 13.9067 16.7107 16.5884 1.08325Z"
-      fill={mono ? color : '#fff'}/>
-  </svg>
-);
+    <div class="diag-card" id="diag-card">
+      <!-- JS will render content here -->
+    </div>
+  </div>
+</section>
 
-/* ─── 8-Question diagnostic data ─── */
+<!-- ─── PROOF ─── -->
+<section id="proof" class="section">
+  <div class="container">
+    <div class="proof-grid">
+      <div>
+        <span class="mono" style="color:var(--blue);letter-spacing:.14em;font-size:11px;display:block;margin-bottom:16px">/ IN THEIR WORDS</span>
+        <blockquote>
+          "We thought we needed a new CRM. The IRR showed us we needed a new operating cadence.
+          That diagnosis saved us <em>$180K</em> and a year."
+        </blockquote>
+        <div class="quote-attr">
+          <div class="quote-avatar">RP</div>
+          <div>
+            <div class="quote-name">Renee Parikh</div>
+            <div class="quote-role">Executive Director · $8M civic nonprofit · NYC</div>
+          </div>
+        </div>
+      </div>
+      <div class="proof-stats">
+        <div class="proof-stat"><div class="proof-stat-val">&lt; 5 min</div><div class="proof-stat-l">to complete the diagnostic</div></div>
+        <div class="proof-stat"><div class="proof-stat-val">48 hrs</div><div class="proof-stat-l">to your tailored report</div></div>
+        <div class="proof-stat"><div class="proof-stat-val">4 wks</div><div class="proof-stat-l">for the full IRR engagement</div></div>
+        <div class="proof-stat"><div class="proof-stat-val">$50K</div><div class="proof-stat-l">IRR investment · fixed-fee</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FAQ ─── -->
+<section id="faq" class="section">
+  <div class="container" style="max-width:880px">
+    <span class="mono" style="color:var(--blue);letter-spacing:.14em;font-size:11px">/ FAQ</span>
+    <h2 class="serif" style="font-size:clamp(30px,4vw,46px);font-weight:400;color:var(--ink);margin:14px 0 0;letter-spacing:-.015em">The five things people ask.</h2>
+    <div class="faq-list" id="faq-list">
+      <!-- JS rendered -->
+    </div>
+  </div>
+</section>
+
+<!-- ─── CTA BANNER ─── -->
+<div id="cta-banner">
+  <div class="container">
+    <div class="cta-inner">
+      <div>
+        <span class="cta-tag">START FREE · NO LOGIN</span>
+        <h2 class="cta-h">Take the diagnostic.<br><em>Five minutes.</em> A scored report.</h2>
+        <p class="cta-p">8 questions across 4 pillars. Instant results. No sales call required.</p>
+      </div>
+      <a href="#diag" class="cta-btn" onclick="scrollToDiag();return false">Start the diagnostic →</a>
+    </div>
+  </div>
+</div>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">
+          <svg class="logo-svg" width="26" height="26" viewBox="0 0 33 50" fill="none">
+            <path d="M33 49.3L31.74 49.22C23.59 48.64 17.1 42.16 16.5 34.01C15.4 42.33 8.58 48.73 .19 49.29L0 49.31V0H33V49.3Z" fill="#fff"/>
+            <path d="M16.59 17.48s.22 13.53 14.78 15.3H1.29s12.61.33 15.3-15.3Z" fill="#084BE4"/>
+            <path d="M16.59 1.08s.22 13.53 14.78 15.3H1.29s12.61.33 15.3-15.3Z" fill="#084BE4"/>
+          </svg>
+          <span>Impact Beacon</span>
+        </div>
+        <p class="footer-desc">Systems-first advisory for nonprofits ready to scale with resilience.</p>
+        <div class="footer-pills">
+          <a href="#" class="footer-pill">LinkedIn</a>
+          <a href="#" class="footer-pill">Newsletter</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <span class="footer-col-label">SOLUTIONS</span>
+        <a href="#">DLCM</a><a href="#">PCTS</a><a href="#">OCIS</a><a href="#">GFSA</a>
+      </div>
+      <div class="footer-col">
+        <span class="footer-col-label">COMPANY</span>
+        <a href="#">Our Story</a><a href="#">Our People</a><a href="#">Knowledge Blueprint</a>
+      </div>
+      <div class="footer-col">
+        <span class="footer-col-label">LOCATION</span>
+        <a href="#">Meydan Grandstand</a><a href="#">Dubai, UAE</a>
+        <a href="mailto:info@impactbeacon.ae">info@impactbeacon.ae</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Impact Beacon · All rights reserved.</span>
+      <span class="mono">IMPACT-READINESS-REVIEW / V1</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ══════════════════════════════════════════
+   Diagnostic data
+══════════════════════════════════════════ */
 const QUESTIONS = [
   {
-    pillar: 'OPERATIONAL CONTINUITY',
-    code: 'OCIS',
-    q: 'If your #2 took 3 weeks of unplanned leave tomorrow, what breaks?',
-    options: [
-      { label: 'Nothing — SOPs and dashboards cover the basics.', score: 4 },
-      { label: 'A few reports slip but the org keeps moving.', score: 3 },
-      { label: 'Fundraising decisions stall; a renewal might wobble.', score: 2 },
-      { label: "We'd miss board cycles. Things get bad.", score: 1 },
-    ],
+    pillar:'OPERATIONAL CONTINUITY', code:'OCIS',
+    q:'If your #2 took 3 weeks of unplanned leave tomorrow, what breaks?',
+    opts:[
+      {label:'Nothing — SOPs and dashboards cover the basics.',score:4},
+      {label:'A few reports slip but the org keeps moving.',score:3},
+      {label:'Fundraising decisions stall; a renewal might wobble.',score:2},
+      {label:"We'd miss board cycles. Things get bad.",score:1},
+    ]
   },
   {
-    pillar: 'DONOR LIFECYCLE',
-    code: 'DLCM',
-    q: 'How long does it take to pull a clean, donor-segmented retention report?',
-    options: [
-      { label: 'Self-serve dashboard. Under an hour.', score: 4 },
-      { label: 'Half a day with our ops lead.', score: 3 },
-      { label: '2–3 days of manual stitching across tools.', score: 2 },
-      { label: "We don't produce this report.", score: 1 },
-    ],
+    pillar:'DONOR LIFECYCLE', code:'DLCM',
+    q:'How long does it take to pull a clean, donor-segmented retention report?',
+    opts:[
+      {label:'Self-serve dashboard. Under an hour.',score:4},
+      {label:'Half a day with our ops lead.',score:3},
+      {label:'2–3 days of manual stitching across tools.',score:2},
+      {label:"We don't produce this report.",score:1},
+    ]
   },
   {
-    pillar: 'GOVERNANCE',
-    code: 'GFSA',
-    q: "How close to your last audit was your most recent month's close?",
-    options: [
-      { label: 'Within 5 working days. Always.', score: 4 },
-      { label: '10–15 working days, with rare slips.', score: 3 },
-      { label: 'Over 3 weeks, regularly.', score: 2 },
-      { label: "We're running on best-effort estimates.", score: 1 },
-    ],
+    pillar:'GOVERNANCE', code:'GFSA',
+    q:"How close to your last audit was your most recent month's close?",
+    opts:[
+      {label:'Within 5 working days. Always.',score:4},
+      {label:'10–15 working days, with rare slips.',score:3},
+      {label:'Over 3 weeks, regularly.',score:2},
+      {label:"We're running on best-effort estimates.",score:1},
+    ]
   },
   {
-    pillar: 'PEOPLE & CULTURE',
-    code: 'PCTS',
-    q: 'When a key role opens, how do you fill it?',
-    options: [
-      { label: 'Internal succession plan plus an active bench.', score: 4 },
-      { label: 'Network outreach and a documented JD.', score: 3 },
-      { label: 'We post and pray. Usually fills in 90+ days.', score: 2 },
-      { label: "It's painful. We've lost programs to vacancies.", score: 1 },
-    ],
+    pillar:'PEOPLE & CULTURE', code:'PCTS',
+    q:'When a key role opens, how do you fill it?',
+    opts:[
+      {label:'Internal succession plan plus an active bench.',score:4},
+      {label:'Network outreach and a documented JD.',score:3},
+      {label:'We post and pray. Usually fills in 90+ days.',score:2},
+      {label:"It's painful. We've lost programs to vacancies.",score:1},
+    ]
   },
   {
-    pillar: 'PIPELINE',
-    code: 'DLCM',
-    q: 'How are funding opportunities prioritized today?',
-    options: [
-      { label: 'Scored against a rubric before LOI is written.', score: 4 },
-      { label: 'Triaged in a weekly stand-up. Mostly fit-tested.', score: 3 },
-      { label: 'Whatever lands first or feels promising.', score: 2 },
-      { label: 'Whoever shouts loudest in the staff meeting.', score: 1 },
-    ],
+    pillar:'PIPELINE', code:'DLCM',
+    q:'How are funding opportunities prioritized today?',
+    opts:[
+      {label:'Scored against a rubric before LOI is written.',score:4},
+      {label:'Triaged in a weekly stand-up. Mostly fit-tested.',score:3},
+      {label:'Whatever lands first or feels promising.',score:2},
+      {label:'Whoever shouts loudest in the staff meeting.',score:1},
+    ]
   },
   {
-    pillar: 'DIGITAL LITERACY',
-    code: 'OCIS',
-    q: 'Of your last 5 hires, how many are confident with modern tooling (CRM, dashboards, AI)?',
-    options: [
-      { label: '5 of 5. We hired for it.', score: 4 },
-      { label: '3–4. Most picked it up quickly.', score: 3 },
-      { label: '1–2. Adoption is patchy.', score: 2 },
-      { label: '0. Every rollout dies in training.', score: 1 },
-    ],
+    pillar:'DIGITAL LITERACY', code:'OCIS',
+    q:'Of your last 5 hires, how many are confident with modern tooling (CRM, dashboards, AI)?',
+    opts:[
+      {label:'5 of 5. We hired for it.',score:4},
+      {label:'3–4. Most picked it up quickly.',score:3},
+      {label:'1–2. Adoption is patchy.',score:2},
+      {label:'0. Every rollout dies in training.',score:1},
+    ]
   },
   {
-    pillar: 'LEADERSHIP',
-    code: 'PCTS',
-    q: "Your ED's calendar this quarter is dominated by:",
-    options: [
-      { label: 'Strategy and donor cultivation. Ops runs without them.', score: 4 },
-      { label: 'A healthy mix; some firefighting.', score: 3 },
-      { label: 'Filling in for missing systems and people.', score: 2 },
-      { label: "They're the bottleneck. Everyone knows.", score: 1 },
-    ],
+    pillar:'LEADERSHIP', code:'PCTS',
+    q:"Your ED's calendar this quarter is dominated by:",
+    opts:[
+      {label:'Strategy and donor cultivation. Ops runs without them.',score:4},
+      {label:'A healthy mix; some firefighting.',score:3},
+      {label:'Filling in for missing systems and people.',score:2},
+      {label:"They're the bottleneck. Everyone knows.",score:1},
+    ]
   },
   {
-    pillar: 'GROWTH READINESS',
-    code: 'GFSA',
-    q: 'If a funder offered to triple your budget tomorrow, you would:',
-    options: [
-      { label: 'Take it. Our systems were built for 3×.', score: 4 },
-      { label: 'Take it cautiously and hire fast.', score: 3 },
-      { label: 'Hesitate. Growth would expose every seam.', score: 2 },
-      { label: 'Decline or phase it. It would break us.', score: 1 },
-    ],
+    pillar:'GROWTH READINESS', code:'GFSA',
+    q:'If a funder offered to triple your budget tomorrow, you would:',
+    opts:[
+      {label:'Take it. Our systems were built for 3×.',score:4},
+      {label:'Take it cautiously and hire fast.',score:3},
+      {label:'Hesitate. Growth would expose every seam.',score:2},
+      {label:'Decline or phase it. It would break us.',score:1},
+    ]
   },
 ];
 
-/* ─── Score calculation ─── */
-const computeResults = (answers) => {
-  const total = answers.reduce((s, a) => s + (a?.score ?? 0), 0);
-  const pct = Math.round((total / (QUESTIONS.length * 4)) * 100);
-  const pillars = { DLCM: [], PCTS: [], OCIS: [], GFSA: [] };
-  QUESTIONS.forEach((q, i) => pillars[q.code].push(answers[i]?.score ?? 0));
-  const pillarScores = Object.fromEntries(
-    Object.entries(pillars).map(([k, arr]) => [
-      k, Math.round((arr.reduce((a, b) => a + b, 0) / (arr.length * 4)) * 100),
-    ])
-  );
+const PILLAR_NAMES = {DLCM:'Donor Lifecycle',PCTS:'People & Culture',OCIS:'Operational Continuity',GFSA:'Governance & Finance'};
+
+/* ══════════════════════════════════════════
+   State
+══════════════════════════════════════════ */
+const state = {
+  phase: 'intro',   // intro | question | results
+  idx: 0,
+  answers: new Array(QUESTIONS.length).fill(null),
+};
+
+/* ══════════════════════════════════════════
+   Scoring
+══════════════════════════════════════════ */
+function computeResults(answers) {
+  const total = answers.reduce((s,a)=>s+(a||0),0);
+  const pct   = Math.round(total/(QUESTIONS.length*4)*100);
+  const pillars = {DLCM:[],PCTS:[],OCIS:[],GFSA:[]};
+  QUESTIONS.forEach((q,i)=>pillars[q.code].push(answers[i]||0));
+  const pillarScores = {};
+  Object.entries(pillars).forEach(([k,arr])=>{
+    pillarScores[k]=Math.round(arr.reduce((a,b)=>a+b,0)/(arr.length*4)*100);
+  });
   let tier;
-  if (pct >= 80) tier = { label: 'SCALE READY',  color: '#1F8A5B', desc: 'Your systems can absorb 2–3× growth. Time to invest in moats, not duct tape.' };
-  else if (pct >= 60) tier = { label: 'BUILD MODE',   color: B.blue,    desc: 'Strong fundamentals. Targeted system gaps are slowing your next chapter.' };
-  else if (pct >= 40) tier = { label: 'FRICTION ZONE', color: '#D97757', desc: "You're running on willpower, not systems. Growth here costs more than it should." };
-  else                tier = { label: 'CRITICAL',      color: '#B43A3A', desc: 'Operating system is below the threshold for safe scaling. Stabilise first.' };
-  return { total, pct, pillarScores, tier };
-};
+  if(pct>=80) tier={label:'SCALE READY', color:'#1F8A5B',desc:'Your systems can absorb 2–3× growth. Time to invest in moats, not duct tape.'};
+  else if(pct>=60) tier={label:'BUILD MODE',  color:'#084BE4',desc:'Strong fundamentals. Targeted system gaps are slowing your next chapter.'};
+  else if(pct>=40) tier={label:'FRICTION ZONE',color:'#D97757',desc:"You're running on willpower, not systems. Growth here costs more than it should."};
+  else              tier={label:'CRITICAL',     color:'#B43A3A',desc:'Operating system is below the threshold for safe scaling. Stabilise first.'};
+  return {total,pct,pillarScores,tier};
+}
 
-/* ─── Mono label ─── */
-const Mono = ({ children, style = {} }) => (
-  <span style={{ fontFamily: '"JetBrains Mono", monospace', ...style }}>{children}</span>
-);
+/* ══════════════════════════════════════════
+   Render helpers
+══════════════════════════════════════════ */
+function h(tag,attrs,inner){
+  const el=document.createElement(tag);
+  Object.entries(attrs||{}).forEach(([k,v])=>{
+    if(k==='class') el.className=v;
+    else if(k==='style') el.setAttribute('style',v);
+    else if(k.startsWith('on')) el.addEventListener(k.slice(2).toLowerCase(),v);
+    else el.setAttribute(k,v);
+  });
+  if(typeof inner==='string') el.innerHTML=inner;
+  else if(inner instanceof Node) el.appendChild(inner);
+  else if(Array.isArray(inner)) inner.forEach(c=>c&&el.appendChild(c));
+  return el;
+}
+function txt(s){return document.createTextNode(s)}
+function div(cls,inner){return h('div',{class:cls},inner)}
 
-/* ─── Top navigation ─── */
-const TopNav = () => {
-  const [scrolled, setScrolled] = useState(false);
-  useEffect(() => {
-    const fn = () => setScrolled(window.scrollY > 8);
-    window.addEventListener('scroll', fn, { passive: true });
-    return () => window.removeEventListener('scroll', fn);
-  }, []);
+/* ══════════════════════════════════════════
+   Render: Intro
+══════════════════════════════════════════ */
+function renderIntro(card){
+  card.style.justifyContent='center';
+  card.innerHTML='';
+  document.getElementById('diag-title').textContent='Ready when you are.';
+  document.getElementById('progress-wrap').style.display='none';
+  card.appendChild(h('div',{class:'intro-center'},[
+    h('div',{class:'intro-icon'},[
+      svgLogo(38,'#084BE4',true)
+    ]),
+    h('h3',{class:'intro-h'},'Honest answers. Scored against 90+ nonprofits.'),
+    h('p',{class:'intro-p'},'No login. No email gate until you ask for the full report.<br>We\'ll show your score the moment you finish.'),
+    h('button',{class:'btn btn-primary',style:'font-size:15px;padding:15px 32px',onclick:startDiag},'Begin · 5 minutes →'),
+    h('p',{class:'intro-meta'},'8 QUESTIONS · 4 PILLARS · 1 SCORED REPORT'),
+  ]));
+}
 
-  return (
-    <header style={{
-      position: 'sticky', top: 0, zIndex: 50,
-      background: scrolled ? 'rgba(255,255,255,0.96)' : '#fff',
-      backdropFilter: scrolled ? 'blur(12px)' : 'none',
-      borderBottom: `1px solid ${B.line}`,
-      transition: 'box-shadow 200ms',
-      boxShadow: scrolled ? '0 2px 12px rgba(0,0,0,0.07)' : 'none',
-    }}>
-      <div className="nav-inner" style={{ maxWidth: 1200, margin: '0 auto', padding: '0 56px', height: 68, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 24 }}>
-        <a href="#" style={{ display: 'flex', alignItems: 'center', gap: 10, textDecoration: 'none' }}>
-          <LogoMark size={30} color={B.blue} mono />
-          <span style={{ fontWeight: 700, fontSize: 16, color: B.ink, letterSpacing: '-0.01em' }}>Impact Beacon</span>
-        </a>
+/* ══════════════════════════════════════════
+   Render: Question
+══════════════════════════════════════════ */
+function renderQuestion(card){
+  const q   = QUESTIONS[state.idx];
+  const sel = state.answers[state.idx];
+  const total = QUESTIONS.length;
+  card.style.justifyContent='flex-start';
+  card.innerHTML='';
 
-        <nav className="nav-links" style={{ display: 'flex', gap: 28, fontSize: 13, color: B.body }}>
-          {['Our Story', 'Solutions', 'Knowledge Blueprint'].map(l => (
-            <a key={l} href="#" style={{ color: 'inherit', textDecoration: 'none', opacity: 0.85 }}
-              onMouseEnter={e => e.currentTarget.style.opacity = 1}
-              onMouseLeave={e => e.currentTarget.style.opacity = '0.85'}>{l}</a>
-          ))}
-          <a href="#diag" style={{ color: B.blue, textDecoration: 'none', fontWeight: 600 }}>
-            Impact Readiness Review
-          </a>
-          <a href="#" style={{ color: 'inherit', textDecoration: 'none', opacity: 0.85 }}
-            onMouseEnter={e => e.currentTarget.style.opacity = 1}
-            onMouseLeave={e => e.currentTarget.style.opacity = '0.85'}>Contact</a>
-        </nav>
+  // Update header
+  document.getElementById('diag-title').textContent=`Question ${state.idx+1} of ${total}.`;
+  const pct=((state.idx+(sel!==null?1:0))/total)*100;
+  document.getElementById('progress-wrap').style.display='block';
+  document.getElementById('progress-fill').style.width=pct+'%';
+  document.getElementById('progress-label').textContent=Math.round(pct)+'% COMPLETE';
 
-        <a href="#diag" style={{
-          padding: '10px 18px', background: B.ink, color: '#fff',
-          borderRadius: 6, fontSize: 13, fontWeight: 600, textDecoration: 'none',
-          whiteSpace: 'nowrap', transition: 'background 150ms',
-        }}
-          onMouseEnter={e => e.currentTarget.style.background = B.blueInk}
-          onMouseLeave={e => e.currentTarget.style.background = B.ink}>
-          Book discovery call →
-        </a>
-      </div>
-    </header>
+  // Build question UI
+  const head = div('q-head',[
+    h('div',{},[
+      h('span',{class:'q-meta'},`${pad(state.idx+1)} / ${pad(total)} · ${q.pillar}`),
+      h('h3',{class:'q-text'},esc(q.q)),
+    ]),
+    h('div',{class:'q-code'},q.code),
+  ]);
+
+  const opts = div('options',
+    q.opts.map((o,i)=>{
+      const btn=h('button',{
+        class:'opt'+(sel===i?' selected':''),
+        onclick:()=>selectAnswer(i,o.score)
+      },[
+        h('span',{class:'opt-circle'},sel===i?'✓':String.fromCharCode(65+i)),
+        h('span',{style:'flex:1'},esc(o.label)),
+        h('span',{class:'opt-score'},'+'+o.score),
+      ]);
+      return btn;
+    })
   );
-};
 
-/* ─── Hero ─── */
-const Hero = ({ onStart }) => (
-  <section style={{
-    padding: '72px 56px 56px',
-    background: B.paper,
-    borderBottom: `1px solid ${B.line}`,
-    position: 'relative', overflow: 'hidden',
-  }}>
-    {/* Background beacon decoration */}
-    <div style={{ position: 'absolute', right: -100, top: -60, opacity: 0.06, transform: 'rotate(8deg)', pointerEvents: 'none' }}>
-      <LogoMark size={440} color={B.blue} mono />
-    </div>
+  const prevBtn=h('button',{
+    class:'btn btn-ghost',
+    style:state.idx===0?'opacity:.35;cursor:not-allowed':'',
+    onclick:goPrev,
+  },'← Previous');
+  if(state.idx===0) prevBtn.disabled=true;
 
-    <div style={{ maxWidth: 1100, margin: '0 auto', position: 'relative' }}>
-      {/* Badge */}
-      <div style={{
-        display: 'inline-flex', alignItems: 'center', gap: 8,
-        padding: '6px 14px', border: `1px solid ${B.blue}`,
-        borderRadius: 100, color: B.blue,
-        background: 'rgba(8,75,228,0.04)',
-      }}>
-        <span style={{ width: 6, height: 6, borderRadius: '50%', background: B.blue, flexShrink: 0 }}/>
-        <Mono style={{ fontSize: 11, letterSpacing: '0.12em' }}>FREE · 8 QUESTIONS · 5 MINUTES · NO LOGIN</Mono>
-      </div>
+  const nextBtn=h('button',{
+    class:'btn'+(sel===null?' btn-ghost':' btn-primary'),
+    style:sel===null?'cursor:not-allowed':'',
+    onclick:goNext,
+  },(state.idx===total-1?'See my score':'Next')+' →');
+  if(sel===null) nextBtn.disabled=true;
 
-      {/* Headline */}
-      <h1 className="hero-headline" style={{
-        fontFamily: '"Instrument Serif", Georgia, serif',
-        fontWeight: 400, fontSize: 88, lineHeight: 0.97,
-        letterSpacing: '-0.025em', color: B.ink,
-        margin: '24px 0 0', maxWidth: 900,
-      }}>
-        The <em style={{ color: B.blue }}>Impact Readiness</em>{' '}Review.
-      </h1>
+  const nav=h('div',{class:'q-nav'},[
+    prevBtn,
+    h('span',{class:'q-hint'},'Use ← → to navigate · 1–4 to select'),
+    nextBtn,
+  ]);
 
-      <p style={{
-        fontSize: 22, lineHeight: 1.45, color: B.body,
-        margin: '22px 0 0', maxWidth: 680, fontWeight: 400,
-      }}>
-        A 4-week systems diagnostic for nonprofits ready to scale —
-        starting with 8 questions you can answer in five minutes.
-      </p>
+  card.appendChild(head);
+  card.appendChild(opts);
+  card.appendChild(nav);
+}
 
-      {/* CTAs */}
-      <div className="hero-actions" style={{ display: 'flex', gap: 12, marginTop: 36, flexWrap: 'wrap' }}>
-        <button onClick={onStart} style={{
-          padding: '15px 26px', background: B.blue, color: '#fff',
-          border: 'none', borderRadius: 6, fontSize: 15, fontWeight: 600,
-          cursor: 'pointer',
-          display: 'inline-flex', alignItems: 'center', gap: 8,
-          transition: 'background 150ms',
-        }}
-          onMouseEnter={e => e.currentTarget.style.background = B.blueInk}
-          onMouseLeave={e => e.currentTarget.style.background = B.blue}>
-          Start the diagnostic <span>→</span>
-        </button>
-        <a href="#how" style={{
-          padding: '15px 24px', color: B.ink, textDecoration: 'none',
-          fontSize: 15, fontWeight: 500,
-          border: `1.5px solid ${B.ink}`, borderRadius: 6,
-          transition: 'background 150ms',
-        }}
-          onMouseEnter={e => { e.currentTarget.style.background = B.ink; e.currentTarget.style.color = '#fff'; }}
-          onMouseLeave={e => { e.currentTarget.style.background = 'transparent'; e.currentTarget.style.color = B.ink; }}>
-          How the IRR works
-        </a>
-      </div>
+/* ══════════════════════════════════════════
+   Render: Results
+══════════════════════════════════════════ */
+function renderResults(card){
+  card.style.justifyContent='flex-start';
+  card.innerHTML='';
+  document.getElementById('diag-title').textContent='Your score is in.';
+  document.getElementById('progress-wrap').style.display='none';
 
-      {/* Trust strip */}
-      <div className="hero-grid" style={{
-        marginTop: 60, display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)',
-        gap: 32, paddingTop: 32, borderTop: `1px solid ${B.line}`,
-      }}>
-        {[
-          ['90+',  'Nonprofits scoped'],
-          ['$320M','Donor revenue under systems'],
-          ['4 wks','From diagnostic to roadmap'],
-          ['100%', 'Money-back if no insight'],
-        ].map(([v, l]) => (
-          <div key={l}>
-            <div style={{ fontFamily: '"Instrument Serif", serif', fontSize: 48, color: B.ink, lineHeight: 1 }}>{v}</div>
-            <Mono style={{ fontSize: 11, color: B.mute, display: 'block', marginTop: 8, letterSpacing: '0.06em' }}>{l}</Mono>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
-);
+  const r=computeResults(state.answers);
 
-/* ─── How it works ─── */
-const HowItWorks = () => (
-  <section id="how" className="section-pad" style={{ padding: '80px 56px', background: '#fff', borderBottom: `1px solid ${B.line}` }}>
-    <div style={{ maxWidth: 1100, margin: '0 auto' }}>
-      <Mono style={{ fontSize: 11, letterSpacing: '0.16em', color: B.blue, display: 'block' }}>
-        / HOW IT WORKS
-      </Mono>
-      <h2 style={{
-        fontFamily: '"Instrument Serif", serif', fontSize: 50, lineHeight: 1.05,
-        color: B.ink, margin: '14px 0 52px', letterSpacing: '-0.015em',
-        fontWeight: 400, maxWidth: 680,
-      }}>
-        Three steps.{' '}
-        <em style={{ color: B.blue }}>One scored report.</em><br/>
-        A roadmap your board can sign off on.
-      </h2>
+  const retakeBtn=h('button',{class:'btn btn-ghost',style:'font-size:12px',onclick:retake},'↻ Retake');
 
-      <div className="how-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 32 }}>
-        {[
-          { n: '01', t: 'Take the diagnostic',  d: '8 questions across 4 pillars: donor lifecycle, people, ops, governance. Five minutes.', tag: 'TODAY' },
-          { n: '02', t: 'Get your scored report', d: 'A 1-page systems readiness scorecard, mapped against orgs of your size and stage.', tag: 'INSTANT' },
-          { n: '03', t: 'Scope the full IRR',    d: 'A 30-min call with our MD to scope a 4-week diagnostic if (and only if) it makes sense.', tag: 'OPTIONAL · $50K' },
-        ].map((s) => (
-          <div key={s.n} style={{ paddingTop: 28, borderTop: `2.5px solid ${B.ink}` }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <span style={{ fontFamily: '"Instrument Serif", serif', fontSize: 30, color: B.blue }}>{s.n}</span>
-              <Mono style={{ fontSize: 10, color: B.mute, letterSpacing: '0.12em' }}>{s.tag}</Mono>
-            </div>
-            <h3 style={{ fontSize: 22, color: B.ink, margin: '18px 0 10px', fontWeight: 600 }}>{s.t}</h3>
-            <p style={{ fontSize: 14, color: B.body, lineHeight: 1.55, margin: 0 }}>{s.d}</p>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
-);
+  const head=h('div',{class:'results-head'},[
+    h('div',{},[
+      h('span',{class:'mono',style:'color:#084BE4;letter-spacing:.14em;font-size:11px'},'/ YOUR READINESS SCORE'),
+      h('h3',{class:'results-h'},'The diagnostic, scored.'),
+    ]),
+    retakeBtn,
+  ]);
 
-/* ─── Question card ─── */
-const QuestionCard = ({ q, idx, total, selected, onSelect, onPrev, onNext }) => {
-  /* keyboard nav */
-  useEffect(() => {
-    const handler = (e) => {
-      if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); onPrev(); }
-      if (e.key === 'ArrowRight') { e.preventDefault(); if (selected !== null) onNext(); }
-      if (e.key === 'Enter') { e.preventDefault(); if (selected !== null) onNext(); }
-      const num = parseInt(e.key, 10);
-      if (num >= 1 && num <= q.options.length) onSelect(num - 1, q.options[num - 1].score);
-    };
-    window.addEventListener('keydown', handler);
-    return () => window.removeEventListener('keydown', handler);
-  }, [idx, selected]);
+  // Score dial
+  const dial=div('score-dial',[
+    h('span',{class:'score-label'},'OVERALL · / 100'),
+    h('div',{style:'display:flex;align-items:baseline;gap:4px;margin-top:10px'},[
+      h('span',{class:'score-num'},r.pct),
+      h('span',{class:'score-denom'},'/100'),
+    ]),
+    h('div',{class:'score-tier',style:'background:'+r.tier.color},'● '+r.tier.label),
+    h('p',{class:'score-desc'},esc(r.tier.desc)),
+    h('div',{class:'score-raw'},r.total+'/'+(QUESTIONS.length*4)+' POINTS · 4 PILLAR AVG'),
+  ]);
 
-  return (
-    <div>
-      {/* Question header */}
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 28, gap: 16 }}>
-        <div style={{ flex: 1 }}>
-          <Mono style={{ fontSize: 11, letterSpacing: '0.14em', color: B.blue, display: 'block' }}>
-            {String(idx + 1).padStart(2, '0')} / {String(total).padStart(2, '0')} · {q.pillar}
-          </Mono>
-          <h3 style={{
-            fontFamily: '"Instrument Serif", serif', fontSize: 36, lineHeight: 1.1,
-            color: B.ink, fontWeight: 400, margin: '14px 0 0',
-            letterSpacing: '-0.012em', maxWidth: 660,
-          }}>{q.q}</h3>
-        </div>
-        <div style={{
-          padding: '4px 10px', border: `1px solid ${B.line}`,
-          borderRadius: 100, whiteSpace: 'nowrap', flexShrink: 0,
-        }}>
-          <Mono style={{ fontSize: 10, color: B.mute, letterSpacing: '0.08em' }}>{q.code}</Mono>
-        </div>
-      </div>
+  // Pillar breakdown
+  const pillarRows=Object.entries(r.pillarScores).map(([code,score])=>{
+    const color=score>=75?'#1F8A5B':score>=50?'#084BE4':'#D97757';
+    return h('div',{class:'pillar-row'},[
+      h('div',{class:'pillar-head'},[
+        h('span',{class:'pillar-name'},[
+          txt(PILLAR_NAMES[code]+'  '),
+          h('span',{class:'pillar-code'},code),
+        ]),
+        h('span',{class:'pillar-score',style:'color:'+color},score+'/100'),
+      ]),
+      h('div',{class:'bar-track'},[
+        h('div',{class:'bar-fill',style:'width:'+score+'%;background:'+color}),
+      ]),
+    ]);
+  });
 
-      {/* Options */}
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-        {q.options.map((opt, i) => {
-          const active = selected === i;
-          return (
-            <button key={i} onClick={() => onSelect(i, opt.score)} style={{
-              textAlign: 'left', padding: '18px 22px',
-              background: active ? B.blue : '#fff',
-              color: active ? '#fff' : B.ink,
-              border: `1.5px solid ${active ? B.blue : B.line}`,
-              borderRadius: 8, cursor: 'pointer',
-              fontSize: 15, lineHeight: 1.4,
-              display: 'flex', alignItems: 'center', gap: 14,
-              transition: 'all 120ms',
-            }}
-              onMouseEnter={e => { if (!active) { e.currentTarget.style.borderColor = B.blue; e.currentTarget.style.background = B.blueSoft; } }}
-              onMouseLeave={e => { if (!active) { e.currentTarget.style.borderColor = B.line; e.currentTarget.style.background = '#fff'; } }}
-            >
-              <span style={{
-                width: 24, height: 24, borderRadius: '50%', flexShrink: 0,
-                border: `1.5px solid ${active ? '#fff' : B.line}`,
-                background: active ? '#fff' : 'transparent',
-                display: 'grid', placeItems: 'center',
-              }}>
-                <Mono style={{ fontSize: 10, color: active ? B.blue : B.mute, fontWeight: 700 }}>
-                  {active ? '✓' : String.fromCharCode(65 + i)}
-                </Mono>
-              </span>
-              <span style={{ flex: 1 }}>{opt.label}</span>
-              <Mono style={{ fontSize: 11, color: active ? 'rgba(255,255,255,0.65)' : B.mute, letterSpacing: '0.06em' }}>
-                +{opt.score}
-              </Mono>
-            </button>
-          );
-        })}
-      </div>
+  const pillars=h('div',{class:'pillars'},[
+    h('span',{class:'pillars-label'},'BY PILLAR · MAPPED TO OUR 4 SOLUTION SUITES'),
+    ...pillarRows,
+  ]);
 
-      {/* Navigation row */}
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 36 }}>
-        <button onClick={onPrev} disabled={idx === 0} style={{
-          padding: '10px 18px', background: 'transparent', color: B.ink,
-          border: `1px solid ${B.line}`, borderRadius: 6,
-          fontSize: 14, fontWeight: 500, cursor: idx === 0 ? 'not-allowed' : 'pointer',
-          opacity: idx === 0 ? 0.35 : 1,
-        }}>← Previous</button>
+  const grid=h('div',{class:'results-grid'},[dial,pillars]);
 
-        <Mono className="q-nav-hint" style={{ fontSize: 11, color: B.mute, letterSpacing: '0.08em' }}>
-          Use ← → to navigate · 1–4 to select
-        </Mono>
+  // Conversion CTA
+  const ctaBox=h('div',{class:'result-cta'},[
+    h('div',{},[
+      h('span',{class:'result-cta-tag'},'NEXT STEP · NO COMMITMENT'),
+      h('h4',{class:'result-cta-h serif'},'Get your full Impact Readiness Report.'),
+      h('p',{class:'result-cta-p'},'A 12-page tailored report with pillar deep-dives, peer benchmarks, and a 4-week IRR scoping call. Delivered in 48 hours.'),
+    ]),
+    h('div',{class:'result-cta-btns'},[
+      h('a',{href:'mailto:info@impactbeacon.ae',class:'cta-white'},'Email me the report →'),
+      h('a',{href:'#',class:'cta-border'},'Book 30-min call instead'),
+    ]),
+  ]);
 
-        <button onClick={onNext} disabled={selected === null} style={{
-          padding: '10px 24px',
-          background: selected === null ? '#E5E7EB' : B.blue,
-          color: selected === null ? B.mute : '#fff',
-          border: 'none', borderRadius: 6,
-          fontSize: 14, fontWeight: 600,
-          cursor: selected === null ? 'not-allowed' : 'pointer',
-          transition: 'background 150ms',
-        }}>
-          {idx === total - 1 ? 'See my score' : 'Next'} →
-        </button>
-      </div>
-    </div>
-  );
-};
+  card.appendChild(head);
+  card.appendChild(grid);
+  card.appendChild(ctaBox);
 
-/* ─── Score bar ─── */
-const ScoreBar = ({ score }) => {
-  const color = score >= 75 ? '#1F8A5B' : score >= 50 ? B.blue : '#D97757';
-  return (
-    <div style={{ height: 6, background: '#F3F4F6', borderRadius: 3, overflow: 'hidden' }}>
-      <div style={{
-        height: '100%', width: `${score}%`, background: color,
-        borderRadius: 3, transition: 'width 700ms ease',
-      }}/>
-    </div>
-  );
-};
+  // Animate bars after a tick so CSS transition fires
+  requestAnimationFrame(()=>{
+    card.querySelectorAll('.bar-fill').forEach(el=>{
+      const w=el.style.width;
+      el.style.width='0%';
+      requestAnimationFrame(()=>{ el.style.width=w; });
+    });
+  });
+}
 
-/* ─── Results panel ─── */
-const Results = ({ answers, onRetake }) => {
-  const r = useMemo(() => computeResults(answers), [answers]);
-  const pillarNames = {
-    DLCM: 'Donor Lifecycle',
-    PCTS: 'People & Culture',
-    OCIS: 'Operational Continuity',
-    GFSA: 'Governance & Finance',
-  };
+/* ══════════════════════════════════════════
+   Actions
+══════════════════════════════════════════ */
+function startDiag(){
+  state.phase='question';
+  state.idx=0;
+  renderQuestion(document.getElementById('diag-card'));
+}
+function selectAnswer(i,score){
+  state.answers[state.idx]={i,score};
+  renderQuestion(document.getElementById('diag-card'));
+}
+function goNext(){
+  if(state.answers[state.idx]===null) return;
+  if(state.idx===QUESTIONS.length-1){
+    state.phase='results';
+    renderResults(document.getElementById('diag-card'));
+  } else {
+    state.idx++;
+    renderQuestion(document.getElementById('diag-card'));
+  }
+}
+function goPrev(){
+  if(state.idx===0) return;
+  state.idx--;
+  renderQuestion(document.getElementById('diag-card'));
+}
+function retake(){
+  state.phase='intro';
+  state.idx=0;
+  state.answers=new Array(QUESTIONS.length).fill(null);
+  renderIntro(document.getElementById('diag-card'));
+}
 
-  return (
-    <div>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 32 }}>
-        <div>
-          <Mono style={{ fontSize: 11, color: B.blue, letterSpacing: '0.14em', display: 'block' }}>
-            / YOUR READINESS SCORE
-          </Mono>
-          <h3 style={{
-            fontFamily: '"Instrument Serif", serif', fontWeight: 400,
-            fontSize: 42, color: B.ink, margin: '10px 0 0', letterSpacing: '-0.015em',
-          }}>The diagnostic, scored.</h3>
-        </div>
-        <button onClick={onRetake} style={{
-          padding: '8px 14px', background: 'transparent',
-          border: `1px solid ${B.line}`, borderRadius: 6,
-          fontSize: 12, color: B.body, cursor: 'pointer',
-        }}>↻ Retake</button>
-      </div>
+/* ══════════════════════════════════════════
+   FAQ
+══════════════════════════════════════════ */
+const FAQ_ITEMS=[
+  ['What is an Impact Readiness Review?',"A 4-week diagnostic of your nonprofit's operating systems — donor lifecycle, people & culture, operations, and governance — scored against 90+ peer organisations. It produces a board-ready roadmap, not a slide deck."],
+  ['How is the 8-question diagnostic different from the full IRR?','The diagnostic gives you a directional score and pillar breakdown in 5 minutes. The full IRR is the 4-week, on-site engagement that produces the scored report, gap analysis and roadmap.'],
+  ['Who answers the diagnostic?',"Usually the ED, CEO, or COO. If you're unsure of an answer, your best honest estimate is more useful than a polished one."],
+  ['What does the full IRR cost?',"$50K fixed-fee for the 4-week engagement. No surprises, no expansion-pricing tricks. Money back if we don't produce at least three actionable systems insights."],
+  ['Will you try to sell us OPPS or AI Readiness afterwards?',"Only if the diagnostic says you need it. We don't earn referral fees on tools, and we don't expand engagements unless the data justifies it."],
+];
+let faqOpen=-1;
+function buildFAQ(){
+  const list=document.getElementById('faq-list');
+  FAQ_ITEMS.forEach(([q,a],i)=>{
+    const plus=h('span',{class:'faq-plus'},[txt('+')]);
+    const answer=h('p',{class:'faq-answer'},esc(a));
+    const btn=h('button',{class:'faq-btn',onclick:()=>toggleFAQ(i)},[
+      h('span',{class:'faq-q-wrap'},[
+        h('span',{class:'faq-n'},'0'+(i+1)),
+        h('span',{class:'faq-q'},esc(q)),
+      ]),
+      plus,
+    ]);
+    const item=div('faq-item',[btn,answer]);
+    item.dataset.i=i;
+    list.appendChild(item);
+  });
+  toggleFAQ(0); // open first
+}
+function toggleFAQ(i){
+  const items=document.querySelectorAll('.faq-item');
+  const wasOpen=(faqOpen===i);
+  items.forEach((item,j)=>{
+    const plus=item.querySelector('.faq-plus');
+    const ans=item.querySelector('.faq-answer');
+    const open=(j===i&&!wasOpen);
+    plus.classList.toggle('open',open);
+    ans.classList.toggle('open',open);
+  });
+  faqOpen=wasOpen?-1:i;
+}
 
-      <div className="results-grid" style={{ display: 'grid', gridTemplateColumns: '300px 1fr', gap: 20, alignItems: 'stretch' }}>
-        {/* Score dial */}
-        <div style={{
-          padding: 28, background: B.ink, color: '#fff',
-          borderRadius: 12, position: 'relative', overflow: 'hidden',
-        }}>
-          <Mono style={{ fontSize: 10, letterSpacing: '0.14em', color: 'rgba(255,255,255,0.5)', display: 'block' }}>
-            OVERALL · / 100
-          </Mono>
-          <div style={{ display: 'flex', alignItems: 'baseline', gap: 4, marginTop: 10 }}>
-            <span style={{ fontFamily: '"Instrument Serif", serif', fontSize: 112, lineHeight: 0.92, color: '#fff' }}>
-              {r.pct}
-            </span>
-            <span style={{ fontSize: 20, color: 'rgba(255,255,255,0.45)' }}>/100</span>
-          </div>
-          <div style={{
-            display: 'inline-block', padding: '5px 12px', marginTop: 14,
-            background: r.tier.color, color: '#fff', borderRadius: 100,
-          }}>
-            <Mono style={{ fontSize: 11, letterSpacing: '0.12em' }}>● {r.tier.label}</Mono>
-          </div>
-          <p style={{ fontSize: 13, color: 'rgba(255,255,255,0.78)', lineHeight: 1.5, marginTop: 14 }}>
-            {r.tier.desc}
-          </p>
-          <div style={{
-            marginTop: 18, paddingTop: 14, borderTop: '1px solid rgba(255,255,255,0.12)',
-          }}>
-            <Mono style={{ fontSize: 10, letterSpacing: '0.1em', color: 'rgba(255,255,255,0.45)', display: 'block' }}>
-              {r.total}/{QUESTIONS.length * 4} POINTS · 4 PILLAR AVG
-            </Mono>
-          </div>
-        </div>
+/* ══════════════════════════════════════════
+   Keyboard handler
+══════════════════════════════════════════ */
+document.addEventListener('keydown',e=>{
+  if(state.phase!=='question') return;
+  if(e.key==='ArrowRight'||e.key==='Enter'){ e.preventDefault(); goNext(); }
+  else if(e.key==='ArrowLeft'){ e.preventDefault(); goPrev(); }
+  else {
+    const n=parseInt(e.key,10);
+    if(n>=1&&n<=QUESTIONS[state.idx].opts.length){
+      const o=QUESTIONS[state.idx].opts[n-1];
+      selectAnswer(n-1,o.score);
+    }
+  }
+});
 
-        {/* Pillar breakdown */}
-        <div style={{
-          padding: 28, background: '#fff', border: `1px solid ${B.line}`,
-          borderRadius: 12,
-        }}>
-          <Mono style={{ fontSize: 10, letterSpacing: '0.14em', color: B.mute, display: 'block', marginBottom: 20 }}>
-            BY PILLAR · MAPPED TO OUR 4 SOLUTION SUITES
-          </Mono>
-          {Object.entries(r.pillarScores).map(([code, score]) => {
-            const color = score >= 75 ? '#1F8A5B' : score >= 50 ? B.blue : '#D97757';
-            return (
-              <div key={code} style={{ marginBottom: 16 }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 6 }}>
-                  <span style={{ fontSize: 13, color: B.ink, fontWeight: 600 }}>
-                    {pillarNames[code]}{' '}
-                    <Mono style={{ fontSize: 10, color: B.mute, marginLeft: 3 }}>({code})</Mono>
-                  </span>
-                  <Mono style={{ fontSize: 12, color }}>{score}/100</Mono>
-                </div>
-                <ScoreBar score={score} />
-              </div>
-            );
-          })}
-        </div>
-      </div>
+/* ══════════════════════════════════════════
+   Nav scroll effect
+══════════════════════════════════════════ */
+window.addEventListener('scroll',()=>{
+  document.getElementById('nav').classList.toggle('scrolled',window.scrollY>8);
+},{passive:true});
 
-      {/* Conversion CTA */}
-      <div className="cta-results-grid" style={{
-        marginTop: 20, padding: 28, background: B.blue, color: '#fff',
-        borderRadius: 12, display: 'grid', gridTemplateColumns: '1fr auto',
-        gap: 24, alignItems: 'center',
-      }}>
-        <div>
-          <Mono style={{ fontSize: 11, letterSpacing: '0.12em', color: 'rgba(255,255,255,0.65)', display: 'block' }}>
-            NEXT STEP · NO COMMITMENT
-          </Mono>
-          <h4 style={{
-            fontFamily: '"Instrument Serif", serif', fontSize: 28, fontWeight: 400,
-            margin: '8px 0 6px', letterSpacing: '-0.01em',
-          }}>
-            Get your full Impact Readiness Report.
-          </h4>
-          <p style={{ fontSize: 14, color: 'rgba(255,255,255,0.82)', margin: 0, lineHeight: 1.5 }}>
-            A 12-page tailored report with pillar deep-dives, peer benchmarks, and a 4-week IRR scoping call. Delivered in 48 hours.
-          </p>
-        </div>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 10, flexShrink: 0 }}>
-          <a href="mailto:info@impactbeacon.ae" style={{
-            padding: '14px 22px', background: '#fff', color: B.ink,
-            borderRadius: 6, fontSize: 14, fontWeight: 600, textDecoration: 'none',
-            textAlign: 'center', whiteSpace: 'nowrap',
-            transition: 'background 150ms',
-          }}
-            onMouseEnter={e => e.currentTarget.style.background = B.paper}
-            onMouseLeave={e => e.currentTarget.style.background = '#fff'}>
-            Email me the report →
-          </a>
-          <a href="#" style={{
-            padding: '12px 20px', background: 'transparent', color: '#fff',
-            border: '1px solid rgba(255,255,255,0.35)', borderRadius: 6,
-            fontSize: 13, fontWeight: 500, textDecoration: 'none',
-            textAlign: 'center', whiteSpace: 'nowrap',
-            transition: 'background 150ms',
-          }}
-            onMouseEnter={e => e.currentTarget.style.background = 'rgba(255,255,255,0.08)'}
-            onMouseLeave={e => e.currentTarget.style.background = 'transparent'}>
-            Book 30-min call instead
-          </a>
-        </div>
-      </div>
-    </div>
-  );
-};
+/* ══════════════════════════════════════════
+   Scroll to diagnostic
+══════════════════════════════════════════ */
+function scrollToDiag(){
+  const el=document.getElementById('diag');
+  if(!el) return;
+  window.scrollTo({top:el.getBoundingClientRect().top+window.scrollY-24,behavior:'smooth'});
+  if(state.phase==='intro'){
+    setTimeout(()=>{
+      startDiag();
+      document.getElementById('diag-card').scrollIntoView({behavior:'smooth',block:'nearest'});
+    },600);
+  }
+}
 
-/* ─── Diagnostic shell ─── */
-const Diagnostic = ({ initialOpen = false }) => {
-  const [started, setStarted] = useState(initialOpen);
-  const [idx, setIdx]         = useState(0);
-  const [answers, setAnswers] = useState(Array(QUESTIONS.length).fill(null));
-  const [done, setDone]       = useState(false);
-  const diagRef = useRef(null);
+/* ══════════════════════════════════════════
+   SVG logo helper
+══════════════════════════════════════════ */
+function svgLogo(size,color,mono){
+  const inner=mono?color:'#fff';
+  const ns='http://www.w3.org/2000/svg';
+  const svg=document.createElementNS(ns,'svg');
+  svg.setAttribute('width',size);svg.setAttribute('height',size);
+  svg.setAttribute('viewBox','0 0 33 50');svg.setAttribute('fill','none');
+  svg.style.display='block';svg.style.flexShrink='0';
+  const p1=document.createElementNS(ns,'path');
+  p1.setAttribute('d','M33 49.3L31.74 49.22C23.59 48.64 17.1 42.16 16.5 34.01C15.4 42.33 8.58 48.73 .19 49.29L0 49.31V0H33V49.3Z');
+  p1.setAttribute('fill',color);
+  const p2=document.createElementNS(ns,'path');
+  p2.setAttribute('d','M16.59 17.48s.22 13.53 14.78 15.3H1.29s12.61.33 15.3-15.3Z');
+  p2.setAttribute('fill',inner);
+  const p3=document.createElementNS(ns,'path');
+  p3.setAttribute('d','M16.59 1.08s.22 13.53 14.78 15.3H1.29s12.61.33 15.3-15.3Z');
+  p3.setAttribute('fill',inner);
+  svg.append(p1,p2,p3);
+  return svg;
+}
 
-  const progress = ((idx + (answers[idx] ? 1 : 0)) / QUESTIONS.length) * 100;
+/* ══════════════════════════════════════════
+   Tiny escape / pad
+══════════════════════════════════════════ */
+function esc(s){
+  return String(s)
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+    .replace(/"/g,'&quot;');
+}
+function pad(n){return String(n).padStart(2,'0')}
 
-  const select = (i, score) => {
-    const next = [...answers]; next[idx] = { i, score }; setAnswers(next);
-  };
-  const goNext = () => {
-    if (idx === QUESTIONS.length - 1) setDone(true);
-    else setIdx(idx + 1);
-  };
-  const goPrev = () => idx > 0 && setIdx(idx - 1);
-  const retake = () => { setAnswers(Array(QUESTIONS.length).fill(null)); setIdx(0); setDone(false); setStarted(false); };
-
-  return (
-    <section id="diag" className="section-pad" style={{ padding: '80px 56px', background: B.paper }}>
-      <div style={{ maxWidth: 980, margin: '0 auto' }}>
-        {/* Section header + progress */}
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: 32, gap: 20 }}>
-          <div>
-            <Mono style={{ fontSize: 11, letterSpacing: '0.14em', color: B.blue, display: 'block' }}>
-              / THE DIAGNOSTIC
-            </Mono>
-            <h2 style={{
-              fontFamily: '"Instrument Serif", serif', fontSize: 48, fontWeight: 400,
-              color: B.ink, margin: '10px 0 0', letterSpacing: '-0.015em',
-            }}>
-              {!started ? 'Ready when you are.' : done ? 'Your score is in.' : `Question ${idx + 1} of ${QUESTIONS.length}.`}
-            </h2>
-          </div>
-          {started && !done && (
-            <div style={{ minWidth: 220, flexShrink: 0 }}>
-              <Mono style={{ fontSize: 10, color: B.mute, letterSpacing: '0.1em', display: 'block', textAlign: 'right', marginBottom: 8 }}>
-                {Math.round(progress)}% COMPLETE
-              </Mono>
-              <div style={{ height: 4, background: B.line, borderRadius: 2, overflow: 'hidden' }}>
-                <div style={{ height: '100%', width: `${progress}%`, background: B.blue, transition: 'width 300ms' }}/>
-              </div>
-            </div>
-          )}
-        </div>
-
-        {/* Card */}
-        <div className="diagnostic-pad" style={{
-          padding: 40, background: '#fff', border: `1px solid ${B.line}`,
-          borderRadius: 14, boxShadow: '0 4px 24px rgba(11,15,26,0.05)',
-          minHeight: 480,
-        }}>
-          {/* Intro state */}
-          {!started && (
-            <div style={{ textAlign: 'center', padding: '48px 20px' }}>
-              <div style={{
-                display: 'inline-grid', placeItems: 'center',
-                width: 68, height: 68, background: B.blueSoft,
-                borderRadius: '50%', marginBottom: 24,
-              }}>
-                <LogoMark size={38} color={B.blue} mono />
-              </div>
-              <h3 style={{
-                fontFamily: '"Instrument Serif", serif', fontSize: 36,
-                color: B.ink, fontWeight: 400, margin: 0, letterSpacing: '-0.015em',
-              }}>
-                Honest answers. Scored against 90+ nonprofits.
-              </h3>
-              <p style={{ fontSize: 15, color: B.body, maxWidth: 500, margin: '16px auto 32px', lineHeight: 1.55 }}>
-                No login. No email gate until you ask for the full report.
-                We'll show you your score the moment you finish.
-              </p>
-              <button onClick={() => setStarted(true)} style={{
-                padding: '15px 32px', background: B.blue, color: '#fff',
-                border: 'none', borderRadius: 6, fontSize: 15, fontWeight: 600,
-                cursor: 'pointer', transition: 'background 150ms',
-              }}
-                onMouseEnter={e => e.currentTarget.style.background = B.blueInk}
-                onMouseLeave={e => e.currentTarget.style.background = B.blue}>
-                Begin · 5 minutes →
-              </button>
-              <div style={{ marginTop: 20 }}>
-                <Mono style={{ fontSize: 10, color: B.mute, letterSpacing: '0.1em' }}>
-                  8 QUESTIONS · 4 PILLARS · 1 SCORED REPORT
-                </Mono>
-              </div>
-            </div>
-          )}
-
-          {/* Active question */}
-          {started && !done && (
-            <QuestionCard
-              q={QUESTIONS[idx]} idx={idx} total={QUESTIONS.length}
-              selected={answers[idx]?.i ?? null}
-              onSelect={select} onPrev={goPrev} onNext={goNext}
-            />
-          )}
-
-          {/* Results */}
-          {done && <Results answers={answers} onRetake={retake}/>}
-        </div>
-      </div>
-    </section>
-  );
-};
-
-/* ─── Proof / testimonial strip ─── */
-const ProofStrip = () => (
-  <section className="section-pad" style={{ padding: '80px 56px', background: '#fff', borderBottom: `1px solid ${B.line}` }}>
-    <div style={{ maxWidth: 1100, margin: '0 auto' }}>
-      <div className="proof-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 60, alignItems: 'center' }}>
-        <div>
-          <Mono style={{ fontSize: 11, color: B.blue, letterSpacing: '0.14em', display: 'block', marginBottom: 16 }}>
-            / IN THEIR WORDS
-          </Mono>
-          <blockquote style={{
-            fontFamily: '"Instrument Serif", serif', fontSize: 36, lineHeight: 1.15,
-            color: B.ink, fontWeight: 400, letterSpacing: '-0.012em',
-            margin: '0 0 24px', paddingLeft: 20,
-            borderLeft: `2.5px solid ${B.blue}`,
-          }}>
-            "We thought we needed a new CRM. The IRR showed us we needed a new operating cadence.
-            That diagnosis saved us <em style={{ color: B.blue }}>$180K</em> and a year."
-          </blockquote>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-            <div style={{
-              width: 46, height: 46, borderRadius: '50%',
-              background: B.blueSoft, display: 'grid', placeItems: 'center',
-              fontWeight: 700, color: B.blue, fontSize: 15,
-            }}>RP</div>
-            <div>
-              <div style={{ fontSize: 14, fontWeight: 600, color: B.ink }}>Renee Parikh</div>
-              <div style={{ fontSize: 12, color: B.mute }}>Executive Director · $8M civic nonprofit · NYC</div>
-            </div>
-          </div>
-        </div>
-
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
-          {[
-            { v: '< 5 min', l: 'to complete the diagnostic' },
-            { v: '48 hrs',  l: 'to your tailored report' },
-            { v: '4 wks',   l: 'for the full IRR engagement' },
-            { v: '$50K',    l: 'IRR investment · fixed-fee' },
-          ].map((s) => (
-            <div key={s.l} style={{
-              padding: 24, background: B.paper,
-              border: `1px solid ${B.line}`, borderRadius: 10,
-            }}>
-              <div style={{ fontFamily: '"Instrument Serif", serif', fontSize: 34, color: B.blue, lineHeight: 1 }}>
-                {s.v}
-              </div>
-              <div style={{ fontSize: 12, color: B.body, marginTop: 8 }}>{s.l}</div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </div>
-  </section>
-);
-
-/* ─── FAQ ─── */
-const FAQ = () => {
-  const [open, setOpen] = useState(0);
-  const items = [
-    ['What is an Impact Readiness Review?', "A 4-week diagnostic of your nonprofit's operating systems — donor lifecycle, people & culture, operations, and governance — scored against 90+ peer organisations. It produces a board-ready roadmap, not a slide deck."],
-    ['How is the 8-question diagnostic different from the full IRR?', 'The diagnostic gives you a directional score and pillar breakdown in 5 minutes. The full IRR is the 4-week, on-site engagement that produces the scored report, gap analysis and roadmap.'],
-    ['Who answers the diagnostic?', "Usually the ED, CEO, or COO. If you're unsure of an answer, your best honest estimate is more useful than a polished one."],
-    ['What does the full IRR cost?', "$50K fixed-fee for the 4-week engagement. No surprises, no expansion-pricing tricks. Money back if we don't produce at least three actionable systems insights."],
-    ['Will you try to sell us OPPS or AI Readiness afterwards?', "Only if the diagnostic says you need it. We don't earn referral fees on tools, and we don't expand engagements unless the data justifies it."],
-  ];
-
-  return (
-    <section className="section-pad" style={{ padding: '80px 56px', background: B.paper, borderBottom: `1px solid ${B.line}` }}>
-      <div style={{ maxWidth: 880, margin: '0 auto' }}>
-        <Mono style={{ fontSize: 11, color: B.blue, letterSpacing: '0.14em', display: 'block' }}>/ FAQ</Mono>
-        <h2 style={{
-          fontFamily: '"Instrument Serif", serif', fontSize: 46, color: B.ink,
-          margin: '14px 0 32px', fontWeight: 400, letterSpacing: '-0.015em',
-        }}>The five things people ask.</h2>
-
-        <div style={{ borderTop: `1px solid ${B.line}` }}>
-          {items.map(([q, a], i) => (
-            <div key={i} style={{ borderBottom: `1px solid ${B.line}` }}>
-              <button onClick={() => setOpen(open === i ? -1 : i)} style={{
-                width: '100%', textAlign: 'left', background: 'none', border: 'none',
-                padding: '22px 0', cursor: 'pointer',
-                display: 'flex', justifyContent: 'space-between', alignItems: 'center',
-                gap: 16,
-              }}>
-                <span style={{ display: 'flex', gap: 16, alignItems: 'baseline' }}>
-                  <Mono style={{ fontSize: 12, color: B.blue }}>0{i + 1}</Mono>
-                  <span style={{ fontSize: 18, fontWeight: 600, color: B.ink }}>{q}</span>
-                </span>
-                <span style={{
-                  fontSize: 22, color: B.blue, flexShrink: 0,
-                  transition: 'transform 200ms',
-                  transform: open === i ? 'rotate(45deg)' : 'none',
-                  display: 'inline-block',
-                }}>+</span>
-              </button>
-              {open === i && (
-                <p style={{
-                  fontSize: 15, color: B.body, lineHeight: 1.6,
-                  margin: '0 0 24px', paddingLeft: 40, maxWidth: 700,
-                }}>{a}</p>
-              )}
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-};
-
-/* ─── Pre-footer CTA banner ─── */
-const CTABanner = () => (
-  <section style={{ padding: '0 56px', background: '#fff' }}>
-    <div style={{ maxWidth: 1100, margin: '0 auto', padding: '72px 0', borderTop: `1px solid ${B.line}` }}>
-      <div style={{
-        padding: '56px 64px', background: B.ink, borderRadius: 16,
-        display: 'grid', gridTemplateColumns: '1fr auto', gap: 32,
-        alignItems: 'center',
-      }}>
-        <div>
-          <Mono style={{ fontSize: 11, color: 'rgba(255,255,255,0.5)', letterSpacing: '0.14em', display: 'block' }}>
-            START FREE · NO LOGIN
-          </Mono>
-          <h2 style={{
-            fontFamily: '"Instrument Serif", serif', fontSize: 46,
-            fontWeight: 400, color: '#fff', margin: '12px 0 10px',
-            letterSpacing: '-0.015em', lineHeight: 1.05,
-          }}>
-            Take the diagnostic.<br/>
-            <em style={{ color: B.blue }}>Five minutes.</em> A scored report.
-          </h2>
-          <p style={{ fontSize: 15, color: 'rgba(255,255,255,0.7)', margin: 0, lineHeight: 1.5 }}>
-            8 questions across 4 pillars. Instant results. No sales call required.
-          </p>
-        </div>
-        <a href="#diag" style={{
-          padding: '16px 28px', background: B.blue, color: '#fff',
-          borderRadius: 8, fontSize: 15, fontWeight: 600, textDecoration: 'none',
-          whiteSpace: 'nowrap', transition: 'background 150ms',
-          display: 'inline-block',
-        }}
-          onMouseEnter={e => e.currentTarget.style.background = '#0642cc'}
-          onMouseLeave={e => e.currentTarget.style.background = B.blue}>
-          Start the diagnostic →
-        </a>
-      </div>
-    </div>
-  </section>
-);
-
-/* ─── Footer ─── */
-const Footer = () => (
-  <footer style={{ padding: '52px 56px 36px', background: B.ink, color: 'rgba(255,255,255,0.65)' }}>
-    <div className="footer-grid" style={{ maxWidth: 1100, margin: '0 auto', display: 'grid', gridTemplateColumns: '2fr 1fr 1fr 1fr', gap: 40 }}>
-      <div>
-        <a href="#" style={{ display: 'flex', alignItems: 'center', gap: 10, textDecoration: 'none', marginBottom: 14 }}>
-          <LogoMark size={28} color="#fff" mono />
-          <span style={{ color: '#fff', fontWeight: 700, fontSize: 15 }}>Impact Beacon</span>
-        </a>
-        <p style={{ fontSize: 13, lineHeight: 1.55, maxWidth: 340, margin: 0 }}>
-          Systems-first advisory for nonprofits ready to scale with resilience.
-        </p>
-        <div style={{ display: 'flex', gap: 12, marginTop: 20 }}>
-          {['LinkedIn', 'Newsletter'].map(l => (
-            <a key={l} href="#" style={{
-              fontSize: 12, color: 'rgba(255,255,255,0.55)', textDecoration: 'none',
-              padding: '5px 10px', border: '1px solid rgba(255,255,255,0.15)',
-              borderRadius: 4, transition: 'color 150ms',
-            }}
-              onMouseEnter={e => e.currentTarget.style.color = '#fff'}
-              onMouseLeave={e => e.currentTarget.style.color = 'rgba(255,255,255,0.55)'}>{l}</a>
-          ))}
-        </div>
-      </div>
-
-      {[
-        ['Solutions',  ['DLCM', 'PCTS', 'OCIS', 'GFSA']],
-        ['Company',   ['Our Story', 'Our People', 'Knowledge Blueprint']],
-        ['Location',  ['Meydan Grandstand', 'Dubai, UAE', 'info@impactbeacon.ae']],
-      ].map(([h, items]) => (
-        <div key={h}>
-          <Mono style={{ fontSize: 10, color: 'rgba(255,255,255,0.35)', letterSpacing: '0.14em', display: 'block', marginBottom: 14 }}>
-            {h.toUpperCase()}
-          </Mono>
-          {items.map((it) => (
-            <div key={it} style={{ fontSize: 13, marginBottom: 8 }}>
-              {it.includes('@') ? (
-                <a href={`mailto:${it}`} style={{ color: 'inherit', textDecoration: 'none', opacity: 0.85 }}>{it}</a>
-              ) : (
-                <a href="#" style={{ color: 'inherit', textDecoration: 'none', opacity: 0.85,
-                  transition: 'opacity 150ms' }}
-                  onMouseEnter={e => e.currentTarget.style.opacity = 1}
-                  onMouseLeave={e => e.currentTarget.style.opacity = '0.85'}>{it}</a>
-              )}
-            </div>
-          ))}
-        </div>
-      ))}
-    </div>
-
-    <div style={{
-      maxWidth: 1100, margin: '36px auto 0',
-      paddingTop: 20, borderTop: '1px solid rgba(255,255,255,0.1)',
-      display: 'flex', justifyContent: 'space-between', alignItems: 'center',
-      flexWrap: 'wrap', gap: 8,
-    }}>
-      <span style={{ fontSize: 11 }}>© 2026 Impact Beacon · All rights reserved.</span>
-      <Mono style={{ fontSize: 11, letterSpacing: '0.08em', color: 'rgba(255,255,255,0.35)' }}>
-        IMPACT-READINESS-REVIEW / V1
-      </Mono>
-    </div>
-  </footer>
-);
-
-/* ─── App root ─── */
-const App = () => {
-  const [diagBump, setDiagBump] = useState(0);
-
-  const scrollToDiag = () => {
-    const el = document.getElementById('diag');
-    if (!el) return;
-    const top = el.getBoundingClientRect().top + window.scrollY - 24;
-    window.scrollTo({ top, behavior: 'smooth' });
-    setDiagBump(b => b + 1);
-  };
-
-  return (
-    <div>
-      <TopNav />
-      <Hero onStart={scrollToDiag} />
-      <HowItWorks />
-      <Diagnostic key={`diag-${diagBump}`} initialOpen={diagBump > 0} />
-      <ProofStrip />
-      <FAQ />
-      <CTABanner />
-      <Footer />
-    </div>
-  );
-};
-
-ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+/* ══════════════════════════════════════════
+   Boot
+══════════════════════════════════════════ */
+renderIntro(document.getElementById('diag-card'));
+buildFAQ();
 </script>
 </body>
 </html>
