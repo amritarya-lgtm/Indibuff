@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Impact Beacon — Impact Readiness Review</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="A 4-week systems diagnostic for nonprofits ready to scale — starting with 8 questions you can answer in five minutes." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; padding: 0;
+    font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    color: #0B0F1A;
+    background: #fff;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  button { font-family: inherit; }
+
+  /* Mobile responsive adjustments */
+  @media (max-width: 768px) {
+    .hero-headline { font-size: 52px !important; }
+    .hero-grid { grid-template-columns: repeat(2, 1fr) !important; }
+    .how-grid { grid-template-columns: 1fr !important; }
+    .proof-grid { grid-template-columns: 1fr !important; gap: 32px !important; }
+    .results-grid { grid-template-columns: 1fr !important; }
+    .cta-results-grid { grid-template-columns: 1fr !important; }
+    .footer-grid { grid-template-columns: 1fr 1fr !important; gap: 24px !important; }
+    .section-pad { padding: 48px 24px !important; }
+    .nav-links { display: none !important; }
+    .nav-inner { padding: 16px 24px !important; }
+    .hero-actions { flex-direction: column !important; }
+    .hero-actions a, .hero-actions button { width: 100% !important; text-align: center !important; justify-content: center !important; }
+    .diagnostic-pad { padding: 24px 24px !important; }
+    .q-nav-hint { display: none !important; }
+  }
+  @media (max-width: 480px) {
+    .hero-headline { font-size: 40px !important; }
+    .hero-grid { grid-template-columns: 1fr 1fr !important; }
+  }
+</style>
+</head>
+<body>
+
+<div id="root"></div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" crossorigin="anonymous"></script>
+
+<script type="text/babel" data-presets="env,react">
+const { useState, useEffect, useRef, useMemo } = React;
+
+/* ─── Brand tokens ─── */
+const B = {
+  blue:     '#084BE4',
+  blueInk:  '#0934A0',
+  blueSoft: '#E8EEFD',
+  ink:      '#0B0F1A',
+  body:     '#2A3142',
+  mute:     '#6B7280',
+  line:     '#E5E7EB',
+  paper:    '#FAF8F4',
+};
+
+/* ─── Logo mark SVG ─── */
+const LogoMark = ({ size = 28, color = B.blue, mono = false }) => (
+  <svg width={size} height={size} viewBox="0 0 33 50" fill="none"
+    xmlns="http://www.w3.org/2000/svg" style={{ display: 'block', flexShrink: 0 }}>
+    <path d="M33.0021 49.3022L31.7355 49.215C23.5854 48.6384 17.095 42.1568 16.501 34.0068C15.4004 42.3315 8.5781 48.7258 0.192177 49.2936L0 49.3111V0H33.0021V49.3022Z"
+      fill={color}/>
+    <path d="M16.5884 17.4795C16.5884 17.4795 16.8068 31.0106 31.3686 32.7751H1.29284C1.29284 32.7751 13.9067 33.107 16.5884 17.4795Z"
+      fill={mono ? color : '#fff'}/>
+    <path d="M16.5884 1.08325C16.5884 1.08325 16.8068 14.6143 31.3686 16.3789H1.29284C1.29284 16.3789 13.9067 16.7107 16.5884 1.08325Z"
+      fill={mono ? color : '#fff'}/>
+  </svg>
+);
+
+/* ─── 8-Question diagnostic data ─── */
+const QUESTIONS = [
+  {
+    pillar: 'OPERATIONAL CONTINUITY',
+    code: 'OCIS',
+    q: 'If your #2 took 3 weeks of unplanned leave tomorrow, what breaks?',
+    options: [
+      { label: 'Nothing — SOPs and dashboards cover the basics.', score: 4 },
+      { label: 'A few reports slip but the org keeps moving.', score: 3 },
+      { label: 'Fundraising decisions stall; a renewal might wobble.', score: 2 },
+      { label: "We'd miss board cycles. Things get bad.", score: 1 },
+    ],
+  },
+  {
+    pillar: 'DONOR LIFECYCLE',
+    code: 'DLCM',
+    q: 'How long does it take to pull a clean, donor-segmented retention report?',
+    options: [
+      { label: 'Self-serve dashboard. Under an hour.', score: 4 },
+      { label: 'Half a day with our ops lead.', score: 3 },
+      { label: '2–3 days of manual stitching across tools.', score: 2 },
+      { label: "We don't produce this report.", score: 1 },
+    ],
+  },
+  {
+    pillar: 'GOVERNANCE',
+    code: 'GFSA',
+    q: "How close to your last audit was your most recent month's close?",
+    options: [
+      { label: 'Within 5 working days. Always.', score: 4 },
+      { label: '10–15 working days, with rare slips.', score: 3 },
+      { label: 'Over 3 weeks, regularly.', score: 2 },
+      { label: "We're running on best-effort estimates.", score: 1 },
+    ],
+  },
+  {
+    pillar: 'PEOPLE & CULTURE',
+    code: 'PCTS',
+    q: 'When a key role opens, how do you fill it?',
+    options: [
+      { label: 'Internal succession plan plus an active bench.', score: 4 },
+      { label: 'Network outreach and a documented JD.', score: 3 },
+      { label: 'We post and pray. Usually fills in 90+ days.', score: 2 },
+      { label: "It's painful. We've lost programs to vacancies.", score: 1 },
+    ],
+  },
+  {
+    pillar: 'PIPELINE',
+    code: 'DLCM',
+    q: 'How are funding opportunities prioritized today?',
+    options: [
+      { label: 'Scored against a rubric before LOI is written.', score: 4 },
+      { label: 'Triaged in a weekly stand-up. Mostly fit-tested.', score: 3 },
+      { label: 'Whatever lands first or feels promising.', score: 2 },
+      { label: 'Whoever shouts loudest in the staff meeting.', score: 1 },
+    ],
+  },
+  {
+    pillar: 'DIGITAL LITERACY',
+    code: 'OCIS',
+    q: 'Of your last 5 hires, how many are confident with modern tooling (CRM, dashboards, AI)?',
+    options: [
+      { label: '5 of 5. We hired for it.', score: 4 },
+      { label: '3–4. Most picked it up quickly.', score: 3 },
+      { label: '1–2. Adoption is patchy.', score: 2 },
+      { label: '0. Every rollout dies in training.', score: 1 },
+    ],
+  },
+  {
+    pillar: 'LEADERSHIP',
+    code: 'PCTS',
+    q: "Your ED's calendar this quarter is dominated by:",
+    options: [
+      { label: 'Strategy and donor cultivation. Ops runs without them.', score: 4 },
+      { label: 'A healthy mix; some firefighting.', score: 3 },
+      { label: 'Filling in for missing systems and people.', score: 2 },
+      { label: "They're the bottleneck. Everyone knows.", score: 1 },
+    ],
+  },
+  {
+    pillar: 'GROWTH READINESS',
+    code: 'GFSA',
+    q: 'If a funder offered to triple your budget tomorrow, you would:',
+    options: [
+      { label: 'Take it. Our systems were built for 3×.', score: 4 },
+      { label: 'Take it cautiously and hire fast.', score: 3 },
+      { label: 'Hesitate. Growth would expose every seam.', score: 2 },
+      { label: 'Decline or phase it. It would break us.', score: 1 },
+    ],
+  },
+];
+
+/* ─── Score calculation ─── */
+const computeResults = (answers) => {
+  const total = answers.reduce((s, a) => s + (a?.score ?? 0), 0);
+  const pct = Math.round((total / (QUESTIONS.length * 4)) * 100);
+  const pillars = { DLCM: [], PCTS: [], OCIS: [], GFSA: [] };
+  QUESTIONS.forEach((q, i) => pillars[q.code].push(answers[i]?.score ?? 0));
+  const pillarScores = Object.fromEntries(
+    Object.entries(pillars).map(([k, arr]) => [
+      k, Math.round((arr.reduce((a, b) => a + b, 0) / (arr.length * 4)) * 100),
+    ])
+  );
+  let tier;
+  if (pct >= 80) tier = { label: 'SCALE READY',  color: '#1F8A5B', desc: 'Your systems can absorb 2–3× growth. Time to invest in moats, not duct tape.' };
+  else if (pct >= 60) tier = { label: 'BUILD MODE',   color: B.blue,    desc: 'Strong fundamentals. Targeted system gaps are slowing your next chapter.' };
+  else if (pct >= 40) tier = { label: 'FRICTION ZONE', color: '#D97757', desc: "You're running on willpower, not systems. Growth here costs more than it should." };
+  else                tier = { label: 'CRITICAL',      color: '#B43A3A', desc: 'Operating system is below the threshold for safe scaling. Stabilise first.' };
+  return { total, pct, pillarScores, tier };
+};
+
+/* ─── Mono label ─── */
+const Mono = ({ children, style = {} }) => (
+  <span style={{ fontFamily: '"JetBrains Mono", monospace', ...style }}>{children}</span>
+);
+
+/* ─── Top navigation ─── */
+const TopNav = () => {
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const fn = () => setScrolled(window.scrollY > 8);
+    window.addEventListener('scroll', fn, { passive: true });
+    return () => window.removeEventListener('scroll', fn);
+  }, []);
+
+  return (
+    <header style={{
+      position: 'sticky', top: 0, zIndex: 50,
+      background: scrolled ? 'rgba(255,255,255,0.96)' : '#fff',
+      backdropFilter: scrolled ? 'blur(12px)' : 'none',
+      borderBottom: `1px solid ${B.line}`,
+      transition: 'box-shadow 200ms',
+      boxShadow: scrolled ? '0 2px 12px rgba(0,0,0,0.07)' : 'none',
+    }}>
+      <div className="nav-inner" style={{ maxWidth: 1200, margin: '0 auto', padding: '0 56px', height: 68, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 24 }}>
+        <a href="#" style={{ display: 'flex', alignItems: 'center', gap: 10, textDecoration: 'none' }}>
+          <LogoMark size={30} color={B.blue} mono />
+          <span style={{ fontWeight: 700, fontSize: 16, color: B.ink, letterSpacing: '-0.01em' }}>Impact Beacon</span>
+        </a>
+
+        <nav className="nav-links" style={{ display: 'flex', gap: 28, fontSize: 13, color: B.body }}>
+          {['Our Story', 'Solutions', 'Knowledge Blueprint'].map(l => (
+            <a key={l} href="#" style={{ color: 'inherit', textDecoration: 'none', opacity: 0.85 }}
+              onMouseEnter={e => e.currentTarget.style.opacity = 1}
+              onMouseLeave={e => e.currentTarget.style.opacity = '0.85'}>{l}</a>
+          ))}
+          <a href="#diag" style={{ color: B.blue, textDecoration: 'none', fontWeight: 600 }}>
+            Impact Readiness Review
+          </a>
+          <a href="#" style={{ color: 'inherit', textDecoration: 'none', opacity: 0.85 }}
+            onMouseEnter={e => e.currentTarget.style.opacity = 1}
+            onMouseLeave={e => e.currentTarget.style.opacity = '0.85'}>Contact</a>
+        </nav>
+
+        <a href="#diag" style={{
+          padding: '10px 18px', background: B.ink, color: '#fff',
+          borderRadius: 6, fontSize: 13, fontWeight: 600, textDecoration: 'none',
+          whiteSpace: 'nowrap', transition: 'background 150ms',
+        }}
+          onMouseEnter={e => e.currentTarget.style.background = B.blueInk}
+          onMouseLeave={e => e.currentTarget.style.background = B.ink}>
+          Book discovery call →
+        </a>
+      </div>
+    </header>
+  );
+};
+
+/* ─── Hero ─── */
+const Hero = ({ onStart }) => (
+  <section style={{
+    padding: '72px 56px 56px',
+    background: B.paper,
+    borderBottom: `1px solid ${B.line}`,
+    position: 'relative', overflow: 'hidden',
+  }}>
+    {/* Background beacon decoration */}
+    <div style={{ position: 'absolute', right: -100, top: -60, opacity: 0.06, transform: 'rotate(8deg)', pointerEvents: 'none' }}>
+      <LogoMark size={440} color={B.blue} mono />
+    </div>
+
+    <div style={{ maxWidth: 1100, margin: '0 auto', position: 'relative' }}>
+      {/* Badge */}
+      <div style={{
+        display: 'inline-flex', alignItems: 'center', gap: 8,
+        padding: '6px 14px', border: `1px solid ${B.blue}`,
+        borderRadius: 100, color: B.blue,
+        background: 'rgba(8,75,228,0.04)',
+      }}>
+        <span style={{ width: 6, height: 6, borderRadius: '50%', background: B.blue, flexShrink: 0 }}/>
+        <Mono style={{ fontSize: 11, letterSpacing: '0.12em' }}>FREE · 8 QUESTIONS · 5 MINUTES · NO LOGIN</Mono>
+      </div>
+
+      {/* Headline */}
+      <h1 className="hero-headline" style={{
+        fontFamily: '"Instrument Serif", Georgia, serif',
+        fontWeight: 400, fontSize: 88, lineHeight: 0.97,
+        letterSpacing: '-0.025em', color: B.ink,
+        margin: '24px 0 0', maxWidth: 900,
+      }}>
+        The <em style={{ color: B.blue }}>Impact Readiness</em>{' '}Review.
+      </h1>
+
+      <p style={{
+        fontSize: 22, lineHeight: 1.45, color: B.body,
+        margin: '22px 0 0', maxWidth: 680, fontWeight: 400,
+      }}>
+        A 4-week systems diagnostic for nonprofits ready to scale —
+        starting with 8 questions you can answer in five minutes.
+      </p>
+
+      {/* CTAs */}
+      <div className="hero-actions" style={{ display: 'flex', gap: 12, marginTop: 36, flexWrap: 'wrap' }}>
+        <button onClick={onStart} style={{
+          padding: '15px 26px', background: B.blue, color: '#fff',
+          border: 'none', borderRadius: 6, fontSize: 15, fontWeight: 600,
+          cursor: 'pointer',
+          display: 'inline-flex', alignItems: 'center', gap: 8,
+          transition: 'background 150ms',
+        }}
+          onMouseEnter={e => e.currentTarget.style.background = B.blueInk}
+          onMouseLeave={e => e.currentTarget.style.background = B.blue}>
+          Start the diagnostic <span>→</span>
+        </button>
+        <a href="#how" style={{
+          padding: '15px 24px', color: B.ink, textDecoration: 'none',
+          fontSize: 15, fontWeight: 500,
+          border: `1.5px solid ${B.ink}`, borderRadius: 6,
+          transition: 'background 150ms',
+        }}
+          onMouseEnter={e => { e.currentTarget.style.background = B.ink; e.currentTarget.style.color = '#fff'; }}
+          onMouseLeave={e => { e.currentTarget.style.background = 'transparent'; e.currentTarget.style.color = B.ink; }}>
+          How the IRR works
+        </a>
+      </div>
+
+      {/* Trust strip */}
+      <div className="hero-grid" style={{
+        marginTop: 60, display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)',
+        gap: 32, paddingTop: 32, borderTop: `1px solid ${B.line}`,
+      }}>
+        {[
+          ['90+',  'Nonprofits scoped'],
+          ['$320M','Donor revenue under systems'],
+          ['4 wks','From diagnostic to roadmap'],
+          ['100%', 'Money-back if no insight'],
+        ].map(([v, l]) => (
+          <div key={l}>
+            <div style={{ fontFamily: '"Instrument Serif", serif', fontSize: 48, color: B.ink, lineHeight: 1 }}>{v}</div>
+            <Mono style={{ fontSize: 11, color: B.mute, display: 'block', marginTop: 8, letterSpacing: '0.06em' }}>{l}</Mono>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+);
+
+/* ─── How it works ─── */
+const HowItWorks = () => (
+  <section id="how" className="section-pad" style={{ padding: '80px 56px', background: '#fff', borderBottom: `1px solid ${B.line}` }}>
+    <div style={{ maxWidth: 1100, margin: '0 auto' }}>
+      <Mono style={{ fontSize: 11, letterSpacing: '0.16em', color: B.blue, display: 'block' }}>
+        / HOW IT WORKS
+      </Mono>
+      <h2 style={{
+        fontFamily: '"Instrument Serif", serif', fontSize: 50, lineHeight: 1.05,
+        color: B.ink, margin: '14px 0 52px', letterSpacing: '-0.015em',
+        fontWeight: 400, maxWidth: 680,
+      }}>
+        Three steps.{' '}
+        <em style={{ color: B.blue }}>One scored report.</em><br/>
+        A roadmap your board can sign off on.
+      </h2>
+
+      <div className="how-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 32 }}>
+        {[
+          { n: '01', t: 'Take the diagnostic',  d: '8 questions across 4 pillars: donor lifecycle, people, ops, governance. Five minutes.', tag: 'TODAY' },
+          { n: '02', t: 'Get your scored report', d: 'A 1-page systems readiness scorecard, mapped against orgs of your size and stage.', tag: 'INSTANT' },
+          { n: '03', t: 'Scope the full IRR',    d: 'A 30-min call with our MD to scope a 4-week diagnostic if (and only if) it makes sense.', tag: 'OPTIONAL · $50K' },
+        ].map((s) => (
+          <div key={s.n} style={{ paddingTop: 28, borderTop: `2.5px solid ${B.ink}` }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+              <span style={{ fontFamily: '"Instrument Serif", serif', fontSize: 30, color: B.blue }}>{s.n}</span>
+              <Mono style={{ fontSize: 10, color: B.mute, letterSpacing: '0.12em' }}>{s.tag}</Mono>
+            </div>
+            <h3 style={{ fontSize: 22, color: B.ink, margin: '18px 0 10px', fontWeight: 600 }}>{s.t}</h3>
+            <p style={{ fontSize: 14, color: B.body, lineHeight: 1.55, margin: 0 }}>{s.d}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+);
+
+/* ─── Question card ─── */
+const QuestionCard = ({ q, idx, total, selected, onSelect, onPrev, onNext }) => {
+  /* keyboard nav */
+  useEffect(() => {
+    const handler = (e) => {
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); onPrev(); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); if (selected !== null) onNext(); }
+      if (e.key === 'Enter') { e.preventDefault(); if (selected !== null) onNext(); }
+      const num = parseInt(e.key, 10);
+      if (num >= 1 && num <= q.options.length) onSelect(num - 1, q.options[num - 1].score);
+    };
+    window.addEventListener('keydown', handler);
+    return () => window.removeEventListener('keydown', handler);
+  }, [idx, selected]);
+
+  return (
+    <div>
+      {/* Question header */}
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 28, gap: 16 }}>
+        <div style={{ flex: 1 }}>
+          <Mono style={{ fontSize: 11, letterSpacing: '0.14em', color: B.blue, display: 'block' }}>
+            {String(idx + 1).padStart(2, '0')} / {String(total).padStart(2, '0')} · {q.pillar}
+          </Mono>
+          <h3 style={{
+            fontFamily: '"Instrument Serif", serif', fontSize: 36, lineHeight: 1.1,
+            color: B.ink, fontWeight: 400, margin: '14px 0 0',
+            letterSpacing: '-0.012em', maxWidth: 660,
+          }}>{q.q}</h3>
+        </div>
+        <div style={{
+          padding: '4px 10px', border: `1px solid ${B.line}`,
+          borderRadius: 100, whiteSpace: 'nowrap', flexShrink: 0,
+        }}>
+          <Mono style={{ fontSize: 10, color: B.mute, letterSpacing: '0.08em' }}>{q.code}</Mono>
+        </div>
+      </div>
+
+      {/* Options */}
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+        {q.options.map((opt, i) => {
+          const active = selected === i;
+          return (
+            <button key={i} onClick={() => onSelect(i, opt.score)} style={{
+              textAlign: 'left', padding: '18px 22px',
+              background: active ? B.blue : '#fff',
+              color: active ? '#fff' : B.ink,
+              border: `1.5px solid ${active ? B.blue : B.line}`,
+              borderRadius: 8, cursor: 'pointer',
+              fontSize: 15, lineHeight: 1.4,
+              display: 'flex', alignItems: 'center', gap: 14,
+              transition: 'all 120ms',
+            }}
+              onMouseEnter={e => { if (!active) { e.currentTarget.style.borderColor = B.blue; e.currentTarget.style.background = B.blueSoft; } }}
+              onMouseLeave={e => { if (!active) { e.currentTarget.style.borderColor = B.line; e.currentTarget.style.background = '#fff'; } }}
+            >
+              <span style={{
+                width: 24, height: 24, borderRadius: '50%', flexShrink: 0,
+                border: `1.5px solid ${active ? '#fff' : B.line}`,
+                background: active ? '#fff' : 'transparent',
+                display: 'grid', placeItems: 'center',
+              }}>
+                <Mono style={{ fontSize: 10, color: active ? B.blue : B.mute, fontWeight: 700 }}>
+                  {active ? '✓' : String.fromCharCode(65 + i)}
+                </Mono>
+              </span>
+              <span style={{ flex: 1 }}>{opt.label}</span>
+              <Mono style={{ fontSize: 11, color: active ? 'rgba(255,255,255,0.65)' : B.mute, letterSpacing: '0.06em' }}>
+                +{opt.score}
+              </Mono>
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Navigation row */}
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 36 }}>
+        <button onClick={onPrev} disabled={idx === 0} style={{
+          padding: '10px 18px', background: 'transparent', color: B.ink,
+          border: `1px solid ${B.line}`, borderRadius: 6,
+          fontSize: 14, fontWeight: 500, cursor: idx === 0 ? 'not-allowed' : 'pointer',
+          opacity: idx === 0 ? 0.35 : 1,
+        }}>← Previous</button>
+
+        <Mono className="q-nav-hint" style={{ fontSize: 11, color: B.mute, letterSpacing: '0.08em' }}>
+          Use ← → to navigate · 1–4 to select
+        </Mono>
+
+        <button onClick={onNext} disabled={selected === null} style={{
+          padding: '10px 24px',
+          background: selected === null ? '#E5E7EB' : B.blue,
+          color: selected === null ? B.mute : '#fff',
+          border: 'none', borderRadius: 6,
+          fontSize: 14, fontWeight: 600,
+          cursor: selected === null ? 'not-allowed' : 'pointer',
+          transition: 'background 150ms',
+        }}>
+          {idx === total - 1 ? 'See my score' : 'Next'} →
+        </button>
+      </div>
+    </div>
+  );
+};
+
+/* ─── Score bar ─── */
+const ScoreBar = ({ score }) => {
+  const color = score >= 75 ? '#1F8A5B' : score >= 50 ? B.blue : '#D97757';
+  return (
+    <div style={{ height: 6, background: '#F3F4F6', borderRadius: 3, overflow: 'hidden' }}>
+      <div style={{
+        height: '100%', width: `${score}%`, background: color,
+        borderRadius: 3, transition: 'width 700ms ease',
+      }}/>
+    </div>
+  );
+};
+
+/* ─── Results panel ─── */
+const Results = ({ answers, onRetake }) => {
+  const r = useMemo(() => computeResults(answers), [answers]);
+  const pillarNames = {
+    DLCM: 'Donor Lifecycle',
+    PCTS: 'People & Culture',
+    OCIS: 'Operational Continuity',
+    GFSA: 'Governance & Finance',
+  };
+
+  return (
+    <div>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 32 }}>
+        <div>
+          <Mono style={{ fontSize: 11, color: B.blue, letterSpacing: '0.14em', display: 'block' }}>
+            / YOUR READINESS SCORE
+          </Mono>
+          <h3 style={{
+            fontFamily: '"Instrument Serif", serif', fontWeight: 400,
+            fontSize: 42, color: B.ink, margin: '10px 0 0', letterSpacing: '-0.015em',
+          }}>The diagnostic, scored.</h3>
+        </div>
+        <button onClick={onRetake} style={{
+          padding: '8px 14px', background: 'transparent',
+          border: `1px solid ${B.line}`, borderRadius: 6,
+          fontSize: 12, color: B.body, cursor: 'pointer',
+        }}>↻ Retake</button>
+      </div>
+
+      <div className="results-grid" style={{ display: 'grid', gridTemplateColumns: '300px 1fr', gap: 20, alignItems: 'stretch' }}>
+        {/* Score dial */}
+        <div style={{
+          padding: 28, background: B.ink, color: '#fff',
+          borderRadius: 12, position: 'relative', overflow: 'hidden',
+        }}>
+          <Mono style={{ fontSize: 10, letterSpacing: '0.14em', color: 'rgba(255,255,255,0.5)', display: 'block' }}>
+            OVERALL · / 100
+          </Mono>
+          <div style={{ display: 'flex', alignItems: 'baseline', gap: 4, marginTop: 10 }}>
+            <span style={{ fontFamily: '"Instrument Serif", serif', fontSize: 112, lineHeight: 0.92, color: '#fff' }}>
+              {r.pct}
+            </span>
+            <span style={{ fontSize: 20, color: 'rgba(255,255,255,0.45)' }}>/100</span>
+          </div>
+          <div style={{
+            display: 'inline-block', padding: '5px 12px', marginTop: 14,
+            background: r.tier.color, color: '#fff', borderRadius: 100,
+          }}>
+            <Mono style={{ fontSize: 11, letterSpacing: '0.12em' }}>● {r.tier.label}</Mono>
+          </div>
+          <p style={{ fontSize: 13, color: 'rgba(255,255,255,0.78)', lineHeight: 1.5, marginTop: 14 }}>
+            {r.tier.desc}
+          </p>
+          <div style={{
+            marginTop: 18, paddingTop: 14, borderTop: '1px solid rgba(255,255,255,0.12)',
+          }}>
+            <Mono style={{ fontSize: 10, letterSpacing: '0.1em', color: 'rgba(255,255,255,0.45)', display: 'block' }}>
+              {r.total}/{QUESTIONS.length * 4} POINTS · 4 PILLAR AVG
+            </Mono>
+          </div>
+        </div>
+
+        {/* Pillar breakdown */}
+        <div style={{
+          padding: 28, background: '#fff', border: `1px solid ${B.line}`,
+          borderRadius: 12,
+        }}>
+          <Mono style={{ fontSize: 10, letterSpacing: '0.14em', color: B.mute, display: 'block', marginBottom: 20 }}>
+            BY PILLAR · MAPPED TO OUR 4 SOLUTION SUITES
+          </Mono>
+          {Object.entries(r.pillarScores).map(([code, score]) => {
+            const color = score >= 75 ? '#1F8A5B' : score >= 50 ? B.blue : '#D97757';
+            return (
+              <div key={code} style={{ marginBottom: 16 }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 6 }}>
+                  <span style={{ fontSize: 13, color: B.ink, fontWeight: 600 }}>
+                    {pillarNames[code]}{' '}
+                    <Mono style={{ fontSize: 10, color: B.mute, marginLeft: 3 }}>({code})</Mono>
+                  </span>
+                  <Mono style={{ fontSize: 12, color }}>{score}/100</Mono>
+                </div>
+                <ScoreBar score={score} />
+              </div>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Conversion CTA */}
+      <div className="cta-results-grid" style={{
+        marginTop: 20, padding: 28, background: B.blue, color: '#fff',
+        borderRadius: 12, display: 'grid', gridTemplateColumns: '1fr auto',
+        gap: 24, alignItems: 'center',
+      }}>
+        <div>
+          <Mono style={{ fontSize: 11, letterSpacing: '0.12em', color: 'rgba(255,255,255,0.65)', display: 'block' }}>
+            NEXT STEP · NO COMMITMENT
+          </Mono>
+          <h4 style={{
+            fontFamily: '"Instrument Serif", serif', fontSize: 28, fontWeight: 400,
+            margin: '8px 0 6px', letterSpacing: '-0.01em',
+          }}>
+            Get your full Impact Readiness Report.
+          </h4>
+          <p style={{ fontSize: 14, color: 'rgba(255,255,255,0.82)', margin: 0, lineHeight: 1.5 }}>
+            A 12-page tailored report with pillar deep-dives, peer benchmarks, and a 4-week IRR scoping call. Delivered in 48 hours.
+          </p>
+        </div>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 10, flexShrink: 0 }}>
+          <a href="mailto:info@impactbeacon.ae" style={{
+            padding: '14px 22px', background: '#fff', color: B.ink,
+            borderRadius: 6, fontSize: 14, fontWeight: 600, textDecoration: 'none',
+            textAlign: 'center', whiteSpace: 'nowrap',
+            transition: 'background 150ms',
+          }}
+            onMouseEnter={e => e.currentTarget.style.background = B.paper}
+            onMouseLeave={e => e.currentTarget.style.background = '#fff'}>
+            Email me the report →
+          </a>
+          <a href="#" style={{
+            padding: '12px 20px', background: 'transparent', color: '#fff',
+            border: '1px solid rgba(255,255,255,0.35)', borderRadius: 6,
+            fontSize: 13, fontWeight: 500, textDecoration: 'none',
+            textAlign: 'center', whiteSpace: 'nowrap',
+            transition: 'background 150ms',
+          }}
+            onMouseEnter={e => e.currentTarget.style.background = 'rgba(255,255,255,0.08)'}
+            onMouseLeave={e => e.currentTarget.style.background = 'transparent'}>
+            Book 30-min call instead
+          </a>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+/* ─── Diagnostic shell ─── */
+const Diagnostic = ({ initialOpen = false }) => {
+  const [started, setStarted] = useState(initialOpen);
+  const [idx, setIdx]         = useState(0);
+  const [answers, setAnswers] = useState(Array(QUESTIONS.length).fill(null));
+  const [done, setDone]       = useState(false);
+  const diagRef = useRef(null);
+
+  const progress = ((idx + (answers[idx] ? 1 : 0)) / QUESTIONS.length) * 100;
+
+  const select = (i, score) => {
+    const next = [...answers]; next[idx] = { i, score }; setAnswers(next);
+  };
+  const goNext = () => {
+    if (idx === QUESTIONS.length - 1) setDone(true);
+    else setIdx(idx + 1);
+  };
+  const goPrev = () => idx > 0 && setIdx(idx - 1);
+  const retake = () => { setAnswers(Array(QUESTIONS.length).fill(null)); setIdx(0); setDone(false); setStarted(false); };
+
+  return (
+    <section id="diag" className="section-pad" style={{ padding: '80px 56px', background: B.paper }}>
+      <div style={{ maxWidth: 980, margin: '0 auto' }}>
+        {/* Section header + progress */}
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: 32, gap: 20 }}>
+          <div>
+            <Mono style={{ fontSize: 11, letterSpacing: '0.14em', color: B.blue, display: 'block' }}>
+              / THE DIAGNOSTIC
+            </Mono>
+            <h2 style={{
+              fontFamily: '"Instrument Serif", serif', fontSize: 48, fontWeight: 400,
+              color: B.ink, margin: '10px 0 0', letterSpacing: '-0.015em',
+            }}>
+              {!started ? 'Ready when you are.' : done ? 'Your score is in.' : `Question ${idx + 1} of ${QUESTIONS.length}.`}
+            </h2>
+          </div>
+          {started && !done && (
+            <div style={{ minWidth: 220, flexShrink: 0 }}>
+              <Mono style={{ fontSize: 10, color: B.mute, letterSpacing: '0.1em', display: 'block', textAlign: 'right', marginBottom: 8 }}>
+                {Math.round(progress)}% COMPLETE
+              </Mono>
+              <div style={{ height: 4, background: B.line, borderRadius: 2, overflow: 'hidden' }}>
+                <div style={{ height: '100%', width: `${progress}%`, background: B.blue, transition: 'width 300ms' }}/>
+              </div>
+            </div>
+          )}
+        </div>
+
+        {/* Card */}
+        <div className="diagnostic-pad" style={{
+          padding: 40, background: '#fff', border: `1px solid ${B.line}`,
+          borderRadius: 14, boxShadow: '0 4px 24px rgba(11,15,26,0.05)',
+          minHeight: 480,
+        }}>
+          {/* Intro state */}
+          {!started && (
+            <div style={{ textAlign: 'center', padding: '48px 20px' }}>
+              <div style={{
+                display: 'inline-grid', placeItems: 'center',
+                width: 68, height: 68, background: B.blueSoft,
+                borderRadius: '50%', marginBottom: 24,
+              }}>
+                <LogoMark size={38} color={B.blue} mono />
+              </div>
+              <h3 style={{
+                fontFamily: '"Instrument Serif", serif', fontSize: 36,
+                color: B.ink, fontWeight: 400, margin: 0, letterSpacing: '-0.015em',
+              }}>
+                Honest answers. Scored against 90+ nonprofits.
+              </h3>
+              <p style={{ fontSize: 15, color: B.body, maxWidth: 500, margin: '16px auto 32px', lineHeight: 1.55 }}>
+                No login. No email gate until you ask for the full report.
+                We'll show you your score the moment you finish.
+              </p>
+              <button onClick={() => setStarted(true)} style={{
+                padding: '15px 32px', background: B.blue, color: '#fff',
+                border: 'none', borderRadius: 6, fontSize: 15, fontWeight: 600,
+                cursor: 'pointer', transition: 'background 150ms',
+              }}
+                onMouseEnter={e => e.currentTarget.style.background = B.blueInk}
+                onMouseLeave={e => e.currentTarget.style.background = B.blue}>
+                Begin · 5 minutes →
+              </button>
+              <div style={{ marginTop: 20 }}>
+                <Mono style={{ fontSize: 10, color: B.mute, letterSpacing: '0.1em' }}>
+                  8 QUESTIONS · 4 PILLARS · 1 SCORED REPORT
+                </Mono>
+              </div>
+            </div>
+          )}
+
+          {/* Active question */}
+          {started && !done && (
+            <QuestionCard
+              q={QUESTIONS[idx]} idx={idx} total={QUESTIONS.length}
+              selected={answers[idx]?.i ?? null}
+              onSelect={select} onPrev={goPrev} onNext={goNext}
+            />
+          )}
+
+          {/* Results */}
+          {done && <Results answers={answers} onRetake={retake}/>}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+/* ─── Proof / testimonial strip ─── */
+const ProofStrip = () => (
+  <section className="section-pad" style={{ padding: '80px 56px', background: '#fff', borderBottom: `1px solid ${B.line}` }}>
+    <div style={{ maxWidth: 1100, margin: '0 auto' }}>
+      <div className="proof-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 60, alignItems: 'center' }}>
+        <div>
+          <Mono style={{ fontSize: 11, color: B.blue, letterSpacing: '0.14em', display: 'block', marginBottom: 16 }}>
+            / IN THEIR WORDS
+          </Mono>
+          <blockquote style={{
+            fontFamily: '"Instrument Serif", serif', fontSize: 36, lineHeight: 1.15,
+            color: B.ink, fontWeight: 400, letterSpacing: '-0.012em',
+            margin: '0 0 24px', paddingLeft: 20,
+            borderLeft: `2.5px solid ${B.blue}`,
+          }}>
+            "We thought we needed a new CRM. The IRR showed us we needed a new operating cadence.
+            That diagnosis saved us <em style={{ color: B.blue }}>$180K</em> and a year."
+          </blockquote>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+            <div style={{
+              width: 46, height: 46, borderRadius: '50%',
+              background: B.blueSoft, display: 'grid', placeItems: 'center',
+              fontWeight: 700, color: B.blue, fontSize: 15,
+            }}>RP</div>
+            <div>
+              <div style={{ fontSize: 14, fontWeight: 600, color: B.ink }}>Renee Parikh</div>
+              <div style={{ fontSize: 12, color: B.mute }}>Executive Director · $8M civic nonprofit · NYC</div>
+            </div>
+          </div>
+        </div>
+
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
+          {[
+            { v: '< 5 min', l: 'to complete the diagnostic' },
+            { v: '48 hrs',  l: 'to your tailored report' },
+            { v: '4 wks',   l: 'for the full IRR engagement' },
+            { v: '$50K',    l: 'IRR investment · fixed-fee' },
+          ].map((s) => (
+            <div key={s.l} style={{
+              padding: 24, background: B.paper,
+              border: `1px solid ${B.line}`, borderRadius: 10,
+            }}>
+              <div style={{ fontFamily: '"Instrument Serif", serif', fontSize: 34, color: B.blue, lineHeight: 1 }}>
+                {s.v}
+              </div>
+              <div style={{ fontSize: 12, color: B.body, marginTop: 8 }}>{s.l}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+);
+
+/* ─── FAQ ─── */
+const FAQ = () => {
+  const [open, setOpen] = useState(0);
+  const items = [
+    ['What is an Impact Readiness Review?', "A 4-week diagnostic of your nonprofit's operating systems — donor lifecycle, people & culture, operations, and governance — scored against 90+ peer organisations. It produces a board-ready roadmap, not a slide deck."],
+    ['How is the 8-question diagnostic different from the full IRR?', 'The diagnostic gives you a directional score and pillar breakdown in 5 minutes. The full IRR is the 4-week, on-site engagement that produces the scored report, gap analysis and roadmap.'],
+    ['Who answers the diagnostic?', "Usually the ED, CEO, or COO. If you're unsure of an answer, your best honest estimate is more useful than a polished one."],
+    ['What does the full IRR cost?', "$50K fixed-fee for the 4-week engagement. No surprises, no expansion-pricing tricks. Money back if we don't produce at least three actionable systems insights."],
+    ['Will you try to sell us OPPS or AI Readiness afterwards?', "Only if the diagnostic says you need it. We don't earn referral fees on tools, and we don't expand engagements unless the data justifies it."],
+  ];
+
+  return (
+    <section className="section-pad" style={{ padding: '80px 56px', background: B.paper, borderBottom: `1px solid ${B.line}` }}>
+      <div style={{ maxWidth: 880, margin: '0 auto' }}>
+        <Mono style={{ fontSize: 11, color: B.blue, letterSpacing: '0.14em', display: 'block' }}>/ FAQ</Mono>
+        <h2 style={{
+          fontFamily: '"Instrument Serif", serif', fontSize: 46, color: B.ink,
+          margin: '14px 0 32px', fontWeight: 400, letterSpacing: '-0.015em',
+        }}>The five things people ask.</h2>
+
+        <div style={{ borderTop: `1px solid ${B.line}` }}>
+          {items.map(([q, a], i) => (
+            <div key={i} style={{ borderBottom: `1px solid ${B.line}` }}>
+              <button onClick={() => setOpen(open === i ? -1 : i)} style={{
+                width: '100%', textAlign: 'left', background: 'none', border: 'none',
+                padding: '22px 0', cursor: 'pointer',
+                display: 'flex', justifyContent: 'space-between', alignItems: 'center',
+                gap: 16,
+              }}>
+                <span style={{ display: 'flex', gap: 16, alignItems: 'baseline' }}>
+                  <Mono style={{ fontSize: 12, color: B.blue }}>0{i + 1}</Mono>
+                  <span style={{ fontSize: 18, fontWeight: 600, color: B.ink }}>{q}</span>
+                </span>
+                <span style={{
+                  fontSize: 22, color: B.blue, flexShrink: 0,
+                  transition: 'transform 200ms',
+                  transform: open === i ? 'rotate(45deg)' : 'none',
+                  display: 'inline-block',
+                }}>+</span>
+              </button>
+              {open === i && (
+                <p style={{
+                  fontSize: 15, color: B.body, lineHeight: 1.6,
+                  margin: '0 0 24px', paddingLeft: 40, maxWidth: 700,
+                }}>{a}</p>
+              )}
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+/* ─── Pre-footer CTA banner ─── */
+const CTABanner = () => (
+  <section style={{ padding: '0 56px', background: '#fff' }}>
+    <div style={{ maxWidth: 1100, margin: '0 auto', padding: '72px 0', borderTop: `1px solid ${B.line}` }}>
+      <div style={{
+        padding: '56px 64px', background: B.ink, borderRadius: 16,
+        display: 'grid', gridTemplateColumns: '1fr auto', gap: 32,
+        alignItems: 'center',
+      }}>
+        <div>
+          <Mono style={{ fontSize: 11, color: 'rgba(255,255,255,0.5)', letterSpacing: '0.14em', display: 'block' }}>
+            START FREE · NO LOGIN
+          </Mono>
+          <h2 style={{
+            fontFamily: '"Instrument Serif", serif', fontSize: 46,
+            fontWeight: 400, color: '#fff', margin: '12px 0 10px',
+            letterSpacing: '-0.015em', lineHeight: 1.05,
+          }}>
+            Take the diagnostic.<br/>
+            <em style={{ color: B.blue }}>Five minutes.</em> A scored report.
+          </h2>
+          <p style={{ fontSize: 15, color: 'rgba(255,255,255,0.7)', margin: 0, lineHeight: 1.5 }}>
+            8 questions across 4 pillars. Instant results. No sales call required.
+          </p>
+        </div>
+        <a href="#diag" style={{
+          padding: '16px 28px', background: B.blue, color: '#fff',
+          borderRadius: 8, fontSize: 15, fontWeight: 600, textDecoration: 'none',
+          whiteSpace: 'nowrap', transition: 'background 150ms',
+          display: 'inline-block',
+        }}
+          onMouseEnter={e => e.currentTarget.style.background = '#0642cc'}
+          onMouseLeave={e => e.currentTarget.style.background = B.blue}>
+          Start the diagnostic →
+        </a>
+      </div>
+    </div>
+  </section>
+);
+
+/* ─── Footer ─── */
+const Footer = () => (
+  <footer style={{ padding: '52px 56px 36px', background: B.ink, color: 'rgba(255,255,255,0.65)' }}>
+    <div className="footer-grid" style={{ maxWidth: 1100, margin: '0 auto', display: 'grid', gridTemplateColumns: '2fr 1fr 1fr 1fr', gap: 40 }}>
+      <div>
+        <a href="#" style={{ display: 'flex', alignItems: 'center', gap: 10, textDecoration: 'none', marginBottom: 14 }}>
+          <LogoMark size={28} color="#fff" mono />
+          <span style={{ color: '#fff', fontWeight: 700, fontSize: 15 }}>Impact Beacon</span>
+        </a>
+        <p style={{ fontSize: 13, lineHeight: 1.55, maxWidth: 340, margin: 0 }}>
+          Systems-first advisory for nonprofits ready to scale with resilience.
+        </p>
+        <div style={{ display: 'flex', gap: 12, marginTop: 20 }}>
+          {['LinkedIn', 'Newsletter'].map(l => (
+            <a key={l} href="#" style={{
+              fontSize: 12, color: 'rgba(255,255,255,0.55)', textDecoration: 'none',
+              padding: '5px 10px', border: '1px solid rgba(255,255,255,0.15)',
+              borderRadius: 4, transition: 'color 150ms',
+            }}
+              onMouseEnter={e => e.currentTarget.style.color = '#fff'}
+              onMouseLeave={e => e.currentTarget.style.color = 'rgba(255,255,255,0.55)'}>{l}</a>
+          ))}
+        </div>
+      </div>
+
+      {[
+        ['Solutions',  ['DLCM', 'PCTS', 'OCIS', 'GFSA']],
+        ['Company',   ['Our Story', 'Our People', 'Knowledge Blueprint']],
+        ['Location',  ['Meydan Grandstand', 'Dubai, UAE', 'info@impactbeacon.ae']],
+      ].map(([h, items]) => (
+        <div key={h}>
+          <Mono style={{ fontSize: 10, color: 'rgba(255,255,255,0.35)', letterSpacing: '0.14em', display: 'block', marginBottom: 14 }}>
+            {h.toUpperCase()}
+          </Mono>
+          {items.map((it) => (
+            <div key={it} style={{ fontSize: 13, marginBottom: 8 }}>
+              {it.includes('@') ? (
+                <a href={`mailto:${it}`} style={{ color: 'inherit', textDecoration: 'none', opacity: 0.85 }}>{it}</a>
+              ) : (
+                <a href="#" style={{ color: 'inherit', textDecoration: 'none', opacity: 0.85,
+                  transition: 'opacity 150ms' }}
+                  onMouseEnter={e => e.currentTarget.style.opacity = 1}
+                  onMouseLeave={e => e.currentTarget.style.opacity = '0.85'}>{it}</a>
+              )}
+            </div>
+          ))}
+        </div>
+      ))}
+    </div>
+
+    <div style={{
+      maxWidth: 1100, margin: '36px auto 0',
+      paddingTop: 20, borderTop: '1px solid rgba(255,255,255,0.1)',
+      display: 'flex', justifyContent: 'space-between', alignItems: 'center',
+      flexWrap: 'wrap', gap: 8,
+    }}>
+      <span style={{ fontSize: 11 }}>© 2026 Impact Beacon · All rights reserved.</span>
+      <Mono style={{ fontSize: 11, letterSpacing: '0.08em', color: 'rgba(255,255,255,0.35)' }}>
+        IMPACT-READINESS-REVIEW / V1
+      </Mono>
+    </div>
+  </footer>
+);
+
+/* ─── App root ─── */
+const App = () => {
+  const [diagBump, setDiagBump] = useState(0);
+
+  const scrollToDiag = () => {
+    const el = document.getElementById('diag');
+    if (!el) return;
+    const top = el.getBoundingClientRect().top + window.scrollY - 24;
+    window.scrollTo({ top, behavior: 'smooth' });
+    setDiagBump(b => b + 1);
+  };
+
+  return (
+    <div>
+      <TopNav />
+      <Hero onStart={scrollToDiag} />
+      <HowItWorks />
+      <Diagnostic key={`diag-${diagBump}`} initialOpen={diagBump > 0} />
+      <ProofStrip />
+      <FAQ />
+      <CTABanner />
+      <Footer />
+    </div>
+  );
+};
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>
