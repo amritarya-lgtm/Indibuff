@@ -1,0 +1,26 @@
+{
+  "name": "indibuff",
+  "version": "1.0.0",
+  "description": "Indibuff — a job board that scrapes openings straight from company career pages (Greenhouse, Lever, Ashby, Workable, SmartRecruiters, Recruitee). Direct apply links only, with post-date recency. No aggregators.",
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "scrape": "node src/scrape.js",
+    "seed": "node src/seed.js",
+    "serve": "node server.js",
+    "start": "node server.js"
+  },
+  "keywords": [
+    "jobs",
+    "job-board",
+    "scraper",
+    "ats",
+    "greenhouse",
+    "lever",
+    "ashby",
+    "careers"
+  ],
+  "license": "MIT"
+}

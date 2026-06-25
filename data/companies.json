@@ -1,0 +1,33 @@
+{
+  "_comment": "Curated employers grouped by the ATS that hosts their careers page. 'slug' is the company's identifier on that ATS (e.g. boards.greenhouse.io/<slug>). Slugs change over time — verify a board loads before trusting its data. Add your own freely; the scraper just iterates this list.",
+  "companies": [
+    { "provider": "greenhouse", "slug": "anthropic",   "name": "Anthropic",   "domain": "anthropic.com" },
+    { "provider": "greenhouse", "slug": "stripe",       "name": "Stripe",       "domain": "stripe.com" },
+    { "provider": "greenhouse", "slug": "airbnb",       "name": "Airbnb",       "domain": "airbnb.com" },
+    { "provider": "greenhouse", "slug": "databricks",   "name": "Databricks",   "domain": "databricks.com" },
+    { "provider": "greenhouse", "slug": "doordash",     "name": "DoorDash",     "domain": "doordash.com" },
+    { "provider": "greenhouse", "slug": "coinbase",     "name": "Coinbase",     "domain": "coinbase.com" },
+    { "provider": "greenhouse", "slug": "robinhood",    "name": "Robinhood",    "domain": "robinhood.com" },
+    { "provider": "greenhouse", "slug": "dropbox",      "name": "Dropbox",      "domain": "dropbox.com" },
+    { "provider": "greenhouse", "slug": "pinterest",    "name": "Pinterest",    "domain": "pinterest.com" },
+    { "provider": "greenhouse", "slug": "reddit",       "name": "Reddit",       "domain": "reddit.com" },
+    { "provider": "greenhouse", "slug": "figma",        "name": "Figma",        "domain": "figma.com" },
+    { "provider": "greenhouse", "slug": "gitlab",       "name": "GitLab",       "domain": "gitlab.com" },
+
+    { "provider": "lever",      "slug": "netflix",      "name": "Netflix",      "domain": "netflix.com" },
+    { "provider": "lever",      "slug": "mux",          "name": "Mux",          "domain": "mux.com" },
+    { "provider": "lever",      "slug": "lever",        "name": "Lever",        "domain": "lever.co" },
+
+    { "provider": "ashby",      "slug": "ramp",         "name": "Ramp",         "domain": "ramp.com" },
+    { "provider": "ashby",      "slug": "linear",       "name": "Linear",       "domain": "linear.app" },
+    { "provider": "ashby",      "slug": "posthog",      "name": "PostHog",      "domain": "posthog.com" },
+    { "provider": "ashby",      "slug": "replit",       "name": "Replit",       "domain": "replit.com" },
+
+    { "provider": "workable",   "slug": "rappi",        "name": "Rappi",        "domain": "rappi.com" },
+
+    { "provider": "smartrecruiters", "slug": "Visa",    "name": "Visa",         "domain": "visa.com" },
+    { "provider": "smartrecruiters", "slug": "Bosch",   "name": "Bosch",        "domain": "bosch.com" },
+
+    { "provider": "recruitee",  "slug": "framer",       "name": "Framer",       "domain": "framer.com" }
+  ]
+}
