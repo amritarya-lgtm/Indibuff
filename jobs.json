@@ -1,0 +1,1687 @@
+{
+  "generatedAt": "2026-06-25T13:22:55.571Z",
+  "source": "seed-sample",
+  "note": "Sample data generated offline by `npm run seed`. Run `npm run scrape` on a networked machine to replace this with live listings.",
+  "count": 76,
+  "providers": [
+    "Ashby",
+    "Greenhouse",
+    "Lever",
+    "Recruitee",
+    "SmartRecruiters",
+    "Workable"
+  ],
+  "companies": [
+    "Airbnb",
+    "Anthropic",
+    "Bosch",
+    "Coinbase",
+    "Databricks",
+    "DoorDash",
+    "Dropbox",
+    "Figma",
+    "Framer",
+    "GitLab",
+    "Lever",
+    "Linear",
+    "Mux",
+    "Netflix",
+    "Pinterest",
+    "PostHog",
+    "Ramp",
+    "Rappi",
+    "Reddit",
+    "Replit",
+    "Robinhood",
+    "Stripe",
+    "Visa"
+  ],
+  "jobs": [
+    {
+      "id": "greenhouse:coinbase:5105921",
+      "title": "Data Analyst",
+      "company": "Coinbase",
+      "companyDomain": "coinbase.com",
+      "department": "Data & Analytics",
+      "employmentType": "Full-time",
+      "location": "Remote — EU",
+      "locations": [
+        "Remote — EU"
+      ],
+      "remote": true,
+      "salary": {
+        "min": 110000,
+        "max": 150000,
+        "currency": "EUR",
+        "raw": "€110k–€150k"
+      },
+      "postedAt": "2026-06-25T12:22:55.566Z",
+      "applyUrl": "https://boards.greenhouse.io/coinbase/jobs/5105921",
+      "source": "Greenhouse",
+      "directFromCompany": true
+    },
+    {
+      "id": "lever:netflix:2e7138ff-240e-3c8c-e311-475bb4e5dfdc",
+      "title": "People Operations Manager",
+      "company": "Netflix",
+      "companyDomain": "netflix.com",
+      "department": "Operations",
+      "employmentType": "Full-time",
+      "location": "Toronto, Canada",
+      "locations": [
+        "Toronto, Canada"
+      ],
+      "remote": false,
+      "salary": {
+        "min": 115000,
+        "max": 160000,
+        "currency": "USD",
+        "raw": "$115k–$160k"
+      },
+      "postedAt": "2026-06-25T12:22:55.566Z",
+      "applyUrl": "https://jobs.lever.co/netflix/2e7138ff-240e-3c8c-e311-475bb4e5dfdc",
+      "source": "Lever",
+      "directFromCompany": true
+    },
+    {
+      "id": "recruitee:framer:5424194",
+      "title": "Senior Product Designer",
+      "company": "Framer",
+      "companyDomain": "framer.com",
+      "department": "Design",
+      "employmentType": "Full-time",
+      "location": "Remote — Global",
+      "locations": [
+        "Remote — Global"
+      ],
+      "remote": true,
+      "salary": {
+        "min": 170000,
+        "max": 225000,
+        "currency": "USD",
+        "raw": "$170k–$225k"
+      },
+      "postedAt": "2026-06-25T10:22:55.566Z",
+      "applyUrl": "https://framer.recruitee.com/o/senior-product-designer-framer",
+      "source": "Recruitee",
+      "directFromCompany": true
+    },
+    {
+      "id": "ashby:replit:df0fc31b-1803-696a-506b-131cd25fd269",
+      "title": "Growth Marketing Manager",
+      "company": "Replit",
+      "companyDomain": "replit.com",
+      "department": "Marketing",
+      "employmentType": "Full-time",
+      "location": "Los Angeles, CA",
+      "locations": [
+        "Los Angeles, CA"
+      ],
+      "remote": false,
+      "salary": null,
+      "postedAt": "2026-06-25T09:22:55.566Z",
+      "applyUrl": "https://jobs.ashbyhq.com/replit/df0fc31b-1803-696a-506b-131cd25fd269",
+      "source": "Ashby",
+      "directFromCompany": true
+    },
+    {
+      "id": "greenhouse:gitlab:6499606",
+      "title": "Content Marketer",
+      "company": "GitLab",
+      "companyDomain": "gitlab.com",
+      "department": "Marketing",
+      "employmentType": "Contract",
+      "location": "New York, NY",
+      "locations": [
+        "New York, NY"
+      ],
+      "remote": false,
+      "salary": null,
+      "postedAt": "2026-06-25T06:22:55.566Z",
+      "applyUrl": "https://boards.greenhouse.io/gitlab/jobs/6499606",
+      "source": "Greenhouse",
+      "directFromCompany": true
+    },
+    {
+      "id": "ashby:ramp:3a79230e-3aa0-d6a6-6a06-90ca89d4df08",
+      "title": "Recruiter",
+      "company": "Ramp",
+      "companyDomain": "ramp.com",
+      "department": "Operations",
+      "employmentType": "Contract",
+      "location": "Remote — US",
+      "locations": [
+        "Remote — US"
+      ],
+      "remote": true,
+      "salary": null,
+      "postedAt": "2026-06-25T04:22:55.566Z",
+      "applyUrl": "https://jobs.ashbyhq.com/ramp/3a79230e-3aa0-d6a6-6a06-90ca89d4df08",
+      "source": "Ashby",
+      "directFromCompany": true
+    },
+    {
+      "id": "ashby:linear:0e8fc56f-655b-16ba-4130-0181144c2156",
+      "title": "Enterprise Account Executive",
+      "company": "Linear",
+      "companyDomain": "linear.app",
+      "department": "Sales",
+      "employmentType": "Full-time",
+      "location": "Los Angeles, CA",
+      "locations": [
+        "Los Angeles, CA"
+      ],
+      "remote": false,
+      "salary": {
+        "min": 140000,
+        "max": 210000,
+        "currency": "USD",
+        "raw": "$140k–$210k"
+      },
+      "postedAt": "2026-06-25T02:22:55.566Z",
+      "applyUrl": "https://jobs.ashbyhq.com/linear/0e8fc56f-655b-16ba-4130-0181144c2156",
+      "source": "Ashby",
+      "directFromCompany": true
+    },
+    {
+      "id": "smartrecruiters:bosch:3091458",
+      "title": "Analytics Engineer",
+      "company": "Bosch",
+      "companyDomain": "bosch.com",
+      "department": "Data & Analytics",
+      "employmentType": "Contract",
+      "location": "Remote — EU",
+      "locations": [
+        "Remote — EU"
+      ],
+      "remote": true,
+      "salary": null,
+      "postedAt": "2026-06-25T02:22:55.566Z",
+      "applyUrl": "https://jobs.smartrecruiters.com/Bosch/3091458",
+      "source": "SmartRecruiters",
+      "directFromCompany": true
+    },
+    {
+      "id": "recruitee:framer:6363312",
+      "title": "Growth Marketing Manager",
+      "company": "Framer",
+      "companyDomain": "framer.com",
+      "department": "Marketing",
+      "employmentType": "Full-time",
+      "location": "Remote — US",
+      "locations": [
+        "Remote — US"
+      ],
+      "remote": true,
+      "salary": {
+        "min": 120000,
+        "max": 170000,
+        "currency": "USD",
+        "raw": "$120k–$170k"
+      },
+      "postedAt": "2026-06-25T00:22:55.566Z",
+      "applyUrl": "https://framer.recruitee.com/o/growth-marketing-manager-framer",
+      "source": "Recruitee",
+      "directFromCompany": true
+    },
+    {
+      "id": "ashby:linear:59f72cb2-6b94-c8e5-ae2c-283d110912d3",
+      "title": "Product Designer",
+      "company": "Linear",
+      "companyDomain": "linear.app",
+      "department": "Design",
+      "employmentType": "Contract",
+      "location": "Remote — US",
+      "locations": [
+        "Remote — US"
+      ],
+      "remote": true,
+      "salary": null,
+      "postedAt": "2026-06-24T21:22:55.566Z",
+      "applyUrl": "https://jobs.ashbyhq.com/linear/59f72cb2-6b94-c8e5-ae2c-283d110912d3",
+      "source": "Ashby",
+      "directFromCompany": true
+    },
+    {
+      "id": "greenhouse:gitlab:2024095",
+      "title": "Product Designer",
+      "company": "GitLab",
+      "companyDomain": "gitlab.com",
+      "department": "Design",
+      "employmentType": "Full-time",
+      "location": "Seattle, WA",
+      "locations": [
+        "Seattle, WA",
+        "New York, NY"
+      ],
+      "remote": false,
+      "salary": {
+        "min": 140000,
+        "max": 195000,
+        "currency": "USD",
+        "raw": "$140k–$195k"
+      },
+      "postedAt": "2026-06-24T20:22:55.566Z",
+      "applyUrl": "https://boards.greenhouse.io/gitlab/jobs/2024095",
+      "source": "Greenhouse",
+      "directFromCompany": true
+    },
+    {
+      "id": "greenhouse:dropbox:3962179",
+      "title": "Data Scientist",
+      "company": "Dropbox",
+      "companyDomain": "dropbox.com",
+      "department": "Data & Analytics",
+      "employmentType": "Part-time",
+      "location": "Bengaluru, India",
+      "locations": [
+        "Bengaluru, India"
+      ],
+      "remote": false,
+      "salary": {
+        "min": 165000,
+        "max": 230000,
+        "currency": "USD",
+        "raw": "$165k–$230k"
+      },
+      "postedAt": "2026-06-24T19:22:55.566Z",
+      "applyUrl": "https://boards.greenhouse.io/dropbox/jobs/3962179",
+      "source": "Greenhouse",
+      "directFromCompany": true
+    },
+    {
+      "id": "lever:netflix:90e8940c-3684-c9ec-2ba8-256a9d76c59b",
+      "title": "Data Scientist",
+      "company": "Netflix",
+      "companyDomain": "netflix.com",
+      "department": "Data & Analytics",
+      "employmentType": "Contract",
+      "location": "Remote — Global",
+      "locations": [
+        "Remote — Global"
+      ],
+      "remote": true,
+      "salary": null,
+      "postedAt": "2026-06-24T19:22:55.566Z",
+      "applyUrl": "https://jobs.lever.co/netflix/90e8940c-3684-c9ec-2ba8-256a9d76c59b",
+      "source": "Lever",
+      "directFromCompany": true
+    },
+    {
+      "id": "ashby:posthog:a867fc02-3340-8a73-b563-bd24cedfcd2e",
+      "title": "Account Executive",
+      "company": "PostHog",
+      "companyDomain": "posthog.com",
+      "department": "Sales",
+      "employmentType": "Contract",
+      "location": "Remote — Global",
+      "locations": [
+        "Remote — Global"
+      ],
+      "remote": true,
+      "salary": {
+        "min": 110000,
+        "max": 160000,
+        "currency": "USD",
+        "raw": "$110k–$160k"
+      },
+      "postedAt": "2026-06-24T19:22:55.566Z",
+      "applyUrl": "https://jobs.ashbyhq.com/posthog/a867fc02-3340-8a73-b563-bd24cedfcd2e",
+      "source": "Ashby",
+      "directFromCompany": true
+    },
+    {
+      "id": "greenhouse:reddit:6630358",
+      "title": "Recruiter",
+      "company": "Reddit",
+      "companyDomain": "reddit.com",
+      "department": "Operations",
+      "employmentType": "Full-time",
+      "location": "Remote — US",
+      "locations": [
+        "Remote — US"
+      ],
+      "remote": true,
+      "salary": null,
+      "postedAt": "2026-06-24T14:22:55.566Z",
+      "applyUrl": "https://boards.greenhouse.io/reddit/jobs/6630358",
+      "source": "Greenhouse",
+      "directFromCompany": true
+    },
+    {
+      "id": "greenhouse:pinterest:1153171",
+      "title": "Senior Data Scientist",
+      "company": "Pinterest",
+      "companyDomain": "pinterest.com",
+      "department": "Data & Analytics",
+      "employmentType": "Full-time",
+      "location": "Denver, CO",
+      "locations": [
+        "Denver, CO"
+      ],
+      "remote": false,
+      "salary": {
+        "min": 195000,
+        "max": 265000,
+        "currency": "USD",
+        "raw": "$195k–$265k"
+      },
+      "postedAt": "2026-06-24T13:22:55.566Z",
+      "applyUrl": "https://boards.greenhouse.io/pinterest/jobs/1153171",
+      "source": "Greenhouse",
+      "directFromCompany": true
+    },
+    {
+      "id": "greenhouse:robinhood:2404618",
+      "title": "Data Analyst",
+      "company": "Robinhood",
+      "companyDomain": "robinhood.com",
+      "department": "Data & Analytics",
+      "employmentType": "Full-time",
+      "location": "London, UK",
+      "locations": [
+        "London, UK"
+      ],
+      "remote": false,
+      "salary": null,
+      "postedAt": "2026-06-24T10:22:55.566Z",
+      "applyUrl": "https://boards.greenhouse.io/robinhood/jobs/2404618",
+      "source": "Greenhouse",
+      "directFromCompany": true
+    },
+    {
+      "id": "greenhouse:reddit:4552279",
+      "title": "Lifecycle Marketing Lead",
+      "company": "Reddit",
+      "companyDomain": "reddit.com",
+      "department": "Marketing",
+      "employmentType": "Full-time",
+      "location": "Boston, MA",
+      "locations": [
+        "Boston, MA"
+      ],
+      "remote": false,
+      "salary": {
+        "min": 130000,
+        "max": 180000,
+        "currency": "USD",
+        "raw": "$130k–$180k"
+      },
+      "postedAt": "2026-06-24T10:22:55.566Z",
+      "applyUrl": "https://boards.greenhouse.io/reddit/jobs/4552279",
+      "source": "Greenhouse",
+      "directFromCompany": true
+    },
+    {
+      "id": "greenhouse:doordash:3220707",
+      "title": "Product Designer",
+      "company": "DoorDash",
+      "companyDomain": "doordash.com",
+      "department": "Design",
+      "employmentType": "Full-time",
+      "location": "Denver, CO",
+      "locations": [
+        "Denver, CO"
+      ],
+      "remote": false,
+      "salary": null,
+      "postedAt": "2026-06-24T07:22:55.566Z",
+      "applyUrl": "https://boards.greenhouse.io/doordash/jobs/3220707",
+      "source": "Greenhouse",
+      "directFromCompany": true
+    },
+    {
+      "id": "lever:lever:bff8f8c3-15bc-b4bf-93e0-866c5c5d913f",
+      "title": "Lifecycle Marketing Lead",
+      "company": "Lever",
+      "companyDomain": "lever.co",
+      "department": "Marketing",
+      "employmentType": "Part-time",
+      "location": "Denver, CO",
+      "locations": [
+        "Denver, CO",
+        "Chicago, IL"
+      ],
+      "remote": false,
+      "salary": null,
+      "postedAt": "2026-06-24T05:22:55.566Z",
+      "applyUrl": "https://jobs.lever.co/lever/bff8f8c3-15bc-b4bf-93e0-866c5c5d913f",
+      "source": "Lever",
+      "directFromCompany": true
+    },
+    {
+      "id": "lever:mux:d8ad0f7e-fb13-0ef8-cb4f-f2ce2d1bcc88",
+      "title": "Data Engineer",
+      "company": "Mux",
+      "companyDomain": "mux.com",
+      "department": "Engineering",
+      "employmentType": "Contract",
+      "location": "Austin, TX",
+      "locations": [
+        "Austin, TX",
+        "Denver, CO"
+      ],
+      "remote": false,
+      "salary": {
+        "min": 165000,
+        "max": 225000,
+        "currency": "USD",
+        "raw": "$165k–$225k"
+      },
+      "postedAt": "2026-06-24T03:22:55.566Z",
+      "applyUrl": "https://jobs.lever.co/mux/d8ad0f7e-fb13-0ef8-cb4f-f2ce2d1bcc88",
+      "source": "Lever",
+      "directFromCompany": true
+    },
+    {
+      "id": "greenhouse:pinterest:5185392",
+      "title": "Backend Engineer",
+      "company": "Pinterest",
+      "companyDomain": "pinterest.com",
+      "department": "Engineering",
+      "employmentType": "Part-time",
+      "location": "Berlin, Germany",
+      "locations": [
+        "Berlin, Germany"
+      ],
+      "remote": false,
+      "salary": {
+        "min": 150000,
+        "max": 210000,
+        "currency": "EUR",
+        "raw": "€150k–€210k"
+      },
+      "postedAt": "2026-06-24T00:22:55.566Z",
+      "applyUrl": "https://boards.greenhouse.io/pinterest/jobs/5185392",
+      "source": "Greenhouse",
+      "directFromCompany": true
+    },
+    {
+      "id": "greenhouse:coinbase:3025082",
+      "title": "Analytics Engineer",
+      "company": "Coinbase",
+      "companyDomain": "coinbase.com",
+      "department": "Data & Analytics",
+      "employmentType": "Part-time",
+      "location": "Remote — EU",
+      "locations": [
+        "Remote — EU"
+      ],
+      "remote": true,
+      "salary": null,
+      "postedAt": "2026-06-23T21:22:55.566Z",
+      "applyUrl": "https://boards.greenhouse.io/coinbase/jobs/3025082",
+      "source": "Greenhouse",
+      "directFromCompany": true
+    },
+    {
+      "id": "greenhouse:coinbase:2959849",
+      "title": "Content Marketer",
+      "company": "Coinbase",
+      "companyDomain": "coinbase.com",
+      "department": "Marketing",
+      "employmentType": "Contract",
+      "location": "Boston, MA",
+      "locations": [
+        "Boston, MA"
+      ],
+      "remote": false,
+      "salary": {
+        "min": 95000,
+        "max": 135000,
+        "currency": "USD",
+        "raw": "$95k–$135k"
+      },
+      "postedAt": "2026-06-23T21:22:55.566Z",
+      "applyUrl": "https://boards.greenhouse.io/coinbase/jobs/2959849",
+      "source": "Greenhouse",
+      "directFromCompany": true
+    },
+    {
+      "id": "ashby:ramp:05d83d78-39f1-aade-34f7-0fd73697690a",
+      "title": "Senior Product Manager",
+      "company": "Ramp",
+      "companyDomain": "ramp.com",
+      "department": "Product",
+      "employmentType": "Part-time",
+      "location": "London, UK",
+      "locations": [
+        "London, UK"
+      ],
+      "remote": false,
+      "salary": {
+        "min": 185000,
+        "max": 250000,
+        "currency": "GBP",
+        "raw": "£185k–£250k"
+      },
+      "postedAt": "2026-06-23T21:22:55.566Z",
+      "applyUrl": "https://jobs.ashbyhq.com/ramp/05d83d78-39f1-aade-34f7-0fd73697690a",
+      "source": "Ashby",
+      "directFromCompany": true
+    },
+    {
+      "id": "greenhouse:airbnb:2506216",
+      "title": "Senior Product Manager",
+      "company": "Airbnb",
+      "companyDomain": "airbnb.com",
+      "department": "Product",
+      "employmentType": "Part-time",
+      "location": "Remote — EU",
+      "locations": [
+        "Remote — EU"
+      ],
+      "remote": true,
+      "salary": {
+        "min": 185000,
+        "max": 250000,
+        "currency": "EUR",
+        "raw": "€185k–€250k"
+      },
+      "postedAt": "2026-06-23T20:22:55.566Z",
+      "applyUrl": "https://boards.greenhouse.io/airbnb/jobs/2506216",
+      "source": "Greenhouse",
+      "directFromCompany": true
+    },
+    {
+      "id": "greenhouse:dropbox:4520954",
+      "title": "Technical Program Manager",
+      "company": "Dropbox",
+      "companyDomain": "dropbox.com",
+      "department": "Product",
+      "employmentType": "Contract",
+      "location": "Seattle, WA",
+      "locations": [
+        "Seattle, WA"
+      ],
+      "remote": false,
+      "salary": null,
+      "postedAt": "2026-06-23T18:22:55.566Z",
+      "applyUrl": "https://boards.greenhouse.io/dropbox/jobs/4520954",
+      "source": "Greenhouse",
+      "directFromCompany": true
+    },
+    {
+      "id": "greenhouse:stripe:6307541",
+      "title": "Senior Product Manager",
+      "company": "Stripe",
+      "companyDomain": "stripe.com",
+      "department": "Product",
+      "employmentType": "Full-time",
+      "location": "Remote — EU",
+      "locations": [
+        "Remote — EU"
+      ],
+      "remote": true,
+      "salary": {
+        "min": 185000,
+        "max": 250000,
+        "currency": "EUR",
+        "raw": "€185k–€250k"
+      },
+      "postedAt": "2026-06-23T15:22:55.566Z",
+      "applyUrl": "https://boards.greenhouse.io/stripe/jobs/6307541",
+      "source": "Greenhouse",
+      "directFromCompany": true
+    },
+    {
+      "id": "greenhouse:stripe:6588579",
+      "title": "Data Engineer",
+      "company": "Stripe",
+      "companyDomain": "stripe.com",
+      "department": "Engineering",
+      "employmentType": "Full-time",
+      "location": "Denver, CO",
+      "locations": [
+        "Denver, CO"
+      ],
+      "remote": false,
+      "salary": {
+        "min": 165000,
+        "max": 225000,
+        "currency": "USD",
+        "raw": "$165k–$225k"
+      },
+      "postedAt": "2026-06-23T14:22:55.566Z",
+      "applyUrl": "https://boards.greenhouse.io/stripe/jobs/6588579",
+      "source": "Greenhouse",
+      "directFromCompany": true
+    },
+    {
+      "id": "smartrecruiters:bosch:3431701",
+      "title": "UX Researcher",
+      "company": "Bosch",
+      "companyDomain": "bosch.com",
+      "department": "Design",
+      "employmentType": "Full-time",
+      "location": "Austin, TX",
+      "locations": [
+        "Austin, TX",
+        "Los Angeles, CA"
+      ],
+      "remote": false,
+      "salary": null,
+      "postedAt": "2026-06-23T08:22:55.566Z",
+      "applyUrl": "https://jobs.smartrecruiters.com/Bosch/3431701",
+      "source": "SmartRecruiters",
+      "directFromCompany": true
+    },
+    {
+      "id": "ashby:posthog:1e4c2da2-f2bc-158c-e05d-14a3382b0319",
+      "title": "Frontend Engineer",
+      "company": "PostHog",
+      "companyDomain": "posthog.com",
+      "department": "Engineering",
+      "employmentType": "Contract",
+      "location": "Denver, CO",
+      "locations": [
+        "Denver, CO",
+        "Seattle, WA"
+      ],
+      "remote": false,
+      "salary": null,
+      "postedAt": "2026-06-22T23:22:55.566Z",
+      "applyUrl": "https://jobs.ashbyhq.com/posthog/1e4c2da2-f2bc-158c-e05d-14a3382b0319",
+      "source": "Ashby",
+      "directFromCompany": true
+    },
+    {
+      "id": "greenhouse:gitlab:4694374",
+      "title": "Analytics Engineer",
+      "company": "GitLab",
+      "companyDomain": "gitlab.com",
+      "department": "Data & Analytics",
+      "employmentType": "Contract",
+      "location": "Bengaluru, India",
+      "locations": [
+        "Bengaluru, India",
+        "Chicago, IL"
+      ],
+      "remote": false,
+      "salary": {
+        "min": 150000,
+        "max": 200000,
+        "currency": "USD",
+        "raw": "$150k–$200k"
+      },
+      "postedAt": "2026-06-22T20:22:55.566Z",
+      "applyUrl": "https://boards.greenhouse.io/gitlab/jobs/4694374",
+      "source": "Greenhouse",
+      "directFromCompany": true
+    },
+    {
+      "id": "recruitee:framer:5615803",
+      "title": "Full Stack Engineer",
+      "company": "Framer",
+      "companyDomain": "framer.com",
+      "department": "Engineering",
+      "employmentType": "Part-time",
+      "location": "Los Angeles, CA",
+      "locations": [
+        "Los Angeles, CA"
+      ],
+      "remote": false,
+      "salary": {
+        "min": 155000,
+        "max": 215000,
+        "currency": "USD",
+        "raw": "$155k–$215k"
+      },
+      "postedAt": "2026-06-22T17:22:55.566Z",
+      "applyUrl": "https://framer.recruitee.com/o/full-stack-engineer-framer",
+      "source": "Recruitee",
+      "directFromCompany": true
+    },
+    {
+      "id": "greenhouse:gitlab:4673936",
+      "title": "Recruiter",
+      "company": "GitLab",
+      "companyDomain": "gitlab.com",
+      "department": "Operations",
+      "employmentType": "Full-time",
+      "location": "Boston, MA",
+      "locations": [
+        "Boston, MA"
+      ],
+      "remote": false,
+      "salary": null,
+      "postedAt": "2026-06-22T16:22:55.566Z",
+      "applyUrl": "https://boards.greenhouse.io/gitlab/jobs/4673936",
+      "source": "Greenhouse",
+      "directFromCompany": true
+    },
+    {
+      "id": "ashby:ramp:d14eb603-36d6-2ef4-72b1-5f2caadc43ee",
+      "title": "People Operations Manager",
+      "company": "Ramp",
+      "companyDomain": "ramp.com",
+      "department": "Operations",
+      "employmentType": "Full-time",
+      "location": "Remote — EU",
+      "locations": [
+        "Remote — EU"
+      ],
+      "remote": true,
+      "salary": {
+        "min": 115000,
+        "max": 160000,
+        "currency": "EUR",
+        "raw": "€115k–€160k"
+      },
+      "postedAt": "2026-06-22T15:22:55.566Z",
+      "applyUrl": "https://jobs.ashbyhq.com/ramp/d14eb603-36d6-2ef4-72b1-5f2caadc43ee",
+      "source": "Ashby",
+      "directFromCompany": true
+    },
+    {
+      "id": "lever:mux:071f8612-f69c-456f-94c1-31988df832d2",
+      "title": "Data Analyst",
+      "company": "Mux",
+      "companyDomain": "mux.com",
+      "department": "Data & Analytics",
+      "employmentType": "Full-time",
+      "location": "Remote — US",
+      "locations": [
+        "Remote — US"
+      ],
+      "remote": true,
+      "salary": {
+        "min": 110000,
+        "max": 150000,
+        "currency": "USD",
+        "raw": "$110k–$150k"
+      },
+      "postedAt": "2026-06-22T13:22:55.566Z",
+      "applyUrl": "https://jobs.lever.co/mux/071f8612-f69c-456f-94c1-31988df832d2",
+      "source": "Lever",
+      "directFromCompany": true
+    },
+    {
+      "id": "greenhouse:anthropic:7699275",
+      "title": "Lifecycle Marketing Lead",
+      "company": "Anthropic",
+      "companyDomain": "anthropic.com",
+      "department": "Marketing",
+      "employmentType": "Full-time",
+      "location": "Chicago, IL",
+      "locations": [
+        "Chicago, IL"
+      ],
+      "remote": false,
+      "salary": {
+        "min": 130000,
+        "max": 180000,
+        "currency": "USD",
+        "raw": "$130k–$180k"
+      },
+      "postedAt": "2026-06-22T05:22:55.566Z",
+      "applyUrl": "https://boards.greenhouse.io/anthropic/jobs/7699275",
+      "source": "Greenhouse",
+      "directFromCompany": true
+    },
+    {
+      "id": "workable:rappi:3319631",
+      "title": "Group Product Manager",
+      "company": "Rappi",
+      "companyDomain": "rappi.com",
+      "department": "Product",
+      "employmentType": "Full-time",
+      "location": "Seattle, WA",
+      "locations": [
+        "Seattle, WA",
+        "Denver, CO"
+      ],
+      "remote": false,
+      "salary": {
+        "min": 220000,
+        "max": 300000,
+        "currency": "USD",
+        "raw": "$220k–$300k"
+      },
+      "postedAt": "2026-06-21T23:22:55.566Z",
+      "applyUrl": "https://apply.workable.com/rappi/j/3319631/",
+      "source": "Workable",
+      "directFromCompany": true
+    },
+    {
+      "id": "greenhouse:coinbase:5182125",
+      "title": "Frontend Engineer",
+      "company": "Coinbase",
+      "companyDomain": "coinbase.com",
+      "department": "Engineering",
+      "employmentType": "Contract",
+      "location": "Remote — Global",
+      "locations": [
+        "Remote — Global"
+      ],
+      "remote": true,
+      "salary": {
+        "min": 150000,
+        "max": 205000,
+        "currency": "USD",
+        "raw": "$150k–$205k"
+      },
+      "postedAt": "2026-06-21T22:22:55.566Z",
+      "applyUrl": "https://boards.greenhouse.io/coinbase/jobs/5182125",
+      "source": "Greenhouse",
+      "directFromCompany": true
+    },
+    {
+      "id": "ashby:linear:cb238cf8-b05a-0062-7d99-6507fe67086c",
+      "title": "Solutions Engineer",
+      "company": "Linear",
+      "companyDomain": "linear.app",
+      "department": "Sales",
+      "employmentType": "Full-time",
+      "location": "Chicago, IL",
+      "locations": [
+        "Chicago, IL",
+        "New York, NY"
+      ],
+      "remote": false,
+      "salary": {
+        "min": 150000,
+        "max": 205000,
+        "currency": "USD",
+        "raw": "$150k–$205k"
+      },
+      "postedAt": "2026-06-21T22:22:55.566Z",
+      "applyUrl": "https://jobs.ashbyhq.com/linear/cb238cf8-b05a-0062-7d99-6507fe67086c",
+      "source": "Ashby",
+      "directFromCompany": true
+    },
+    {
+      "id": "recruitee:framer:4676637",
+      "title": "People Operations Manager",
+      "company": "Framer",
+      "companyDomain": "framer.com",
+      "department": "Operations",
+      "employmentType": "Full-time",
+      "location": "Remote — US",
+      "locations": [
+        "Remote — US"
+      ],
+      "remote": true,
+      "salary": {
+        "min": 115000,
+        "max": 160000,
+        "currency": "USD",
+        "raw": "$115k–$160k"
+      },
+      "postedAt": "2026-06-21T22:22:55.566Z",
+      "applyUrl": "https://framer.recruitee.com/o/people-operations-manager-framer",
+      "source": "Recruitee",
+      "directFromCompany": true
+    },
+    {
+      "id": "greenhouse:coinbase:7373694",
+      "title": "Technical Program Manager",
+      "company": "Coinbase",
+      "companyDomain": "coinbase.com",
+      "department": "Product",
+      "employmentType": "Full-time",
+      "location": "Remote — Global",
+      "locations": [
+        "Remote — Global"
+      ],
+      "remote": true,
+      "salary": {
+        "min": 165000,
+        "max": 225000,
+        "currency": "USD",
+        "raw": "$165k–$225k"
+      },
+      "postedAt": "2026-06-21T14:22:55.566Z",
+      "applyUrl": "https://boards.greenhouse.io/coinbase/jobs/7373694",
+      "source": "Greenhouse",
+      "directFromCompany": true
+    },
+    {
+      "id": "smartrecruiters:visa:4032913",
+      "title": "People Operations Manager",
+      "company": "Visa",
+      "companyDomain": "visa.com",
+      "department": "Operations",
+      "employmentType": "Part-time",
+      "location": "Remote — EU",
+      "locations": [
+        "Remote — EU"
+      ],
+      "remote": true,
+      "salary": {
+        "min": 115000,
+        "max": 160000,
+        "currency": "EUR",
+        "raw": "€115k–€160k"
+      },
+      "postedAt": "2026-06-21T05:22:55.566Z",
+      "applyUrl": "https://jobs.smartrecruiters.com/Visa/4032913",
+      "source": "SmartRecruiters",
+      "directFromCompany": true
+    },
+    {
+      "id": "greenhouse:doordash:4773597",
+      "title": "Lifecycle Marketing Lead",
+      "company": "DoorDash",
+      "companyDomain": "doordash.com",
+      "department": "Marketing",
+      "employmentType": "Contract",
+      "location": "San Francisco, CA",
+      "locations": [
+        "San Francisco, CA"
+      ],
+      "remote": false,
+      "salary": null,
+      "postedAt": "2026-06-21T04:22:55.566Z",
+      "applyUrl": "https://boards.greenhouse.io/doordash/jobs/4773597",
+      "source": "Greenhouse",
+      "directFromCompany": true
+    },
+    {
+      "id": "ashby:linear:8d9daa2a-fbd9-6e13-24e6-cbc03b710d04",
+      "title": "Business Operations Lead",
+      "company": "Linear",
+      "companyDomain": "linear.app",
+      "department": "Operations",
+      "employmentType": "Part-time",
+      "location": "Berlin, Germany",
+      "locations": [
+        "Berlin, Germany"
+      ],
+      "remote": false,
+      "salary": null,
+      "postedAt": "2026-06-20T11:22:55.566Z",
+      "applyUrl": "https://jobs.ashbyhq.com/linear/8d9daa2a-fbd9-6e13-24e6-cbc03b710d04",
+      "source": "Ashby",
+      "directFromCompany": true
+    },
+    {
+      "id": "greenhouse:anthropic:4896949",
+      "title": "Content Marketer",
+      "company": "Anthropic",
+      "companyDomain": "anthropic.com",
+      "department": "Marketing",
+      "employmentType": "Contract",
+      "location": "Remote — Global",
+      "locations": [
+        "Remote — Global"
+      ],
+      "remote": true,
+      "salary": null,
+      "postedAt": "2026-06-20T08:22:55.566Z",
+      "applyUrl": "https://boards.greenhouse.io/anthropic/jobs/4896949",
+      "source": "Greenhouse",
+      "directFromCompany": true
+    },
+    {
+      "id": "greenhouse:reddit:5963191",
+      "title": "Senior Product Manager",
+      "company": "Reddit",
+      "companyDomain": "reddit.com",
+      "department": "Product",
+      "employmentType": "Full-time",
+      "location": "Chicago, IL",
+      "locations": [
+        "Chicago, IL",
+        "Boston, MA"
+      ],
+      "remote": false,
+      "salary": {
+        "min": 185000,
+        "max": 250000,
+        "currency": "USD",
+        "raw": "$185k–$250k"
+      },
+      "postedAt": "2026-06-20T07:22:55.566Z",
+      "applyUrl": "https://boards.greenhouse.io/reddit/jobs/5963191",
+      "source": "Greenhouse",
+      "directFromCompany": true
+    },
+    {
+      "id": "greenhouse:pinterest:4189810",
+      "title": "Business Operations Lead",
+      "company": "Pinterest",
+      "companyDomain": "pinterest.com",
+      "department": "Operations",
+      "employmentType": "Full-time",
+      "location": "Remote — Global",
+      "locations": [
+        "Remote — Global"
+      ],
+      "remote": true,
+      "salary": {
+        "min": 130000,
+        "max": 180000,
+        "currency": "USD",
+        "raw": "$130k–$180k"
+      },
+      "postedAt": "2026-06-20T04:22:55.566Z",
+      "applyUrl": "https://boards.greenhouse.io/pinterest/jobs/4189810",
+      "source": "Greenhouse",
+      "directFromCompany": true
+    },
+    {
+      "id": "greenhouse:databricks:5448305",
+      "title": "Machine Learning Engineer",
+      "company": "Databricks",
+      "companyDomain": "databricks.com",
+      "department": "Engineering",
+      "employmentType": "Contract",
+      "location": "Berlin, Germany",
+      "locations": [
+        "Berlin, Germany",
+        "San Francisco, CA"
+      ],
+      "remote": false,
+      "salary": {
+        "min": 185000,
+        "max": 260000,
+        "currency": "EUR",
+        "raw": "€185k–€260k"
+      },
+      "postedAt": "2026-06-20T03:22:55.566Z",
+      "applyUrl": "https://boards.greenhouse.io/databricks/jobs/5448305",
+      "source": "Greenhouse",
+      "directFromCompany": true
+    },
+    {
+      "id": "greenhouse:airbnb:7625717",
+      "title": "Recruiter",
+      "company": "Airbnb",
+      "companyDomain": "airbnb.com",
+      "department": "Operations",
+      "employmentType": "Full-time",
+      "location": "Remote — US",
+      "locations": [
+        "Remote — US"
+      ],
+      "remote": true,
+      "salary": {
+        "min": 100000,
+        "max": 145000,
+        "currency": "USD",
+        "raw": "$100k–$145k"
+      },
+      "postedAt": "2026-06-19T22:22:55.566Z",
+      "applyUrl": "https://boards.greenhouse.io/airbnb/jobs/7625717",
+      "source": "Greenhouse",
+      "directFromCompany": true
+    },
+    {
+      "id": "smartrecruiters:visa:7652295",
+      "title": "Recruiter",
+      "company": "Visa",
+      "companyDomain": "visa.com",
+      "department": "Operations",
+      "employmentType": "Full-time",
+      "location": "Remote — Global",
+      "locations": [
+        "Remote — Global"
+      ],
+      "remote": true,
+      "salary": null,
+      "postedAt": "2026-06-19T21:22:55.566Z",
+      "applyUrl": "https://jobs.smartrecruiters.com/Visa/7652295",
+      "source": "SmartRecruiters",
+      "directFromCompany": true
+    },
+    {
+      "id": "recruitee:framer:3124206",
+      "title": "Product Designer",
+      "company": "Framer",
+      "companyDomain": "framer.com",
+      "department": "Design",
+      "employmentType": "Part-time",
+      "location": "Remote — Global",
+      "locations": [
+        "Remote — Global"
+      ],
+      "remote": true,
+      "salary": {
+        "min": 140000,
+        "max": 195000,
+        "currency": "USD",
+        "raw": "$140k–$195k"
+      },
+      "postedAt": "2026-06-19T18:22:55.566Z",
+      "applyUrl": "https://framer.recruitee.com/o/product-designer-framer",
+      "source": "Recruitee",
+      "directFromCompany": true
+    },
+    {
+      "id": "ashby:linear:0a07f6b7-5a23-1a72-e720-6647a314aa26",
+      "title": "Sales Development Rep",
+      "company": "Linear",
+      "companyDomain": "linear.app",
+      "department": "Sales",
+      "employmentType": "Part-time",
+      "location": "Seattle, WA",
+      "locations": [
+        "Seattle, WA",
+        "Chicago, IL"
+      ],
+      "remote": false,
+      "salary": {
+        "min": 70000,
+        "max": 100000,
+        "currency": "USD",
+        "raw": "$70k–$100k"
+      },
+      "postedAt": "2026-06-19T17:22:55.566Z",
+      "applyUrl": "https://jobs.ashbyhq.com/linear/0a07f6b7-5a23-1a72-e720-6647a314aa26",
+      "source": "Ashby",
+      "directFromCompany": true
+    },
+    {
+      "id": "lever:mux:6dc8929a-e9ff-fa19-165e-101ce51c246e",
+      "title": "Recruiter",
+      "company": "Mux",
+      "companyDomain": "mux.com",
+      "department": "Operations",
+      "employmentType": "Full-time",
+      "location": "San Francisco, CA",
+      "locations": [
+        "San Francisco, CA"
+      ],
+      "remote": false,
+      "salary": null,
+      "postedAt": "2026-06-19T13:22:55.566Z",
+      "applyUrl": "https://jobs.lever.co/mux/6dc8929a-e9ff-fa19-165e-101ce51c246e",
+      "source": "Lever",
+      "directFromCompany": true
+    },
+    {
+      "id": "ashby:ramp:50aaa134-60aa-3d8b-c1fc-d4fb5ac49369",
+      "title": "Senior Data Scientist",
+      "company": "Ramp",
+      "companyDomain": "ramp.com",
+      "department": "Data & Analytics",
+      "employmentType": "Full-time",
+      "location": "Toronto, Canada",
+      "locations": [
+        "Toronto, Canada",
+        "Seattle, WA"
+      ],
+      "remote": false,
+      "salary": {
+        "min": 195000,
+        "max": 265000,
+        "currency": "USD",
+        "raw": "$195k–$265k"
+      },
+      "postedAt": "2026-06-18T19:22:55.566Z",
+      "applyUrl": "https://jobs.ashbyhq.com/ramp/50aaa134-60aa-3d8b-c1fc-d4fb5ac49369",
+      "source": "Ashby",
+      "directFromCompany": true
+    },
+    {
+      "id": "ashby:posthog:1e29de34-27b2-f15e-1907-9e69b3512b08",
+      "title": "Analytics Engineer",
+      "company": "PostHog",
+      "companyDomain": "posthog.com",
+      "department": "Data & Analytics",
+      "employmentType": "Contract",
+      "location": "Austin, TX",
+      "locations": [
+        "Austin, TX",
+        "Seattle, WA"
+      ],
+      "remote": false,
+      "salary": {
+        "min": 150000,
+        "max": 200000,
+        "currency": "USD",
+        "raw": "$150k–$200k"
+      },
+      "postedAt": "2026-06-18T19:22:55.566Z",
+      "applyUrl": "https://jobs.ashbyhq.com/posthog/1e29de34-27b2-f15e-1907-9e69b3512b08",
+      "source": "Ashby",
+      "directFromCompany": true
+    },
+    {
+      "id": "greenhouse:databricks:1882858",
+      "title": "Content Marketer",
+      "company": "Databricks",
+      "companyDomain": "databricks.com",
+      "department": "Marketing",
+      "employmentType": "Full-time",
+      "location": "Austin, TX",
+      "locations": [
+        "Austin, TX",
+        "San Francisco, CA"
+      ],
+      "remote": false,
+      "salary": {
+        "min": 95000,
+        "max": 135000,
+        "currency": "USD",
+        "raw": "$95k–$135k"
+      },
+      "postedAt": "2026-06-18T16:22:55.566Z",
+      "applyUrl": "https://boards.greenhouse.io/databricks/jobs/1882858",
+      "source": "Greenhouse",
+      "directFromCompany": true
+    },
+    {
+      "id": "greenhouse:doordash:5454409",
+      "title": "Group Product Manager",
+      "company": "DoorDash",
+      "companyDomain": "doordash.com",
+      "department": "Product",
+      "employmentType": "Full-time",
+      "location": "Remote — US",
+      "locations": [
+        "Remote — US"
+      ],
+      "remote": true,
+      "salary": {
+        "min": 220000,
+        "max": 300000,
+        "currency": "USD",
+        "raw": "$220k–$300k"
+      },
+      "postedAt": "2026-06-18T14:22:55.566Z",
+      "applyUrl": "https://boards.greenhouse.io/doordash/jobs/5454409",
+      "source": "Greenhouse",
+      "directFromCompany": true
+    },
+    {
+      "id": "greenhouse:stripe:7757017",
+      "title": "Senior Product Designer",
+      "company": "Stripe",
+      "companyDomain": "stripe.com",
+      "department": "Design",
+      "employmentType": "Full-time",
+      "location": "Remote — Global",
+      "locations": [
+        "Remote — Global"
+      ],
+      "remote": true,
+      "salary": {
+        "min": 170000,
+        "max": 225000,
+        "currency": "USD",
+        "raw": "$170k–$225k"
+      },
+      "postedAt": "2026-06-18T12:22:55.566Z",
+      "applyUrl": "https://boards.greenhouse.io/stripe/jobs/7757017",
+      "source": "Greenhouse",
+      "directFromCompany": true
+    },
+    {
+      "id": "lever:netflix:a1ed8bc2-97ac-8737-3851-5e8478ff9ff2",
+      "title": "Lifecycle Marketing Lead",
+      "company": "Netflix",
+      "companyDomain": "netflix.com",
+      "department": "Marketing",
+      "employmentType": "Full-time",
+      "location": "Denver, CO",
+      "locations": [
+        "Denver, CO"
+      ],
+      "remote": false,
+      "salary": null,
+      "postedAt": "2026-06-18T04:22:55.566Z",
+      "applyUrl": "https://jobs.lever.co/netflix/a1ed8bc2-97ac-8737-3851-5e8478ff9ff2",
+      "source": "Lever",
+      "directFromCompany": true
+    },
+    {
+      "id": "greenhouse:figma:1558919",
+      "title": "Group Product Manager",
+      "company": "Figma",
+      "companyDomain": "figma.com",
+      "department": "Product",
+      "employmentType": "Full-time",
+      "location": "Seattle, WA",
+      "locations": [
+        "Seattle, WA"
+      ],
+      "remote": false,
+      "salary": {
+        "min": 220000,
+        "max": 300000,
+        "currency": "USD",
+        "raw": "$220k–$300k"
+      },
+      "postedAt": "2026-06-17T20:22:55.566Z",
+      "applyUrl": "https://boards.greenhouse.io/figma/jobs/1558919",
+      "source": "Greenhouse",
+      "directFromCompany": true
+    },
+    {
+      "id": "ashby:replit:f708b8aa-88c3-4a92-dccf-e6964a5c3656",
+      "title": "Customer Success Manager",
+      "company": "Replit",
+      "companyDomain": "replit.com",
+      "department": "Operations",
+      "employmentType": "Full-time",
+      "location": "Remote — EU",
+      "locations": [
+        "Remote — EU"
+      ],
+      "remote": true,
+      "salary": {
+        "min": 95000,
+        "max": 140000,
+        "currency": "EUR",
+        "raw": "€95k–€140k"
+      },
+      "postedAt": "2026-06-17T16:22:55.566Z",
+      "applyUrl": "https://jobs.ashbyhq.com/replit/f708b8aa-88c3-4a92-dccf-e6964a5c3656",
+      "source": "Ashby",
+      "directFromCompany": true
+    },
+    {
+      "id": "lever:lever:b283f9b2-3dfd-c45e-4d3a-22ecfcd1e785",
+      "title": "Analytics Engineer",
+      "company": "Lever",
+      "companyDomain": "lever.co",
+      "department": "Data & Analytics",
+      "employmentType": "Part-time",
+      "location": "Austin, TX",
+      "locations": [
+        "Austin, TX",
+        "Chicago, IL"
+      ],
+      "remote": false,
+      "salary": {
+        "min": 150000,
+        "max": 200000,
+        "currency": "USD",
+        "raw": "$150k–$200k"
+      },
+      "postedAt": "2026-06-17T13:22:55.566Z",
+      "applyUrl": "https://jobs.lever.co/lever/b283f9b2-3dfd-c45e-4d3a-22ecfcd1e785",
+      "source": "Lever",
+      "directFromCompany": true
+    },
+    {
+      "id": "greenhouse:reddit:1704136",
+      "title": "Sales Development Rep",
+      "company": "Reddit",
+      "companyDomain": "reddit.com",
+      "department": "Sales",
+      "employmentType": "Contract",
+      "location": "Los Angeles, CA",
+      "locations": [
+        "Los Angeles, CA"
+      ],
+      "remote": false,
+      "salary": {
+        "min": 70000,
+        "max": 100000,
+        "currency": "USD",
+        "raw": "$70k–$100k"
+      },
+      "postedAt": "2026-06-17T08:22:55.566Z",
+      "applyUrl": "https://boards.greenhouse.io/reddit/jobs/1704136",
+      "source": "Greenhouse",
+      "directFromCompany": true
+    },
+    {
+      "id": "lever:mux:d384f9c6-7e36-f7fd-824d-4515bebe0a32",
+      "title": "Senior Data Scientist",
+      "company": "Mux",
+      "companyDomain": "mux.com",
+      "department": "Data & Analytics",
+      "employmentType": "Full-time",
+      "location": "New York, NY",
+      "locations": [
+        "New York, NY"
+      ],
+      "remote": false,
+      "salary": {
+        "min": 195000,
+        "max": 265000,
+        "currency": "USD",
+        "raw": "$195k–$265k"
+      },
+      "postedAt": "2026-06-17T02:22:55.566Z",
+      "applyUrl": "https://jobs.lever.co/mux/d384f9c6-7e36-f7fd-824d-4515bebe0a32",
+      "source": "Lever",
+      "directFromCompany": true
+    },
+    {
+      "id": "greenhouse:pinterest:2118860",
+      "title": "Group Product Manager",
+      "company": "Pinterest",
+      "companyDomain": "pinterest.com",
+      "department": "Product",
+      "employmentType": "Full-time",
+      "location": "Remote — EU",
+      "locations": [
+        "Remote — EU"
+      ],
+      "remote": true,
+      "salary": {
+        "min": 220000,
+        "max": 300000,
+        "currency": "EUR",
+        "raw": "€220k–€300k"
+      },
+      "postedAt": "2026-06-16T12:22:55.566Z",
+      "applyUrl": "https://boards.greenhouse.io/pinterest/jobs/2118860",
+      "source": "Greenhouse",
+      "directFromCompany": true
+    },
+    {
+      "id": "greenhouse:reddit:6177807",
+      "title": "Product Manager",
+      "company": "Reddit",
+      "companyDomain": "reddit.com",
+      "department": "Product",
+      "employmentType": "Part-time",
+      "location": "Seattle, WA",
+      "locations": [
+        "Seattle, WA",
+        "Chicago, IL"
+      ],
+      "remote": false,
+      "salary": {
+        "min": 160000,
+        "max": 220000,
+        "currency": "USD",
+        "raw": "$160k–$220k"
+      },
+      "postedAt": "2026-06-16T01:22:55.566Z",
+      "applyUrl": "https://boards.greenhouse.io/reddit/jobs/6177807",
+      "source": "Greenhouse",
+      "directFromCompany": true
+    },
+    {
+      "id": "greenhouse:databricks:1381432",
+      "title": "Customer Success Manager",
+      "company": "Databricks",
+      "companyDomain": "databricks.com",
+      "department": "Operations",
+      "employmentType": "Part-time",
+      "location": "Remote — Global",
+      "locations": [
+        "Remote — Global"
+      ],
+      "remote": true,
+      "salary": {
+        "min": 95000,
+        "max": 140000,
+        "currency": "USD",
+        "raw": "$95k–$140k"
+      },
+      "postedAt": "2026-06-15T16:22:55.566Z",
+      "applyUrl": "https://boards.greenhouse.io/databricks/jobs/1381432",
+      "source": "Greenhouse",
+      "directFromCompany": true
+    },
+    {
+      "id": "greenhouse:robinhood:3206682",
+      "title": "Product Designer",
+      "company": "Robinhood",
+      "companyDomain": "robinhood.com",
+      "department": "Design",
+      "employmentType": "Full-time",
+      "location": "San Francisco, CA",
+      "locations": [
+        "San Francisco, CA",
+        "New York, NY"
+      ],
+      "remote": false,
+      "salary": {
+        "min": 140000,
+        "max": 195000,
+        "currency": "USD",
+        "raw": "$140k–$195k"
+      },
+      "postedAt": "2026-06-15T01:22:55.566Z",
+      "applyUrl": "https://boards.greenhouse.io/robinhood/jobs/3206682",
+      "source": "Greenhouse",
+      "directFromCompany": true
+    },
+    {
+      "id": "greenhouse:dropbox:5579818",
+      "title": "Enterprise Account Executive",
+      "company": "Dropbox",
+      "companyDomain": "dropbox.com",
+      "department": "Sales",
+      "employmentType": "Contract",
+      "location": "Los Angeles, CA",
+      "locations": [
+        "Los Angeles, CA",
+        "Seattle, WA"
+      ],
+      "remote": false,
+      "salary": null,
+      "postedAt": "2026-06-14T07:22:55.566Z",
+      "applyUrl": "https://boards.greenhouse.io/dropbox/jobs/5579818",
+      "source": "Greenhouse",
+      "directFromCompany": true
+    },
+    {
+      "id": "greenhouse:figma:7800105",
+      "title": "Sales Development Rep",
+      "company": "Figma",
+      "companyDomain": "figma.com",
+      "department": "Sales",
+      "employmentType": "Full-time",
+      "location": "Denver, CO",
+      "locations": [
+        "Denver, CO"
+      ],
+      "remote": false,
+      "salary": null,
+      "postedAt": "2026-06-13T08:22:55.566Z",
+      "applyUrl": "https://boards.greenhouse.io/figma/jobs/7800105",
+      "source": "Greenhouse",
+      "directFromCompany": true
+    },
+    {
+      "id": "workable:rappi:6960217",
+      "title": "Design Systems Engineer",
+      "company": "Rappi",
+      "companyDomain": "rappi.com",
+      "department": "Design",
+      "employmentType": "Full-time",
+      "location": "Berlin, Germany",
+      "locations": [
+        "Berlin, Germany"
+      ],
+      "remote": false,
+      "salary": null,
+      "postedAt": "2026-06-12T17:22:55.566Z",
+      "applyUrl": "https://apply.workable.com/rappi/j/6960217/",
+      "source": "Workable",
+      "directFromCompany": true
+    },
+    {
+      "id": "greenhouse:databricks:4427069",
+      "title": "Customer Success Manager",
+      "company": "Databricks",
+      "companyDomain": "databricks.com",
+      "department": "Operations",
+      "employmentType": "Full-time",
+      "location": "Remote — EU",
+      "locations": [
+        "Remote — EU"
+      ],
+      "remote": true,
+      "salary": {
+        "min": 95000,
+        "max": 140000,
+        "currency": "EUR",
+        "raw": "€95k–€140k"
+      },
+      "postedAt": "2026-06-12T15:22:55.566Z",
+      "applyUrl": "https://boards.greenhouse.io/databricks/jobs/4427069",
+      "source": "Greenhouse",
+      "directFromCompany": true
+    },
+    {
+      "id": "greenhouse:doordash:6906653",
+      "title": "Analytics Engineer",
+      "company": "DoorDash",
+      "companyDomain": "doordash.com",
+      "department": "Data & Analytics",
+      "employmentType": "Full-time",
+      "location": "Denver, CO",
+      "locations": [
+        "Denver, CO"
+      ],
+      "remote": false,
+      "salary": {
+        "min": 150000,
+        "max": 200000,
+        "currency": "USD",
+        "raw": "$150k–$200k"
+      },
+      "postedAt": "2026-06-10T01:22:55.566Z",
+      "applyUrl": "https://boards.greenhouse.io/doordash/jobs/6906653",
+      "source": "Greenhouse",
+      "directFromCompany": true
+    },
+    {
+      "id": "greenhouse:robinhood:5575571",
+      "title": "Senior Data Scientist",
+      "company": "Robinhood",
+      "companyDomain": "robinhood.com",
+      "department": "Data & Analytics",
+      "employmentType": "Contract",
+      "location": "Remote — US",
+      "locations": [
+        "Remote — US"
+      ],
+      "remote": true,
+      "salary": {
+        "min": 195000,
+        "max": 265000,
+        "currency": "USD",
+        "raw": "$195k–$265k"
+      },
+      "postedAt": "2026-06-09T07:22:55.566Z",
+      "applyUrl": "https://boards.greenhouse.io/robinhood/jobs/5575571",
+      "source": "Greenhouse",
+      "directFromCompany": true
+    },
+    {
+      "id": "greenhouse:doordash:3566796",
+      "title": "Data Analyst",
+      "company": "DoorDash",
+      "companyDomain": "doordash.com",
+      "department": "Data & Analytics",
+      "employmentType": "Full-time",
+      "location": "London, UK",
+      "locations": [
+        "London, UK"
+      ],
+      "remote": false,
+      "salary": {
+        "min": 110000,
+        "max": 150000,
+        "currency": "GBP",
+        "raw": "£110k–£150k"
+      },
+      "postedAt": "2026-06-03T07:22:55.566Z",
+      "applyUrl": "https://boards.greenhouse.io/doordash/jobs/3566796",
+      "source": "Greenhouse",
+      "directFromCompany": true
+    }
+  ]
+}

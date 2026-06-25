@@ -1,893 +1,621 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>Impact Beacon — Impact Readiness Review</title>
-<meta name="description" content="A free 8-question diagnostic for nonprofits ready to scale — get a scored systems report in 5 minutes."/>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Indibuff — jobs straight from the source</title>
+<meta name="description" content="A job board that scrapes openings directly from company career pages. Direct apply links only, sorted by how recently they were posted. No aggregators, no reposts." />
 <style>
 /* ── Reset ── */
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
-body{font-family:'DM Sans','Helvetica Neue',Arial,sans-serif;color:#0B0F1A;background:#fff;line-height:1.5}
+html{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body{font-family:'Inter','Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5;min-height:100vh}
 a{color:inherit;text-decoration:none}
-button{font-family:inherit;cursor:pointer}
-img{display:block;max-width:100%}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+input,select{font-family:inherit}
+::selection{background:var(--accent-soft)}
 
 /* ── Tokens ── */
 :root{
-  --blue:#084BE4;
-  --blue-ink:#0934A0;
-  --blue-soft:#E8EEFD;
-  --ink:#0B0F1A;
-  --body:#2A3142;
-  --mute:#6B7280;
-  --line:#E5E7EB;
-  --paper:#FAF8F4;
-  --serif:'Georgia','Times New Roman',serif;
-  --mono:'Courier New',Courier,monospace;
-  --radius:8px;
+  --bg:#f6f4f0;
+  --surface:#ffffff;
+  --ink:#1c1a17;
+  --body:#43403a;
+  --mute:#8a847b;
+  --line:#e7e3dc;
+  --line-2:#efece6;
+  --accent:#5b46e5;
+  --accent-ink:#3f2dc4;
+  --accent-soft:#ece9fd;
+  --warm:#c2620e;
+  --warm-soft:#fbeede;
+  --green:#107a52;
+  --green-soft:#e3f3ec;
+  --radius:14px;
+  --radius-sm:10px;
+  --shadow:0 1px 2px rgba(28,26,23,.04),0 8px 24px -12px rgba(28,26,23,.12);
+  --shadow-lg:0 24px 60px -20px rgba(28,26,23,.28);
 }
 
-/* ── Typography helpers ── */
-.serif{font-family:var(--serif)}
-.mono{font-family:var(--mono);font-size:.85em;letter-spacing:.08em}
+/* ── Layout shells ── */
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
 
-/* ── Layout ── */
-.container{max-width:1100px;margin:0 auto;padding:0 56px}
-.section{padding:80px 0;border-bottom:1px solid var(--line)}
+/* ── Top bar ── */
+header.top{position:sticky;top:0;z-index:40;background:rgba(246,244,240,.86);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+.top-inner{height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:-.02em}
+.brand .mark{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--accent),var(--warm));display:grid;place-items:center;color:#fff;font-size:16px;box-shadow:0 4px 12px -2px rgba(91,70,229,.5)}
+.brand small{font-weight:500;color:var(--mute);font-size:12px;letter-spacing:0;margin-left:2px}
+.top-actions{display:flex;align-items:center;gap:8px}
+.pill-link{font-size:13px;color:var(--body);padding:8px 12px;border-radius:8px;transition:background .15s}
+.pill-link:hover{background:var(--line-2)}
+.btn-refresh{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:var(--ink);padding:8px 14px;border:1px solid var(--line);border-radius:9px;background:var(--surface);transition:border-color .15s,box-shadow .15s}
+.btn-refresh:hover{border-color:var(--accent);box-shadow:0 2px 8px -2px rgba(91,70,229,.3)}
+.btn-refresh svg{transition:transform .5s}
+.btn-refresh.spinning svg{transform:rotate(360deg)}
 
-/* ── Button base ── */
-.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border:none;border-radius:var(--radius);font-size:14px;font-weight:600;transition:background .15s,color .15s,border-color .15s}
-.btn-primary{background:var(--blue);color:#fff}
-.btn-primary:hover{background:var(--blue-ink)}
-.btn-outline{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
-.btn-outline:hover{background:var(--ink);color:#fff}
-.btn-ghost{background:transparent;color:var(--body);border:1px solid var(--line)}
-.btn-ghost:hover{background:var(--paper)}
+/* ── Hero / search ── */
+.hero{padding:48px 0 28px;text-align:center}
+.hero h1{font-size:clamp(28px,4.4vw,46px);line-height:1.05;letter-spacing:-.03em;font-weight:800;color:var(--ink)}
+.hero h1 .hl{background:linear-gradient(120deg,var(--accent),var(--warm));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{margin:14px auto 0;max-width:560px;color:var(--body);font-size:16px}
+.trust{display:inline-flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:18px}
+.trust span{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:var(--body);background:var(--surface);border:1px solid var(--line);padding:6px 12px;border-radius:999px}
+.trust span svg{color:var(--green)}
 
-/* ── NAV ── */
-#nav{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--line);transition:box-shadow .2s}
-#nav.scrolled{box-shadow:0 2px 12px rgba(0,0,0,.07)}
-.nav-inner{max-width:1200px;margin:0 auto;padding:0 56px;height:68px;display:flex;align-items:center;justify-content:space-between;gap:24px}
-.nav-brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px;letter-spacing:-.01em}
-.nav-links{display:flex;gap:26px;font-size:13px;color:var(--body)}
-.nav-links a{opacity:.8;transition:opacity .15s}
-.nav-links a:hover{opacity:1}
-.nav-links a.active{color:var(--blue);font-weight:600;opacity:1}
-.nav-cta{padding:10px 18px;background:var(--ink);color:#fff;border-radius:6px;font-size:13px;font-weight:600;white-space:nowrap;transition:background .15s}
-.nav-cta:hover{background:var(--blue-ink);color:#fff}
+/* ── Search bar ── */
+.searchbar{margin:26px auto 0;max-width:760px;display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:8px;box-shadow:var(--shadow)}
+.searchbar:focus-within{border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+.search-field{flex:1;display:flex;align-items:center;gap:10px;padding:0 8px}
+.search-field svg{color:var(--mute);flex-shrink:0}
+.search-field input{border:none;outline:none;width:100%;font-size:15.5px;background:transparent;color:var(--ink);padding:12px 0}
+.search-field input::placeholder{color:var(--mute)}
+.search-div{width:1px;align-self:stretch;background:var(--line);margin:6px 0}
+.search-btn{background:var(--ink);color:#fff;font-weight:600;font-size:14.5px;padding:13px 22px;border-radius:11px;transition:background .15s}
+.search-btn:hover{background:var(--accent)}
 
-/* ── HERO ── */
-#hero{background:var(--paper);padding:72px 0 60px;border-bottom:1px solid var(--line);position:relative;overflow:hidden}
-.hero-beacon{position:absolute;right:-80px;top:-60px;opacity:.055;transform:rotate(8deg);pointer-events:none}
-.hero-badge{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border:1px solid var(--blue);border-radius:100px;color:var(--blue);background:rgba(8,75,228,.04);font-size:11px;font-family:var(--mono);letter-spacing:.12em}
-.hero-badge span{width:6px;height:6px;border-radius:50%;background:var(--blue);flex-shrink:0}
-.hero-headline{font-family:var(--serif);font-weight:400;font-size:clamp(44px,7vw,88px);line-height:.97;letter-spacing:-.025em;color:var(--ink);margin:24px 0 0;max-width:900px}
-.hero-headline em{color:var(--blue);font-style:italic}
-.hero-sub{font-size:20px;line-height:1.45;color:var(--body);margin:22px 0 0;max-width:660px}
-.hero-actions{display:flex;gap:12px;margin-top:36px;flex-wrap:wrap}
-.hero-stats{margin-top:60px;display:grid;grid-template-columns:repeat(4,1fr);gap:32px;padding-top:32px;border-top:1px solid var(--line)}
-.stat-value{font-family:var(--serif);font-size:48px;color:var(--ink);line-height:1}
-.stat-label{font-family:var(--mono);font-size:11px;color:var(--mute);margin-top:8px;letter-spacing:.06em;display:block}
+/* ── Body grid ── */
+.layout{display:grid;grid-template-columns:248px 1fr;gap:28px;align-items:start;padding:30px 0 80px}
 
-/* ── HOW IT WORKS ── */
-#how{background:#fff}
-.how-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:52px}
-.how-step{padding-top:28px;border-top:2.5px solid var(--ink)}
-.how-step-head{display:flex;justify-content:space-between;align-items:center}
-.how-step-num{font-family:var(--serif);font-size:30px;color:var(--blue)}
-.how-step-tag{font-family:var(--mono);font-size:10px;color:var(--mute);letter-spacing:.12em}
-.how-step h3{font-size:22px;color:var(--ink);margin:18px 0 10px;font-weight:600}
-.how-step p{font-size:14px;color:var(--body);line-height:1.55}
+/* ── Filters sidebar ── */
+.filters{position:sticky;top:84px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:6px 18px 18px}
+.filters h3{font-size:11px;text-transform:uppercase;letter-spacing:.09em;color:var(--mute);font-weight:700;margin:18px 0 10px}
+.fgroup{border-bottom:1px solid var(--line-2);padding-bottom:6px}
+.fgroup:last-child{border-bottom:none}
+.chiprow{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px}
+.chip{font-size:12.5px;font-weight:600;color:var(--body);background:var(--bg);border:1px solid var(--line);padding:7px 12px;border-radius:999px;transition:all .14s}
+.chip:hover{border-color:var(--accent)}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.toggle{display:flex;align-items:center;justify-content:space-between;cursor:pointer;padding:6px 0 16px}
+.toggle span{font-size:14px;font-weight:600;color:var(--ink)}
+.switch{width:40px;height:23px;border-radius:999px;background:var(--line);position:relative;transition:background .18s;flex-shrink:0}
+.switch::after{content:"";position:absolute;top:2.5px;left:2.5px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .18s}
+.switch.on{background:var(--green)}
+.switch.on::after{transform:translateX(17px)}
+.check{display:flex;align-items:center;gap:9px;padding:5px 0;cursor:pointer;font-size:13.5px;color:var(--body)}
+.check input{appearance:none;width:17px;height:17px;border:1.6px solid var(--line);border-radius:5px;display:grid;place-items:center;flex-shrink:0;transition:all .14s}
+.check input:checked{background:var(--accent);border-color:var(--accent)}
+.check input:checked::after{content:"✓";color:#fff;font-size:11px;font-weight:800}
+.check:hover{color:var(--ink)}
+.check .cnt{margin-left:auto;font-size:11.5px;color:var(--mute);font-variant-numeric:tabular-nums}
+.fld{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:9px;font-size:13.5px;color:var(--ink);background:var(--bg);outline:none;margin-bottom:14px}
+.fld:focus{border-color:var(--accent);background:var(--surface)}
+.clear-all{width:100%;text-align:center;font-size:13px;font-weight:600;color:var(--accent);padding:11px;border:1px dashed var(--line);border-radius:9px;margin-top:6px;transition:background .14s}
+.clear-all:hover{background:var(--accent-soft)}
 
-/* ── DIAGNOSTIC ── */
-#diag{background:var(--paper)}
-.diag-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:32px;gap:20px}
-.diag-title{font-family:var(--serif);font-size:clamp(32px,4vw,48px);font-weight:400;color:var(--ink);margin:10px 0 0;letter-spacing:-.015em}
-.progress-wrap{min-width:200px;flex-shrink:0}
-.progress-label{font-family:var(--mono);font-size:10px;color:var(--mute);letter-spacing:.1em;text-align:right;margin-bottom:8px}
-.progress-track{height:4px;background:var(--line);border-radius:2px;overflow:hidden}
-.progress-fill{height:100%;background:var(--blue);border-radius:2px;transition:width .3s}
-.diag-card{padding:40px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 4px 24px rgba(11,15,26,.05);min-height:480px;display:flex;flex-direction:column;justify-content:center}
+/* ── Results column ── */
+.results-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.results-head .count{font-size:15px;color:var(--body)}
+.results-head .count b{color:var(--ink);font-weight:700}
+.sortsel{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute)}
+.sortsel select{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:8px 10px;font-size:13px;color:var(--ink);font-weight:600;outline:none}
+.banner{display:flex;gap:11px;align-items:flex-start;background:var(--warm-soft);border:1px solid #f1d9bd;color:#7a430a;border-radius:var(--radius-sm);padding:12px 15px;margin-bottom:16px;font-size:13px;line-height:1.45}
+.banner svg{flex-shrink:0;margin-top:1px}
+.banner b{font-weight:700}
 
-/* intro */
-.intro-center{text-align:center;padding:48px 20px}
-.intro-icon{display:inline-grid;place-items:center;width:68px;height:68px;background:var(--blue-soft);border-radius:50%;margin-bottom:24px}
-.intro-h{font-family:var(--serif);font-size:36px;color:var(--ink);font-weight:400;letter-spacing:-.015em}
-.intro-p{font-size:15px;color:var(--body);max-width:500px;margin:16px auto 32px;line-height:1.55}
-.intro-meta{font-family:var(--mono);font-size:10px;color:var(--mute);letter-spacing:.1em;margin-top:20px}
+/* ── Job card ── */
+.jobs{display:flex;flex-direction:column;gap:12px}
+.card{display:flex;gap:15px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 18px;cursor:pointer;transition:border-color .15s,box-shadow .15s,transform .12s}
+.card:hover{border-color:#d6d0c6;box-shadow:var(--shadow);transform:translateY(-1px)}
+.card.active{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.logo{width:46px;height:46px;border-radius:11px;flex-shrink:0;display:grid;place-items:center;font-weight:800;font-size:17px;color:#fff;letter-spacing:-.02em}
+.card-main{flex:1;min-width:0}
+.card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.card-title{font-size:16.5px;font-weight:700;color:var(--ink);letter-spacing:-.01em;line-height:1.3}
+.card-co{font-size:13.5px;color:var(--body);margin-top:1px;font-weight:600}
+.card-co .dept{color:var(--mute);font-weight:500}
+.posted{font-size:12.5px;color:var(--mute);white-space:nowrap;display:flex;align-items:center;gap:5px}
+.posted.fresh{color:var(--green);font-weight:600}
+.dot{width:5px;height:5px;border-radius:50%;background:currentColor;flex-shrink:0}
+.meta{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px;align-items:center}
+.tag{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:500;color:var(--body);background:var(--bg);border:1px solid var(--line-2);padding:5px 10px;border-radius:8px}
+.tag svg{color:var(--mute)}
+.tag.salary{color:var(--green);background:var(--green-soft);border-color:#cfe9dd;font-weight:600}
+.tag.remote{color:var(--accent-ink);background:var(--accent-soft);border-color:#dcd6fb;font-weight:600}
+.badge-new{font-size:10.5px;font-weight:800;letter-spacing:.04em;color:#fff;background:var(--green);padding:3px 7px;border-radius:6px;text-transform:uppercase}
+.src{margin-left:auto;display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:600;color:var(--mute)}
+.src .verified{color:var(--green)}
 
-/* question */
-.q-meta{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--blue);display:block;margin-bottom:14px}
-.q-text{font-family:var(--serif);font-size:clamp(24px,3.5vw,36px);line-height:1.1;color:var(--ink);font-weight:400;letter-spacing:-.012em;max-width:660px}
-.q-code{padding:4px 10px;border:1px solid var(--line);border-radius:100px;font-family:var(--mono);font-size:10px;color:var(--mute);letter-spacing:.08em;white-space:nowrap;flex-shrink:0}
-.q-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:28px}
-.options{display:flex;flex-direction:column;gap:10px;margin-bottom:36px}
-.opt{display:flex;align-items:center;gap:14px;padding:17px 22px;background:#fff;color:var(--ink);border:1.5px solid var(--line);border-radius:var(--radius);font-size:15px;line-height:1.4;text-align:left;transition:all .12s;cursor:pointer}
-.opt:hover{border-color:var(--blue);background:var(--blue-soft)}
-.opt.selected{background:var(--blue);color:#fff;border-color:var(--blue)}
-.opt-circle{width:24px;height:24px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;flex-shrink:0;font-family:var(--mono);font-size:10px;font-weight:700;color:var(--mute);transition:inherit}
-.opt.selected .opt-circle{border-color:#fff;background:#fff;color:var(--blue)}
-.opt-score{font-family:var(--mono);font-size:11px;color:var(--mute);letter-spacing:.06em;flex-shrink:0}
-.opt.selected .opt-score{color:rgba(255,255,255,.65)}
-.q-nav{display:flex;justify-content:space-between;align-items:center}
-.q-hint{font-family:var(--mono);font-size:11px;color:var(--mute);letter-spacing:.08em}
+/* ── Empty ── */
+.empty{text-align:center;padding:70px 20px;color:var(--mute)}
+.empty .big{font-size:42px;margin-bottom:10px}
+.empty h4{font-size:18px;color:var(--ink);margin-bottom:6px}
 
-/* results */
-.results-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:32px}
-.results-h{font-family:var(--serif);font-size:clamp(28px,3vw,42px);font-weight:400;color:var(--ink);margin:10px 0 0;letter-spacing:-.015em}
-.results-grid{display:grid;grid-template-columns:300px 1fr;gap:20px;align-items:stretch}
-.score-dial{padding:28px;background:var(--ink);color:#fff;border-radius:12px;overflow:hidden}
-.score-label{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:rgba(255,255,255,.45);display:block}
-.score-num{font-family:var(--serif);font-size:110px;line-height:.9;color:#fff}
-.score-denom{font-size:20px;color:rgba(255,255,255,.4);vertical-align:super;font-size:18px}
-.score-tier{display:inline-block;padding:5px 12px;margin-top:14px;border-radius:100px;font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:#fff}
-.score-desc{font-size:13px;color:rgba(255,255,255,.78);line-height:1.5;margin-top:14px}
-.score-raw{margin-top:18px;padding-top:14px;border-top:1px solid rgba(255,255,255,.1);font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:rgba(255,255,255,.4)}
-.pillars{padding:28px;background:#fff;border:1px solid var(--line);border-radius:12px}
-.pillars-label{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--mute);display:block;margin-bottom:20px}
-.pillar-row{margin-bottom:16px}
-.pillar-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
-.pillar-name{font-size:13px;color:var(--ink);font-weight:600}
-.pillar-code{font-family:var(--mono);font-size:10px;color:var(--mute);margin-left:4px}
-.pillar-score{font-family:var(--mono);font-size:12px}
-.bar-track{height:6px;background:#F3F4F6;border-radius:3px;overflow:hidden}
-.bar-fill{height:100%;border-radius:3px;transition:width .7s ease}
-.result-cta{margin-top:20px;padding:28px;background:var(--blue);color:#fff;border-radius:12px;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center}
-.result-cta-tag{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:rgba(255,255,255,.6);display:block}
-.result-cta-h{font-family:var(--serif);font-size:28px;font-weight:400;margin:8px 0 6px;letter-spacing:-.01em}
-.result-cta-p{font-size:14px;color:rgba(255,255,255,.82);line-height:1.5}
-.result-cta-btns{display:flex;flex-direction:column;gap:10px;flex-shrink:0}
-.result-cta-btns a{padding:13px 20px;border-radius:6px;font-size:13px;font-weight:600;text-align:center;white-space:nowrap;transition:background .15s}
-.cta-white{background:#fff;color:var(--ink)}
-.cta-white:hover{background:var(--paper)}
-.cta-border{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.35)}
-.cta-border:hover{background:rgba(255,255,255,.1)}
+/* ── Detail drawer ── */
+.scrim{position:fixed;inset:0;background:rgba(28,26,23,.42);opacity:0;visibility:hidden;transition:opacity .22s;z-index:60}
+.scrim.show{opacity:1;visibility:visible}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(520px,100%);background:var(--surface);box-shadow:var(--shadow-lg);transform:translateX(100%);transition:transform .3s cubic-bezier(.4,0,.2,1);z-index:70;display:flex;flex-direction:column}
+.drawer.show{transform:none}
+.drawer-head{padding:22px 26px 18px;border-bottom:1px solid var(--line);display:flex;gap:15px;align-items:flex-start}
+.drawer-body{padding:22px 26px;overflow-y:auto;flex:1}
+.drawer-x{position:absolute;top:18px;right:18px;width:34px;height:34px;border-radius:9px;display:grid;place-items:center;color:var(--mute);background:var(--bg);transition:background .14s}
+.drawer-x:hover{background:var(--line);color:var(--ink)}
+.d-title{font-size:21px;font-weight:800;letter-spacing:-.02em;color:var(--ink);line-height:1.25;padding-right:30px}
+.d-co{font-size:14.5px;font-weight:600;color:var(--body);margin-top:3px}
+.d-section{margin-top:22px}
+.d-section h5{font-size:11px;text-transform:uppercase;letter-spacing:.09em;color:var(--mute);font-weight:700;margin-bottom:10px}
+.d-row{display:flex;gap:10px;align-items:center;font-size:14px;color:var(--body);padding:7px 0;border-bottom:1px solid var(--line-2)}
+.d-row:last-child{border:none}
+.d-row svg{color:var(--mute);flex-shrink:0}
+.d-row b{color:var(--ink);font-weight:600}
+.directcard{background:var(--green-soft);border:1px solid #cfe9dd;border-radius:var(--radius-sm);padding:14px 16px;display:flex;gap:11px;font-size:13px;color:#0c5a3c;line-height:1.45}
+.directcard svg{flex-shrink:0;color:var(--green);margin-top:1px}
+.drawer-foot{padding:16px 26px;border-top:1px solid var(--line);display:flex;gap:10px;background:var(--surface)}
+.apply{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--accent);color:#fff;font-weight:700;font-size:15px;padding:15px;border-radius:11px;transition:background .15s}
+.apply:hover{background:var(--accent-ink)}
+.ghost-btn{padding:15px 18px;border:1px solid var(--line);border-radius:11px;font-weight:600;font-size:14px;color:var(--body);transition:background .14s}
+.ghost-btn:hover{background:var(--bg)}
 
-/* ── PROOF ── */
-#proof{background:#fff}
-.proof-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
-blockquote{font-family:var(--serif);font-size:clamp(24px,2.8vw,36px);line-height:1.15;color:var(--ink);font-weight:400;letter-spacing:-.012em;margin:0 0 24px;padding-left:20px;border-left:2.5px solid var(--blue)}
-blockquote em{color:var(--blue);font-style:italic}
-.quote-attr{display:flex;align-items:center;gap:12px}
-.quote-avatar{width:46px;height:46px;border-radius:50%;background:var(--blue-soft);display:grid;place-items:center;font-weight:700;color:var(--blue);font-size:15px;flex-shrink:0}
-.quote-name{font-size:14px;font-weight:600;color:var(--ink)}
-.quote-role{font-size:12px;color:var(--mute)}
-.proof-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.proof-stat{padding:24px;background:var(--paper);border:1px solid var(--line);border-radius:10px}
-.proof-stat-val{font-family:var(--serif);font-size:34px;color:var(--blue);line-height:1}
-.proof-stat-l{font-size:12px;color:var(--body);margin-top:8px}
+/* ── Toast ── */
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--ink);color:#fff;padding:13px 20px;border-radius:11px;font-size:13.5px;font-weight:500;box-shadow:var(--shadow-lg);z-index:90;opacity:0;transition:transform .3s,opacity .3s;max-width:90vw}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
 
-/* ── FAQ ── */
-#faq{background:var(--paper)}
-.faq-list{border-top:1px solid var(--line);margin-top:32px}
-.faq-item{border-bottom:1px solid var(--line)}
-.faq-btn{width:100%;text-align:left;background:none;border:none;padding:22px 0;display:flex;justify-content:space-between;align-items:center;gap:16px}
-.faq-q-wrap{display:flex;align-items:baseline;gap:16px}
-.faq-n{font-family:var(--mono);font-size:12px;color:var(--blue)}
-.faq-q{font-size:18px;font-weight:600;color:var(--ink)}
-.faq-plus{font-size:22px;color:var(--blue);flex-shrink:0;transition:transform .2s;display:inline-block}
-.faq-plus.open{transform:rotate(45deg)}
-.faq-answer{font-size:15px;color:var(--body);line-height:1.6;padding:0 0 24px 40px;max-width:700px;display:none}
-.faq-answer.open{display:block}
+/* ── Footer ── */
+footer{border-top:1px solid var(--line);background:var(--surface)}
+.foot-inner{padding:30px 0;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--mute)}
+.foot-inner a{color:var(--body);font-weight:500}
+.foot-inner a:hover{color:var(--accent)}
 
-/* ── CTA BANNER ── */
-#cta-banner{background:#fff;padding:72px 0}
-.cta-inner{background:var(--ink);border-radius:16px;padding:56px 64px;display:grid;grid-template-columns:1fr auto;gap:32px;align-items:center}
-.cta-tag{font-family:var(--mono);font-size:11px;color:rgba(255,255,255,.5);letter-spacing:.14em;display:block}
-.cta-h{font-family:var(--serif);font-size:clamp(32px,4vw,46px);font-weight:400;color:#fff;margin:12px 0 10px;letter-spacing:-.015em;line-height:1.05}
-.cta-h em{color:var(--blue);font-style:italic}
-.cta-p{font-size:15px;color:rgba(255,255,255,.7);line-height:1.5}
-.cta-btn{padding:16px 28px;background:var(--blue);color:#fff;border-radius:8px;font-size:15px;font-weight:600;white-space:nowrap;transition:background .15s;display:inline-block}
-.cta-btn:hover{background:#0642cc}
+/* ── Skeleton ── */
+.skel{height:104px;border-radius:var(--radius);background:linear-gradient(100deg,var(--surface) 30%,var(--line-2) 50%,var(--surface) 70%);background-size:200% 100%;animation:sh 1.3s infinite}
+@keyframes sh{to{background-position:-200% 0}}
 
-/* ── FOOTER ── */
-footer{padding:52px 0 36px;background:var(--ink);color:rgba(255,255,255,.65)}
-.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:36px}
-.footer-brand{display:flex;align-items:center;gap:10px;margin-bottom:14px}
-.footer-brand span{color:#fff;font-weight:700;font-size:15px}
-.footer-desc{font-size:13px;line-height:1.55;max-width:340px}
-.footer-pills{display:flex;gap:10px;margin-top:20px}
-.footer-pill{font-size:12px;padding:5px 10px;border:1px solid rgba(255,255,255,.15);border-radius:4px;transition:color .15s}
-.footer-pill:hover{color:#fff}
-.footer-col-label{font-family:var(--mono);font-size:10px;color:rgba(255,255,255,.35);letter-spacing:.14em;display:block;margin-bottom:14px}
-.footer-col a{display:block;font-size:13px;margin-bottom:8px;opacity:.82;transition:opacity .15s}
-.footer-col a:hover{opacity:1}
-.footer-bottom{padding-top:20px;border-top:1px solid rgba(255,255,255,.1);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-size:11px}
-.footer-bottom .mono{font-family:var(--mono);color:rgba(255,255,255,.35);letter-spacing:.08em}
-
-/* ── LOGO SVG helper ── */
-.logo-svg{display:block;flex-shrink:0}
-
-/* ── RESPONSIVE ── */
-@media(max-width:900px){
-  .container{padding:0 28px}
-  .nav-inner{padding:0 28px}
-  .nav-links{display:none}
-  .hero-stats{grid-template-columns:repeat(2,1fr)}
-  .how-grid{grid-template-columns:1fr}
-  .proof-grid{grid-template-columns:1fr;gap:36px}
-  .results-grid{grid-template-columns:1fr}
-  .result-cta{grid-template-columns:1fr}
-  .footer-grid{grid-template-columns:1fr 1fr;gap:28px}
-  .cta-inner{grid-template-columns:1fr;text-align:center}
-  .cta-inner .cta-btn{width:100%;text-align:center}
+/* ── Responsive ── */
+.mobile-filter-btn{display:none}
+@media(max-width:880px){
+  .layout{grid-template-columns:1fr}
+  .filters{position:fixed;inset:0;top:auto;z-index:65;max-height:84vh;border-radius:20px 20px 0 0;overflow-y:auto;transform:translateY(100%);transition:transform .3s;box-shadow:var(--shadow-lg)}
+  .filters.open{transform:none}
+  .mobile-filter-btn{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;font-weight:600;color:var(--ink);padding:9px 15px;border:1px solid var(--line);border-radius:9px;background:var(--surface)}
+  .filters-done{position:sticky;bottom:0;background:var(--surface);padding-top:10px}
 }
-@media(max-width:540px){
-  .hero-stats{grid-template-columns:1fr 1fr}
-  .diag-header{flex-direction:column;align-items:flex-start}
-  .progress-wrap{width:100%}
-  .diag-card{padding:24px}
-  .q-hint{display:none}
-  .footer-grid{grid-template-columns:1fr}
-  .result-cta-btns{flex-direction:row;flex-wrap:wrap}
-  .result-cta-btns a{flex:1 1 140px}
-  #cta-banner{padding:48px 0}
-  .cta-inner{padding:36px 28px}
+@media(max-width:560px){
+  .wrap{padding:0 16px}
+  .searchbar{flex-direction:column;align-items:stretch;border-radius:14px}
+  .search-div{display:none}
+  .search-field{flex:1 1 auto!important;padding:4px 8px}
+  .search-field:first-of-type{border-bottom:1px solid var(--line-2)}
+  .search-btn{padding:13px}
+  .top-actions .pill-link{display:none}
+  .drawer{width:100%}
 }
 </style>
 </head>
 <body>
 
-<!-- ─── NAV ─── -->
-<nav id="nav">
-  <div class="nav-inner">
-    <a href="#" class="nav-brand">
-      <svg class="logo-svg" width="28" height="28" viewBox="0 0 33 50" fill="none">
-        <path d="M33 49.3L31.74 49.22C23.59 48.64 17.1 42.16 16.5 34.01C15.4 42.33 8.58 48.73 .19 49.29L0 49.31V0H33V49.3Z" fill="#084BE4"/>
-        <path d="M16.59 17.48s.22 13.53 14.78 15.3H1.29s12.61.33 15.3-15.3Z" fill="#fff"/>
-        <path d="M16.59 1.08s.22 13.53 14.78 15.3H1.29s12.61.33 15.3-15.3Z" fill="#fff"/>
-      </svg>
-      Impact Beacon
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="/">
+      <span class="mark">☕</span>
+      Indibuff <small>· direct from the source</small>
     </a>
-    <div class="nav-links">
-      <a href="#">Our Story</a>
-      <a href="#">Solutions</a>
-      <a href="#">Knowledge Blueprint</a>
-      <a href="#diag" class="active">Impact Readiness Review</a>
-      <a href="#">Contact</a>
+    <div class="top-actions">
+      <a class="pill-link" href="#how">How it works</a>
+      <button class="btn-refresh" id="refreshBtn" title="Pull fresh listings from company career pages">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg>
+        Refresh
+      </button>
     </div>
-    <a href="#diag" class="nav-cta">Book discovery call →</a>
   </div>
-</nav>
+</header>
 
-<!-- ─── HERO ─── -->
-<section id="hero">
-  <!-- Decorative beacon mark -->
-  <div class="hero-beacon" aria-hidden="true">
-    <svg width="440" height="440" viewBox="0 0 33 50" fill="none">
-      <path d="M33 49.3L31.74 49.22C23.59 48.64 17.1 42.16 16.5 34.01C15.4 42.33 8.58 48.73 .19 49.29L0 49.31V0H33V49.3Z" fill="#084BE4"/>
-      <path d="M16.59 17.48s.22 13.53 14.78 15.3H1.29s12.61.33 15.3-15.3Z" fill="#fff"/>
-      <path d="M16.59 1.08s.22 13.53 14.78 15.3H1.29s12.61.33 15.3-15.3Z" fill="#fff"/>
-    </svg>
+<section class="hero wrap" id="how">
+  <h1>Jobs scraped <span class="hl">straight from company career pages.</span></h1>
+  <p>Every listing links directly to the employer's own application page — pulled from their ATS, sorted by how recently it was posted. No aggregators. No stale reposts.</p>
+  <div class="trust">
+    <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Direct apply links only</span>
+    <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Real post dates</span>
+    <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Greenhouse · Lever · Ashby · more</span>
   </div>
-  <div class="container">
-    <div class="hero-badge">
-      <span></span>
-      FREE · 8 QUESTIONS · 5 MINUTES · NO LOGIN
-    </div>
-    <h1 class="hero-headline">The <em>Impact&nbsp;Readiness</em> Review.</h1>
-    <p class="hero-sub">A 4-week systems diagnostic for nonprofits ready to scale — starting with 8 questions you can answer in five minutes.</p>
-    <div class="hero-actions">
-      <button class="btn btn-primary" onclick="scrollToDiag()">Start the diagnostic →</button>
-      <a href="#how" class="btn btn-outline">How the IRR works</a>
-    </div>
-    <div class="hero-stats">
-      <div><div class="stat-value">90+</div><span class="stat-label">Nonprofits scoped</span></div>
-      <div><div class="stat-value">$320M</div><span class="stat-label">Donor revenue under systems</span></div>
-      <div><div class="stat-value">4 wks</div><span class="stat-label">From diagnostic to roadmap</span></div>
-      <div><div class="stat-value">100%</div><span class="stat-label">Money-back if no insight</span></div>
-    </div>
-  </div>
+
+  <form class="searchbar" id="searchForm" onsubmit="return false">
+    <label class="search-field">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <input id="q" type="text" placeholder="Search title, company, or keyword…" autocomplete="off" />
+    </label>
+    <div class="search-div"></div>
+    <label class="search-field" style="flex:0 0 220px">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+      <input id="loc" type="text" placeholder="Location" autocomplete="off" />
+    </label>
+    <button class="search-btn" id="searchBtn"><span>Search</span>🔍</button>
+  </form>
 </section>
 
-<!-- ─── HOW IT WORKS ─── -->
-<section id="how" class="section">
-  <div class="container">
-    <span class="mono" style="color:var(--blue);letter-spacing:.16em;font-size:11px">/ HOW IT WORKS</span>
-    <h2 class="serif" style="font-size:clamp(32px,4vw,50px);font-weight:400;color:var(--ink);margin:14px 0 0;letter-spacing:-.015em;line-height:1.05;max-width:660px">
-      Three steps. <em style="color:var(--blue)">One scored report.</em><br>A roadmap your board can sign off on.
-    </h2>
-    <div class="how-grid">
-      <div class="how-step">
-        <div class="how-step-head">
-          <span class="how-step-num">01</span>
-          <span class="how-step-tag">TODAY</span>
+<div class="wrap">
+  <div class="layout">
+    <!-- Filters -->
+    <aside class="filters" id="filterPanel">
+      <h3 style="margin-top:14px">Date posted</h3>
+      <div class="fgroup">
+        <div class="chiprow" id="dateChips">
+          <button class="chip on" data-since="">Any time</button>
+          <button class="chip" data-since="1">24h</button>
+          <button class="chip" data-since="3">3 days</button>
+          <button class="chip" data-since="7">7 days</button>
+          <button class="chip" data-since="14">14 days</button>
+          <button class="chip" data-since="30">30 days</button>
         </div>
-        <h3>Take the diagnostic</h3>
-        <p>8 questions across 4 pillars: donor lifecycle, people, ops, governance. Five minutes.</p>
       </div>
-      <div class="how-step">
-        <div class="how-step-head">
-          <span class="how-step-num">02</span>
-          <span class="how-step-tag">INSTANT</span>
-        </div>
-        <h3>Get your scored report</h3>
-        <p>A 1-page systems readiness scorecard, mapped against orgs of your size and stage.</p>
-      </div>
-      <div class="how-step">
-        <div class="how-step-head">
-          <span class="how-step-num">03</span>
-          <span class="how-step-tag">OPTIONAL · $50K</span>
-        </div>
-        <h3>Scope the full IRR</h3>
-        <p>A 30-min call with our MD to scope a 4-week diagnostic if (and only if) it makes sense.</p>
-      </div>
-    </div>
-  </div>
-</section>
 
-<!-- ─── DIAGNOSTIC ─── -->
-<section id="diag" class="section" style="background:var(--paper)">
-  <div class="container">
-    <div class="diag-header">
-      <div>
-        <span class="mono" style="color:var(--blue);letter-spacing:.14em;font-size:11px">/ THE DIAGNOSTIC</span>
-        <h2 class="diag-title" id="diag-title">Ready when you are.</h2>
+      <h3>Remote</h3>
+      <div class="fgroup">
+        <label class="toggle" id="remoteToggle">
+          <span>Remote only</span>
+          <span class="switch" id="remoteSwitch"></span>
+        </label>
       </div>
-      <div class="progress-wrap" id="progress-wrap" style="display:none">
-        <div class="progress-label" id="progress-label">0% COMPLETE</div>
-        <div class="progress-track"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+
+      <h3>Minimum salary</h3>
+      <div class="fgroup">
+        <select class="fld" id="salaryMin">
+          <option value="0">Any salary</option>
+          <option value="80000">$80k+</option>
+          <option value="120000">$120k+</option>
+          <option value="150000">$150k+</option>
+          <option value="200000">$200k+</option>
+          <option value="250000">$250k+</option>
+        </select>
       </div>
-    </div>
 
-    <div class="diag-card" id="diag-card">
-      <!-- JS will render content here -->
-    </div>
-  </div>
-</section>
+      <h3>Source (ATS)</h3>
+      <div class="fgroup" id="sourceFacet"></div>
 
-<!-- ─── PROOF ─── -->
-<section id="proof" class="section">
-  <div class="container">
-    <div class="proof-grid">
-      <div>
-        <span class="mono" style="color:var(--blue);letter-spacing:.14em;font-size:11px;display:block;margin-bottom:16px">/ IN THEIR WORDS</span>
-        <blockquote>
-          "We thought we needed a new CRM. The IRR showed us we needed a new operating cadence.
-          That diagnosis saved us <em>$180K</em> and a year."
-        </blockquote>
-        <div class="quote-attr">
-          <div class="quote-avatar">RP</div>
-          <div>
-            <div class="quote-name">Renee Parikh</div>
-            <div class="quote-role">Executive Director · $8M civic nonprofit · NYC</div>
+      <h3>Department</h3>
+      <div class="fgroup" id="deptFacet"></div>
+
+      <button class="clear-all" id="clearAll">Clear all filters</button>
+      <div class="filters-done"><button class="search-btn" style="width:100%;margin-top:10px;display:none" id="filtersDone">Show results</button></div>
+    </aside>
+
+    <!-- Results -->
+    <main>
+      <div class="results-head">
+        <div class="count" id="count">Loading…</div>
+        <div style="display:flex;gap:10px;align-items:center">
+          <button class="mobile-filter-btn" id="openFilters">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
+            Filters
+          </button>
+          <div class="sortsel">
+            <span>Sort</span>
+            <select id="sort">
+              <option value="recent">Most recent</option>
+              <option value="salary">Highest salary</option>
+              <option value="company">Company A–Z</option>
+            </select>
           </div>
         </div>
       </div>
-      <div class="proof-stats">
-        <div class="proof-stat"><div class="proof-stat-val">&lt; 5 min</div><div class="proof-stat-l">to complete the diagnostic</div></div>
-        <div class="proof-stat"><div class="proof-stat-val">48 hrs</div><div class="proof-stat-l">to your tailored report</div></div>
-        <div class="proof-stat"><div class="proof-stat-val">4 wks</div><div class="proof-stat-l">for the full IRR engagement</div></div>
-        <div class="proof-stat"><div class="proof-stat-val">$50K</div><div class="proof-stat-l">IRR investment · fixed-fee</div></div>
-      </div>
-    </div>
-  </div>
-</section>
 
-<!-- ─── FAQ ─── -->
-<section id="faq" class="section">
-  <div class="container" style="max-width:880px">
-    <span class="mono" style="color:var(--blue);letter-spacing:.14em;font-size:11px">/ FAQ</span>
-    <h2 class="serif" style="font-size:clamp(30px,4vw,46px);font-weight:400;color:var(--ink);margin:14px 0 0;letter-spacing:-.015em">The five things people ask.</h2>
-    <div class="faq-list" id="faq-list">
-      <!-- JS rendered -->
-    </div>
-  </div>
-</section>
-
-<!-- ─── CTA BANNER ─── -->
-<div id="cta-banner">
-  <div class="container">
-    <div class="cta-inner">
-      <div>
-        <span class="cta-tag">START FREE · NO LOGIN</span>
-        <h2 class="cta-h">Take the diagnostic.<br><em>Five minutes.</em> A scored report.</h2>
-        <p class="cta-p">8 questions across 4 pillars. Instant results. No sales call required.</p>
-      </div>
-      <a href="#diag" class="cta-btn" onclick="scrollToDiag();return false">Start the diagnostic →</a>
-    </div>
+      <div id="banner"></div>
+      <div class="jobs" id="jobs"></div>
+    </main>
   </div>
 </div>
 
-<!-- ─── FOOTER ─── -->
 <footer>
-  <div class="container">
-    <div class="footer-grid">
-      <div>
-        <div class="footer-brand">
-          <svg class="logo-svg" width="26" height="26" viewBox="0 0 33 50" fill="none">
-            <path d="M33 49.3L31.74 49.22C23.59 48.64 17.1 42.16 16.5 34.01C15.4 42.33 8.58 48.73 .19 49.29L0 49.31V0H33V49.3Z" fill="#fff"/>
-            <path d="M16.59 17.48s.22 13.53 14.78 15.3H1.29s12.61.33 15.3-15.3Z" fill="#084BE4"/>
-            <path d="M16.59 1.08s.22 13.53 14.78 15.3H1.29s12.61.33 15.3-15.3Z" fill="#084BE4"/>
-          </svg>
-          <span>Impact Beacon</span>
-        </div>
-        <p class="footer-desc">Systems-first advisory for nonprofits ready to scale with resilience.</p>
-        <div class="footer-pills">
-          <a href="#" class="footer-pill">LinkedIn</a>
-          <a href="#" class="footer-pill">Newsletter</a>
-        </div>
-      </div>
-      <div class="footer-col">
-        <span class="footer-col-label">SOLUTIONS</span>
-        <a href="#">DLCM</a><a href="#">PCTS</a><a href="#">OCIS</a><a href="#">GFSA</a>
-      </div>
-      <div class="footer-col">
-        <span class="footer-col-label">COMPANY</span>
-        <a href="#">Our Story</a><a href="#">Our People</a><a href="#">Knowledge Blueprint</a>
-      </div>
-      <div class="footer-col">
-        <span class="footer-col-label">LOCATION</span>
-        <a href="#">Meydan Grandstand</a><a href="#">Dubai, UAE</a>
-        <a href="mailto:info@impactbeacon.ae">info@impactbeacon.ae</a>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <span>© 2026 Impact Beacon · All rights reserved.</span>
-      <span class="mono">IMPACT-READINESS-REVIEW / V1</span>
-    </div>
+  <div class="wrap foot-inner">
+    <div><b>Indibuff</b> — a hiring.cafe-style board that only shows jobs with direct links from company career pages.</div>
+    <div>Scrapes <a href="#">Greenhouse</a> · <a href="#">Lever</a> · <a href="#">Ashby</a> · <a href="#">Workable</a> · <a href="#">SmartRecruiters</a> · <a href="#">Recruitee</a></div>
   </div>
 </footer>
 
+<!-- Detail drawer -->
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer-head">
+    <div class="logo" id="dLogo"></div>
+    <div style="flex:1;min-width:0">
+      <div class="d-title" id="dTitle"></div>
+      <div class="d-co" id="dCo"></div>
+    </div>
+    <button class="drawer-x" id="drawerX" aria-label="Close">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+  </div>
+  <div class="drawer-body" id="dBody"></div>
+  <div class="drawer-foot">
+    <a class="apply" id="dApply" target="_blank" rel="noopener">
+      Apply on company site
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg>
+    </a>
+  </div>
+</aside>
+
+<div class="toast" id="toast"></div>
+
 <script>
-/* ══════════════════════════════════════════
-   Diagnostic data
-══════════════════════════════════════════ */
-const QUESTIONS = [
-  {
-    pillar:'OPERATIONAL CONTINUITY', code:'OCIS',
-    q:'If your #2 took 3 weeks of unplanned leave tomorrow, what breaks?',
-    opts:[
-      {label:'Nothing — SOPs and dashboards cover the basics.',score:4},
-      {label:'A few reports slip but the org keeps moving.',score:3},
-      {label:'Fundraising decisions stall; a renewal might wobble.',score:2},
-      {label:"We'd miss board cycles. Things get bad.",score:1},
-    ]
-  },
-  {
-    pillar:'DONOR LIFECYCLE', code:'DLCM',
-    q:'How long does it take to pull a clean, donor-segmented retention report?',
-    opts:[
-      {label:'Self-serve dashboard. Under an hour.',score:4},
-      {label:'Half a day with our ops lead.',score:3},
-      {label:'2–3 days of manual stitching across tools.',score:2},
-      {label:"We don't produce this report.",score:1},
-    ]
-  },
-  {
-    pillar:'GOVERNANCE', code:'GFSA',
-    q:"How close to your last audit was your most recent month's close?",
-    opts:[
-      {label:'Within 5 working days. Always.',score:4},
-      {label:'10–15 working days, with rare slips.',score:3},
-      {label:'Over 3 weeks, regularly.',score:2},
-      {label:"We're running on best-effort estimates.",score:1},
-    ]
-  },
-  {
-    pillar:'PEOPLE & CULTURE', code:'PCTS',
-    q:'When a key role opens, how do you fill it?',
-    opts:[
-      {label:'Internal succession plan plus an active bench.',score:4},
-      {label:'Network outreach and a documented JD.',score:3},
-      {label:'We post and pray. Usually fills in 90+ days.',score:2},
-      {label:"It's painful. We've lost programs to vacancies.",score:1},
-    ]
-  },
-  {
-    pillar:'PIPELINE', code:'DLCM',
-    q:'How are funding opportunities prioritized today?',
-    opts:[
-      {label:'Scored against a rubric before LOI is written.',score:4},
-      {label:'Triaged in a weekly stand-up. Mostly fit-tested.',score:3},
-      {label:'Whatever lands first or feels promising.',score:2},
-      {label:'Whoever shouts loudest in the staff meeting.',score:1},
-    ]
-  },
-  {
-    pillar:'DIGITAL LITERACY', code:'OCIS',
-    q:'Of your last 5 hires, how many are confident with modern tooling (CRM, dashboards, AI)?',
-    opts:[
-      {label:'5 of 5. We hired for it.',score:4},
-      {label:'3–4. Most picked it up quickly.',score:3},
-      {label:'1–2. Adoption is patchy.',score:2},
-      {label:'0. Every rollout dies in training.',score:1},
-    ]
-  },
-  {
-    pillar:'LEADERSHIP', code:'PCTS',
-    q:"Your ED's calendar this quarter is dominated by:",
-    opts:[
-      {label:'Strategy and donor cultivation. Ops runs without them.',score:4},
-      {label:'A healthy mix; some firefighting.',score:3},
-      {label:'Filling in for missing systems and people.',score:2},
-      {label:"They're the bottleneck. Everyone knows.",score:1},
-    ]
-  },
-  {
-    pillar:'GROWTH READINESS', code:'GFSA',
-    q:'If a funder offered to triple your budget tomorrow, you would:',
-    opts:[
-      {label:'Take it. Our systems were built for 3×.',score:4},
-      {label:'Take it cautiously and hire fast.',score:3},
-      {label:'Hesitate. Growth would expose every seam.',score:2},
-      {label:'Decline or phase it. It would break us.',score:1},
-    ]
-  },
-];
+/* ─────────────────────────────────────────────────────────────
+   Indibuff frontend — vanilla JS, no build step.
+   Loads the dataset (live API if a server is running, else the
+   static jobs.json), then filters/sorts/renders entirely client-side.
+   ───────────────────────────────────────────────────────────── */
 
-const PILLAR_NAMES = {DLCM:'Donor Lifecycle',PCTS:'People & Culture',OCIS:'Operational Continuity',GFSA:'Governance & Finance'};
-
-/* ══════════════════════════════════════════
-   State
-══════════════════════════════════════════ */
 const state = {
-  phase: 'intro',   // intro | question | results
-  idx: 0,
-  answers: new Array(QUESTIONS.length).fill(null),
+  all: [],
+  meta: {},
+  selected: null,
+  filters: { q: "", loc: "", remote: false, since: "", sources: new Set(), depts: new Set(), salaryMin: 0, sort: "recent" },
 };
 
-/* ══════════════════════════════════════════
-   Scoring
-══════════════════════════════════════════ */
-function computeResults(answers) {
-  const total = answers.reduce((s,a)=>s+(a||0),0);
-  const pct   = Math.round(total/(QUESTIONS.length*4)*100);
-  const pillars = {DLCM:[],PCTS:[],OCIS:[],GFSA:[]};
-  QUESTIONS.forEach((q,i)=>pillars[q.code].push(answers[i]||0));
-  const pillarScores = {};
-  Object.entries(pillars).forEach(([k,arr])=>{
-    pillarScores[k]=Math.round(arr.reduce((a,b)=>a+b,0)/(arr.length*4)*100);
-  });
-  let tier;
-  if(pct>=80) tier={label:'SCALE READY', color:'#1F8A5B',desc:'Your systems can absorb 2–3× growth. Time to invest in moats, not duct tape.'};
-  else if(pct>=60) tier={label:'BUILD MODE',  color:'#084BE4',desc:'Strong fundamentals. Targeted system gaps are slowing your next chapter.'};
-  else if(pct>=40) tier={label:'FRICTION ZONE',color:'#D97757',desc:"You're running on willpower, not systems. Growth here costs more than it should."};
-  else              tier={label:'CRITICAL',     color:'#B43A3A',desc:'Operating system is below the threshold for safe scaling. Stabilise first.'};
-  return {total,pct,pillarScores,tier};
+const $ = (s) => document.querySelector(s);
+const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+/* Deterministic warm/cool color per company for the avatar. */
+const PALETTE = ["#5b46e5","#c2620e","#107a52","#0e7490","#b4248c","#7c3aed","#b45309","#1d4ed8","#be123c","#0f766e"];
+function colorFor(name){ let h=0; for(const c of name) h=(h*31+c.charCodeAt(0))>>>0; return PALETTE[h%PALETTE.length]; }
+function initials(name){ return name.split(/[\s.&]+/).filter(Boolean).slice(0,2).map(w=>w[0]).join("").toUpperCase(); }
+
+/* "Posted Xd ago" with a freshness flag for < 48h. */
+function timeAgo(iso){
+  if(!iso) return { label:"recently", fresh:false, days:999 };
+  const ms = Date.now() - new Date(iso).getTime();
+  const mins = Math.floor(ms/60000), hrs = Math.floor(mins/60), days = Math.floor(hrs/24);
+  let label;
+  if(mins < 60) label = "just now";
+  else if(hrs < 24) label = `${hrs}h ago`;
+  else if(days === 1) label = "yesterday";
+  else if(days < 7) label = `${days}d ago`;
+  else if(days < 30) label = `${Math.floor(days/7)}w ago`;
+  else label = `${Math.floor(days/30)}mo ago`;
+  return { label, fresh: hrs < 48, days };
 }
 
-/* ══════════════════════════════════════════
-   Render helpers
-══════════════════════════════════════════ */
-function h(tag,attrs,inner){
-  const el=document.createElement(tag);
-  Object.entries(attrs||{}).forEach(([k,v])=>{
-    if(k==='class') el.className=v;
-    else if(k==='style') el.setAttribute('style',v);
-    else if(k.startsWith('on')) el.addEventListener(k.slice(2).toLowerCase(),v);
-    else el.setAttribute(k,v);
-  });
-  if(typeof inner==='string') el.innerHTML=inner;
-  else if(inner instanceof Node) el.appendChild(inner);
-  else if(Array.isArray(inner)) inner.forEach(c=>c&&el.appendChild(c));
-  return el;
-}
-function txt(s){return document.createTextNode(s)}
-function div(cls,inner){return h('div',{class:cls},inner)}
-
-/* ══════════════════════════════════════════
-   Render: Intro
-══════════════════════════════════════════ */
-function renderIntro(card){
-  card.style.justifyContent='center';
-  card.innerHTML='';
-  document.getElementById('diag-title').textContent='Ready when you are.';
-  document.getElementById('progress-wrap').style.display='none';
-  card.appendChild(h('div',{class:'intro-center'},[
-    h('div',{class:'intro-icon'},[
-      svgLogo(38,'#084BE4',true)
-    ]),
-    h('h3',{class:'intro-h'},'Honest answers. Scored against 90+ nonprofits.'),
-    h('p',{class:'intro-p'},'No login. No email gate until you ask for the full report.<br>We\'ll show your score the moment you finish.'),
-    h('button',{class:'btn btn-primary',style:'font-size:15px;padding:15px 32px',onclick:startDiag},'Begin · 5 minutes →'),
-    h('p',{class:'intro-meta'},'8 QUESTIONS · 4 PILLARS · 1 SCORED REPORT'),
-  ]));
+/* ── Data load ── */
+async function load(){
+  renderSkeleton();
+  let data;
+  try{
+    // Prefer the live API (server running); fall back to the static file.
+    const res = await fetch("/api/jobs").catch(()=>null);
+    data = res && res.ok ? await res.json() : await (await fetch("./jobs.json")).json();
+  }catch(e){
+    try{ data = await (await fetch("./jobs.json")).json(); }
+    catch(_){ return renderError(); }
+  }
+  state.all = data.jobs || [];
+  state.meta = data;
+  buildFacets();
+  renderBanner();
+  apply();
 }
 
-/* ══════════════════════════════════════════
-   Render: Question
-══════════════════════════════════════════ */
-function renderQuestion(card){
-  const q   = QUESTIONS[state.idx];
-  const sel = state.answers[state.idx];
-  const total = QUESTIONS.length;
-  card.style.justifyContent='flex-start';
-  card.innerHTML='';
-
-  // Update header
-  document.getElementById('diag-title').textContent=`Question ${state.idx+1} of ${total}.`;
-  const pct=((state.idx+(sel!==null?1:0))/total)*100;
-  document.getElementById('progress-wrap').style.display='block';
-  document.getElementById('progress-fill').style.width=pct+'%';
-  document.getElementById('progress-label').textContent=Math.round(pct)+'% COMPLETE';
-
-  // Build question UI
-  const head = div('q-head',[
-    h('div',{},[
-      h('span',{class:'q-meta'},`${pad(state.idx+1)} / ${pad(total)} · ${q.pillar}`),
-      h('h3',{class:'q-text'},esc(q.q)),
-    ]),
-    h('div',{class:'q-code'},q.code),
-  ]);
-
-  const opts = div('options',
-    q.opts.map((o,i)=>{
-      const btn=h('button',{
-        class:'opt'+(sel===i?' selected':''),
-        onclick:()=>selectAnswer(i,o.score)
-      },[
-        h('span',{class:'opt-circle'},sel===i?'✓':String.fromCharCode(65+i)),
-        h('span',{style:'flex:1'},esc(o.label)),
-        h('span',{class:'opt-score'},'+'+o.score),
-      ]);
-      return btn;
-    })
-  );
-
-  const prevBtn=h('button',{
-    class:'btn btn-ghost',
-    style:state.idx===0?'opacity:.35;cursor:not-allowed':'',
-    onclick:goPrev,
-  },'← Previous');
-  if(state.idx===0) prevBtn.disabled=true;
-
-  const nextBtn=h('button',{
-    class:'btn'+(sel===null?' btn-ghost':' btn-primary'),
-    style:sel===null?'cursor:not-allowed':'',
-    onclick:goNext,
-  },(state.idx===total-1?'See my score':'Next')+' →');
-  if(sel===null) nextBtn.disabled=true;
-
-  const nav=h('div',{class:'q-nav'},[
-    prevBtn,
-    h('span',{class:'q-hint'},'Use ← → to navigate · 1–4 to select'),
-    nextBtn,
-  ]);
-
-  card.appendChild(head);
-  card.appendChild(opts);
-  card.appendChild(nav);
-}
-
-/* ══════════════════════════════════════════
-   Render: Results
-══════════════════════════════════════════ */
-function renderResults(card){
-  card.style.justifyContent='flex-start';
-  card.innerHTML='';
-  document.getElementById('diag-title').textContent='Your score is in.';
-  document.getElementById('progress-wrap').style.display='none';
-
-  const r=computeResults(state.answers);
-
-  const retakeBtn=h('button',{class:'btn btn-ghost',style:'font-size:12px',onclick:retake},'↻ Retake');
-
-  const head=h('div',{class:'results-head'},[
-    h('div',{},[
-      h('span',{class:'mono',style:'color:#084BE4;letter-spacing:.14em;font-size:11px'},'/ YOUR READINESS SCORE'),
-      h('h3',{class:'results-h'},'The diagnostic, scored.'),
-    ]),
-    retakeBtn,
-  ]);
-
-  // Score dial
-  const dial=div('score-dial',[
-    h('span',{class:'score-label'},'OVERALL · / 100'),
-    h('div',{style:'display:flex;align-items:baseline;gap:4px;margin-top:10px'},[
-      h('span',{class:'score-num'},r.pct),
-      h('span',{class:'score-denom'},'/100'),
-    ]),
-    h('div',{class:'score-tier',style:'background:'+r.tier.color},'● '+r.tier.label),
-    h('p',{class:'score-desc'},esc(r.tier.desc)),
-    h('div',{class:'score-raw'},r.total+'/'+(QUESTIONS.length*4)+' POINTS · 4 PILLAR AVG'),
-  ]);
-
-  // Pillar breakdown
-  const pillarRows=Object.entries(r.pillarScores).map(([code,score])=>{
-    const color=score>=75?'#1F8A5B':score>=50?'#084BE4':'#D97757';
-    return h('div',{class:'pillar-row'},[
-      h('div',{class:'pillar-head'},[
-        h('span',{class:'pillar-name'},[
-          txt(PILLAR_NAMES[code]+'  '),
-          h('span',{class:'pillar-code'},code),
-        ]),
-        h('span',{class:'pillar-score',style:'color:'+color},score+'/100'),
-      ]),
-      h('div',{class:'bar-track'},[
-        h('div',{class:'bar-fill',style:'width:'+score+'%;background:'+color}),
-      ]),
-    ]);
-  });
-
-  const pillars=h('div',{class:'pillars'},[
-    h('span',{class:'pillars-label'},'BY PILLAR · MAPPED TO OUR 4 SOLUTION SUITES'),
-    ...pillarRows,
-  ]);
-
-  const grid=h('div',{class:'results-grid'},[dial,pillars]);
-
-  // Conversion CTA
-  const ctaBox=h('div',{class:'result-cta'},[
-    h('div',{},[
-      h('span',{class:'result-cta-tag'},'NEXT STEP · NO COMMITMENT'),
-      h('h4',{class:'result-cta-h serif'},'Get your full Impact Readiness Report.'),
-      h('p',{class:'result-cta-p'},'A 12-page tailored report with pillar deep-dives, peer benchmarks, and a 4-week IRR scoping call. Delivered in 48 hours.'),
-    ]),
-    h('div',{class:'result-cta-btns'},[
-      h('a',{href:'mailto:info@impactbeacon.ae',class:'cta-white'},'Email me the report →'),
-      h('a',{href:'#',class:'cta-border'},'Book 30-min call instead'),
-    ]),
-  ]);
-
-  card.appendChild(head);
-  card.appendChild(grid);
-  card.appendChild(ctaBox);
-
-  // Animate bars after a tick so CSS transition fires
-  requestAnimationFrame(()=>{
-    card.querySelectorAll('.bar-fill').forEach(el=>{
-      const w=el.style.width;
-      el.style.width='0%';
-      requestAnimationFrame(()=>{ el.style.width=w; });
+/* ── Facets (sources + departments) built from the data ── */
+function buildFacets(){
+  const counts = (key) => {
+    const m = new Map();
+    for(const j of state.all){ const v = j[key]; if(v) m.set(v, (m.get(v)||0)+1); }
+    return [...m.entries()].sort((a,b)=>b[1]-a[1]);
+  };
+  const srcWrap = $("#sourceFacet"); srcWrap.innerHTML="";
+  for(const [src,c] of counts("source")){
+    const id = "src-"+src;
+    const lbl = el("label","check");
+    lbl.innerHTML = `<input type="checkbox" value="${esc(src)}" data-facet="sources"><span>${esc(src)}</span><span class="cnt">${c}</span>`;
+    srcWrap.appendChild(lbl);
+  }
+  const depWrap = $("#deptFacet"); depWrap.innerHTML="";
+  for(const [d,c] of counts("department").slice(0,9)){
+    const lbl = el("label","check");
+    lbl.innerHTML = `<input type="checkbox" value="${esc(d)}" data-facet="depts"><span>${esc(d)}</span><span class="cnt">${c}</span>`;
+    depWrap.appendChild(lbl);
+  }
+  document.querySelectorAll('[data-facet]').forEach(cb=>{
+    cb.addEventListener("change",()=>{
+      const set = state.filters[cb.dataset.facet];
+      cb.checked ? set.add(cb.value) : set.delete(cb.value);
+      apply();
     });
   });
 }
 
-/* ══════════════════════════════════════════
-   Actions
-══════════════════════════════════════════ */
-function startDiag(){
-  state.phase='question';
-  state.idx=0;
-  renderQuestion(document.getElementById('diag-card'));
-}
-function selectAnswer(i,score){
-  state.answers[state.idx]={i,score};
-  renderQuestion(document.getElementById('diag-card'));
-}
-function goNext(){
-  if(state.answers[state.idx]===null) return;
-  if(state.idx===QUESTIONS.length-1){
-    state.phase='results';
-    renderResults(document.getElementById('diag-card'));
-  } else {
-    state.idx++;
-    renderQuestion(document.getElementById('diag-card'));
+function renderBanner(){
+  const b = $("#banner"); b.innerHTML="";
+  if(state.meta.source === "seed-sample"){
+    b.innerHTML = `<div class="banner"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
+    <div><b>Showing sample data.</b> These are realistically formatted demo listings so you can explore the UI offline. Run <code>npm run scrape</code> on a machine with internet access (or hit <b>Refresh</b>) to replace them with live openings pulled directly from company career pages.</div></div>`;
   }
 }
-function goPrev(){
-  if(state.idx===0) return;
-  state.idx--;
-  renderQuestion(document.getElementById('diag-card'));
-}
-function retake(){
-  state.phase='intro';
-  state.idx=0;
-  state.answers=new Array(QUESTIONS.length).fill(null);
-  renderIntro(document.getElementById('diag-card'));
+
+/* ── Filtering + sorting ── */
+function apply(){
+  const f = state.filters;
+  let out = state.all.filter(j=>{
+    if(f.q){ const hay = `${j.title} ${j.company} ${j.department||""} ${j.location||""}`.toLowerCase(); if(!hay.includes(f.q.toLowerCase())) return false; }
+    if(f.loc){ const hay = (j.locations||[j.location]).join(" ").toLowerCase(); if(!hay.includes(f.loc.toLowerCase())) return false; }
+    if(f.remote && !j.remote) return false;
+    if(f.since){ const cut = Date.now()-(+f.since)*86400000; if(!j.postedAt || new Date(j.postedAt).getTime() < cut) return false; }
+    if(f.sources.size && !f.sources.has(j.source)) return false;
+    if(f.depts.size && !f.depts.has(j.department)) return false;
+    if(f.salaryMin){ if(!j.salary || (j.salary.max||j.salary.min||0) < f.salaryMin) return false; }
+    return true;
+  });
+
+  out.sort((a,b)=>{
+    if(f.sort==="salary"){ const sa=(a.salary?.max||a.salary?.min||0), sb=(b.salary?.max||b.salary?.min||0); if(sb!==sa) return sb-sa; }
+    if(f.sort==="company"){ const c=a.company.localeCompare(b.company); if(c) return c; }
+    return new Date(b.postedAt||0)-new Date(a.postedAt||0);
+  });
+
+  renderList(out);
 }
 
-/* ══════════════════════════════════════════
-   FAQ
-══════════════════════════════════════════ */
-const FAQ_ITEMS=[
-  ['What is an Impact Readiness Review?',"A 4-week diagnostic of your nonprofit's operating systems — donor lifecycle, people & culture, operations, and governance — scored against 90+ peer organisations. It produces a board-ready roadmap, not a slide deck."],
-  ['How is the 8-question diagnostic different from the full IRR?','The diagnostic gives you a directional score and pillar breakdown in 5 minutes. The full IRR is the 4-week, on-site engagement that produces the scored report, gap analysis and roadmap.'],
-  ['Who answers the diagnostic?',"Usually the ED, CEO, or COO. If you're unsure of an answer, your best honest estimate is more useful than a polished one."],
-  ['What does the full IRR cost?',"$50K fixed-fee for the 4-week engagement. No surprises, no expansion-pricing tricks. Money back if we don't produce at least three actionable systems insights."],
-  ['Will you try to sell us OPPS or AI Readiness afterwards?',"Only if the diagnostic says you need it. We don't earn referral fees on tools, and we don't expand engagements unless the data justifies it."],
-];
-let faqOpen=-1;
-function buildFAQ(){
-  const list=document.getElementById('faq-list');
-  FAQ_ITEMS.forEach(([q,a],i)=>{
-    const plus=h('span',{class:'faq-plus'},[txt('+')]);
-    const answer=h('p',{class:'faq-answer'},esc(a));
-    const btn=h('button',{class:'faq-btn',onclick:()=>toggleFAQ(i)},[
-      h('span',{class:'faq-q-wrap'},[
-        h('span',{class:'faq-n'},'0'+(i+1)),
-        h('span',{class:'faq-q'},esc(q)),
-      ]),
-      plus,
-    ]);
-    const item=div('faq-item',[btn,answer]);
-    item.dataset.i=i;
-    list.appendChild(item);
-  });
-  toggleFAQ(0); // open first
+/* ── Render ── */
+function renderSkeleton(){
+  const wrap = $("#jobs"); wrap.innerHTML="";
+  for(let i=0;i<5;i++) wrap.appendChild(el("div","skel"));
+  $("#count").textContent = "Loading…";
 }
-function toggleFAQ(i){
-  const items=document.querySelectorAll('.faq-item');
-  const wasOpen=(faqOpen===i);
-  items.forEach((item,j)=>{
-    const plus=item.querySelector('.faq-plus');
-    const ans=item.querySelector('.faq-answer');
-    const open=(j===i&&!wasOpen);
-    plus.classList.toggle('open',open);
-    ans.classList.toggle('open',open);
-  });
-  faqOpen=wasOpen?-1:i;
+function renderError(){
+  $("#jobs").innerHTML = `<div class="empty"><div class="big">😕</div><h4>Couldn't load jobs.json</h4><p>Run <code>npm run seed</code> to generate sample data, then reload.</p></div>`;
+  $("#count").textContent = "";
 }
 
-/* ══════════════════════════════════════════
-   Keyboard handler
-══════════════════════════════════════════ */
-document.addEventListener('keydown',e=>{
-  if(state.phase!=='question') return;
-  if(e.key==='ArrowRight'||e.key==='Enter'){ e.preventDefault(); goNext(); }
-  else if(e.key==='ArrowLeft'){ e.preventDefault(); goPrev(); }
-  else {
-    const n=parseInt(e.key,10);
-    if(n>=1&&n<=QUESTIONS[state.idx].opts.length){
-      const o=QUESTIONS[state.idx].opts[n-1];
-      selectAnswer(n-1,o.score);
-    }
+function tag(svg, text, cls=""){ return `<span class="tag ${cls}">${svg}${esc(text)}</span>`; }
+const ICON = {
+  pin:`<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>`,
+  cash:`<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg>`,
+  type:`<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>`,
+  globe:`<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>`,
+};
+
+function renderList(jobs){
+  const wrap = $("#jobs"); wrap.innerHTML="";
+  $("#count").innerHTML = `<b>${jobs.length.toLocaleString()}</b> open role${jobs.length===1?"":"s"} · direct from <b>${new Set(jobs.map(j=>j.company)).size}</b> companies`;
+
+  if(!jobs.length){
+    wrap.innerHTML = `<div class="empty"><div class="big">🔍</div><h4>No roles match your filters</h4><p>Try widening the date range or clearing a filter.</p></div>`;
+    return;
   }
+
+  for(const j of jobs){
+    const ago = timeAgo(j.postedAt);
+    const card = el("div","card");
+    card.dataset.id = j.id;
+    const loc = j.remote ? (j.location && /remote/i.test(j.location) ? j.location : "Remote") : (j.location||"—");
+    const extraLoc = (j.locations && j.locations.length>1) ? ` +${j.locations.length-1}` : "";
+
+    card.innerHTML = `
+      <div class="logo" style="background:${colorFor(j.company)}">${esc(initials(j.company))}</div>
+      <div class="card-main">
+        <div class="card-top">
+          <div>
+            <div class="card-title">${esc(j.title)} ${ago.days<2?'<span class="badge-new">New</span>':''}</div>
+            <div class="card-co">${esc(j.company)}${j.department?` <span class="dept">· ${esc(j.department)}</span>`:""}</div>
+          </div>
+          <div class="posted ${ago.fresh?'fresh':''}"><span class="dot"></span>${ago.label}</div>
+        </div>
+        <div class="meta">
+          ${tag(j.remote?ICON.globe:ICON.pin, loc+extraLoc, j.remote?'remote':'')}
+          ${j.salary?tag(ICON.cash, j.salary.raw, 'salary'):""}
+          ${j.employmentType?tag(ICON.type, j.employmentType):""}
+          <span class="src" title="Direct apply link from ${esc(j.company)}'s ${esc(j.source)} board">
+            <svg class="verified" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+            Direct · ${esc(j.source)}
+          </span>
+        </div>
+      </div>`;
+    card.addEventListener("click",()=>openDetail(j));
+    wrap.appendChild(card);
+  }
+}
+
+/* ── Detail drawer ── */
+function openDetail(j){
+  state.selected = j;
+  document.querySelectorAll(".card").forEach(c=>c.classList.toggle("active", c.dataset.id===j.id));
+  $("#dLogo").style.background = colorFor(j.company);
+  $("#dLogo").textContent = initials(j.company);
+  $("#dTitle").textContent = j.title;
+  $("#dCo").textContent = j.company + (j.department?` · ${j.department}`:"");
+  const ago = timeAgo(j.postedAt);
+  const posted = j.postedAt ? new Date(j.postedAt).toLocaleDateString(undefined,{year:"numeric",month:"long",day:"numeric"}) : "—";
+
+  $("#dBody").innerHTML = `
+    <div class="directcard">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><path d="M12 3a9 9 0 1 0 9 9"/><path d="M21 3l-9 9"/></svg>
+      <div><b>Verified direct link.</b> Applying takes you straight to ${esc(j.company)}'s own ${esc(j.source)} careers page — no third-party aggregator in between.</div>
+    </div>
+    <div class="d-section">
+      <h5>Details</h5>
+      <div class="d-row">${ICON.pin}<span>${esc((j.locations&&j.locations.length?j.locations.join(" · "):j.location)||"—")}</span></div>
+      ${j.remote?`<div class="d-row">${ICON.globe}<b>Remote-friendly</b></div>`:""}
+      ${j.salary?`<div class="d-row">${ICON.cash}<b>${esc(j.salary.raw)}</b><span style="color:var(--mute)">/ year (${esc(j.salary.currency)})</span></div>`:""}
+      ${j.employmentType?`<div class="d-row">${ICON.type}<span>${esc(j.employmentType)}</span></div>`:""}
+      <div class="d-row"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Posted <b>${ago.label}</b> · ${posted}</span></div>
+    </div>
+    <div class="d-section">
+      <h5>Source</h5>
+      <div class="d-row"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg><span style="word-break:break-all">${esc(j.applyUrl)}</span></div>
+    </div>`;
+  const a = $("#dApply"); a.href = j.applyUrl;
+  $("#scrim").classList.add("show");
+  $("#drawer").classList.add("show");
+  $("#drawer").setAttribute("aria-hidden","false");
+}
+function closeDetail(){
+  $("#scrim").classList.remove("show");
+  $("#drawer").classList.remove("show");
+  $("#drawer").setAttribute("aria-hidden","true");
+  document.querySelectorAll(".card.active").forEach(c=>c.classList.remove("active"));
+}
+
+/* ── Toast ── */
+let toastT;
+function toast(msg){ const t=$("#toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove("show"),4200); }
+
+/* ── Wire up controls ── */
+function debounce(fn,ms){ let t; return (...a)=>{ clearTimeout(t); t=setTimeout(()=>fn(...a),ms); }; }
+
+$("#q").addEventListener("input", debounce(e=>{ state.filters.q=e.target.value; apply(); },180));
+$("#loc").addEventListener("input", debounce(e=>{ state.filters.loc=e.target.value; apply(); },180));
+$("#searchBtn").addEventListener("click",()=>apply());
+$("#sort").addEventListener("change",e=>{ state.filters.sort=e.target.value; apply(); });
+$("#salaryMin").addEventListener("change",e=>{ state.filters.salaryMin=+e.target.value; apply(); });
+
+$("#dateChips").addEventListener("click",e=>{
+  const btn=e.target.closest(".chip"); if(!btn) return;
+  document.querySelectorAll("#dateChips .chip").forEach(c=>c.classList.remove("on"));
+  btn.classList.add("on"); state.filters.since=btn.dataset.since; apply();
+});
+$("#remoteToggle").addEventListener("click",()=>{
+  state.filters.remote=!state.filters.remote;
+  $("#remoteSwitch").classList.toggle("on",state.filters.remote);
+  apply();
+});
+$("#clearAll").addEventListener("click",()=>{
+  state.filters={ q:"",loc:"",remote:false,since:"",sources:new Set(),depts:new Set(),salaryMin:0,sort:state.filters.sort };
+  $("#q").value=""; $("#loc").value=""; $("#salaryMin").value="0";
+  $("#remoteSwitch").classList.remove("on");
+  document.querySelectorAll("#dateChips .chip").forEach((c,i)=>c.classList.toggle("on",i===0));
+  document.querySelectorAll('[data-facet]').forEach(cb=>cb.checked=false);
+  apply();
 });
 
-/* ══════════════════════════════════════════
-   Nav scroll effect
-══════════════════════════════════════════ */
-window.addEventListener('scroll',()=>{
-  document.getElementById('nav').classList.toggle('scrolled',window.scrollY>8);
-},{passive:true});
+$("#scrim").addEventListener("click",closeDetail);
+$("#drawerX").addEventListener("click",closeDetail);
+document.addEventListener("keydown",e=>{ if(e.key==="Escape") closeDetail(); });
 
-/* ══════════════════════════════════════════
-   Scroll to diagnostic
-══════════════════════════════════════════ */
-function scrollToDiag(){
-  const el=document.getElementById('diag');
-  if(!el) return;
-  window.scrollTo({top:el.getBoundingClientRect().top+window.scrollY-24,behavior:'smooth'});
-  if(state.phase==='intro'){
-    setTimeout(()=>{
-      startDiag();
-      document.getElementById('diag-card').scrollIntoView({behavior:'smooth',block:'nearest'});
-    },600);
-  }
-}
+/* Mobile filter sheet */
+$("#openFilters").addEventListener("click",()=>{ $("#filterPanel").classList.add("open"); $("#filtersDone").style.display="block"; });
+$("#filtersDone").addEventListener("click",()=>$("#filterPanel").classList.remove("open"));
 
-/* ══════════════════════════════════════════
-   SVG logo helper
-══════════════════════════════════════════ */
-function svgLogo(size,color,mono){
-  const inner=mono?color:'#fff';
-  const ns='http://www.w3.org/2000/svg';
-  const svg=document.createElementNS(ns,'svg');
-  svg.setAttribute('width',size);svg.setAttribute('height',size);
-  svg.setAttribute('viewBox','0 0 33 50');svg.setAttribute('fill','none');
-  svg.style.display='block';svg.style.flexShrink='0';
-  const p1=document.createElementNS(ns,'path');
-  p1.setAttribute('d','M33 49.3L31.74 49.22C23.59 48.64 17.1 42.16 16.5 34.01C15.4 42.33 8.58 48.73 .19 49.29L0 49.31V0H33V49.3Z');
-  p1.setAttribute('fill',color);
-  const p2=document.createElementNS(ns,'path');
-  p2.setAttribute('d','M16.59 17.48s.22 13.53 14.78 15.3H1.29s12.61.33 15.3-15.3Z');
-  p2.setAttribute('fill',inner);
-  const p3=document.createElementNS(ns,'path');
-  p3.setAttribute('d','M16.59 1.08s.22 13.53 14.78 15.3H1.29s12.61.33 15.3-15.3Z');
-  p3.setAttribute('fill',inner);
-  svg.append(p1,p2,p3);
-  return svg;
-}
+/* Refresh = trigger a live scrape on the server, if one is running */
+$("#refreshBtn").addEventListener("click",async()=>{
+  const btn=$("#refreshBtn"); btn.classList.add("spinning");
+  try{
+    const res = await fetch("/api/refresh",{method:"POST"});
+    if(res.ok){ const d=await res.json(); toast(d.message||"Live scrape started — reload in a minute."); }
+    else if(res.status===409){ toast("A scrape is already running…"); }
+    else throw new Error();
+  }catch(_){
+    toast("Refresh needs the Node server running (npm start). Showing the current dataset.");
+  }finally{ setTimeout(()=>btn.classList.remove("spinning"),700); }
+});
 
-/* ══════════════════════════════════════════
-   Tiny escape / pad
-══════════════════════════════════════════ */
-function esc(s){
-  return String(s)
-    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
-    .replace(/"/g,'&quot;');
-}
-function pad(n){return String(n).padStart(2,'0')}
-
-/* ══════════════════════════════════════════
-   Boot
-══════════════════════════════════════════ */
-renderIntro(document.getElementById('diag-card'));
-buildFAQ();
+load();
 </script>
 </body>
 </html>
